@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PenLens Google Drive 안내</title>
+<meta name="description" content="PenLens가 Google Drive API를 쓰는 방식, 저장되는 파일, 연결을 끊고 지우는 법, 직접 Google Cloud 프로젝트를 만드는 법">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav>
+    <a href="index.html">PenLens</a>
+    <a href="install.html">설치 안내</a>
+    <a href="drive.html" aria-current="page">Google Drive 안내</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </nav>
+
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>Google Drive 안내</h1>
+      <p>PenLens가 Google Drive API를 쓰는 방식</p>
+    </div>
+  </header>
+
+  <p>PenLens의 백업과 동기화는 사용자 본인의 Google Drive를 씁니다. PenLens에는 따로 운영하는 서버가 없습니다. 태블릿 앱과 맥 앱이 Google Drive API(v3)를 직접 부르고, 노트는 기기와 Google 사이에서만 오갑니다.</p>
+  <p>이 쪽의 앞부분은 PenLens를 쓰는 사람을 위한 설명이고, <a href="#own-project">뒷부분</a>은 자기 Google Cloud 프로젝트로 같은 구성을 만들려는 개발자를 위한 설정 절차입니다.</p>
+
+  <h2 id="scope">요청하는 권한: drive.appdata 하나</h2>
+  <p>PenLens가 Google에 요청하는 권한은 <code>https://www.googleapis.com/auth/drive.appdata</code> 하나입니다.</p>
+  <ul>
+    <li>이 권한으로 열 수 있는 곳은 Drive 안의 <strong>앱 전용 숨김 폴더</strong>(appDataFolder)뿐입니다. 사용자의 다른 Drive 파일은 보거나 바꿀 수 없습니다.</li>
+    <li>이 폴더는 Drive 웹 화면의 파일 목록에 나타나지 않고, 다른 앱은 열 수 없습니다.</li>
+    <li>Google은 이 권한을 민감하지 않은 권한(non-sensitive scope)으로 분류합니다(<a href="https://developers.google.com/workspace/drive/api/guides/api-specific-auth">Google Drive API 권한 목록</a>). 그래서 PenLens는 Google의 앱 검수 없이 누구나 연결할 수 있습니다.</li>
+  </ul>
+  <div class="note">
+    <p>PenLens는 Google의 브랜드 확인을 받지 않았습니다. Google 설명대로 브랜드 확인 전에는 로그인 화면에 앱 이름 대신 앱의 도메인이 보일 수 있습니다(<a href="https://support.google.com/cloud/answer/15549049">Google 안내</a>). 허용하기 전에 요청 권한이 Google Drive의 앱 자체 구성 데이터에 관한 것 하나뿐인지 확인하세요.</p>
+  </div>
+
+  <h2 id="connect">연결하는 법</h2>
+  <h3>태블릿</h3>
+  <p><strong>설정, 백업 및 동기화, Google 계정 연결</strong>을 누르고 계정을 고릅니다. 로그인은 Google Play 서비스가 처리하고, 앱은 비밀번호를 보지 않습니다. Google은 요청한 앱을 패키지 이름(<code>kr.penlens.next</code>)과 서명 인증서로 알아봅니다. 그래서 앱에 넣을 키나 비밀값이 없습니다.</p>
+  <h3>맥</h3>
+  <p><strong>브라우저에서 연결</strong>을 누르면 기본 브라우저에 Google 로그인 화면이 열립니다. 허용하면 브라우저가 맥 안의 <code>127.0.0.1</code> 주소로 돌아오고(루프백), 맥 앱이 PKCE 방식으로 로그인을 마칩니다. 다시 로그인하지 않도록 갱신 토큰을 맥의 키체인에 둡니다. 맥 앱은 백업을 받기만 하고 Drive에 아무것도 쓰지 않습니다.</p>
+  <p>태블릿과 맥은 같은 Google 계정으로 연결해야 같은 백업이 보입니다.</p>
+
+  <h2 id="files">Drive에 저장되는 파일</h2>
+  <p>백업과 동기화를 켜면 태블릿이 앱 전용 폴더에 아래 파일을 둡니다.</p>
+  <table>
+    <tr><th>파일</th><th>내용</th></tr>
+    <tr><td><code>penlens-catalog-v1.json</code></td><td>기기마다 노트별 최신 백업을 적은 목록</td></tr>
+    <tr><td><code>penlens-deletions-v1.json</code></td><td>영구 삭제한 노트의 기록</td></tr>
+    <tr><td><code>penlens-v1-&lt;해시&gt;.zip</code></td><td>노트 한 권의 묶음: PDF, 필기, 글상자, 사진, 녹음, 첨부 파일</td></tr>
+    <tr><td><code>penlens-keyring-v1.json</code></td><td>암호화를 켰을 때만 있습니다. 암호 문구 없이는 풀 수 없게 감싼 키</td></tr>
+  </table>
+  <p>노트 묶음의 이름에 붙는 해시는 그 파일 내용의 SHA-256입니다.</p>
+
+  <h3 id="encryption">암호화(선택)</h3>
+  <p>태블릿의 백업 설정에서 암호화를 켜면 노트 묶음, 목록, 삭제 기록이 암호 문구로 만든 키로 암호화된 뒤 올라가고, 파일 이름도 알아볼 수 없는 이름(<code>penlens-e1-...</code>)으로 바뀝니다. 암호 문구 자체는 Google로 보내지 않고 어디에도 저장하지 않습니다. 맥에서는 같은 문구를 한 번 넣으면 그 문구로 만든 키만 키체인에 둡니다. 암호 문구를 잊으면 암호화한 백업은 누구도 풀 수 없습니다.</p>
+
+  <h3 id="sync">동기화 규칙</h3>
+  <ul>
+    <li>같은 계정을 연결한 태블릿끼리는 서로의 노트를 받습니다. 두 기기에서 같은 노트를 따로 고쳤다면 둘 다 남기고, 다른 쪽 판은 사본으로 저장합니다.</li>
+    <li>맥은 10분마다, 맥이 깨어날 때, 창으로 돌아올 때 새 백업을 받습니다.</li>
+    <li>앱 전용 폴더는 Google Cloud 프로젝트마다 따로입니다. 같은 프로젝트의 클라이언트로 로그인한 앱끼리만 같은 폴더를 봅니다.</li>
+  </ul>
+
+  <!-- ad-slot -->
+
+  <h2 id="disconnect">연결 끊기와 지우기</h2>
+  <ul>
+    <li><strong>그 기기만 끊기</strong>: 앱 설정의 <strong>연결 해제</strong>는 그 기기의 연결만 끊습니다. 기기에 받아 둔 노트와 Drive의 백업은 남고, 같은 계정의 다른 기기는 계속 동기화합니다.</li>
+    <li><strong>PenLens의 접근 권한 지우기</strong>: Google 계정의 <a href="https://myaccount.google.com/connections">서드 파티 연결</a>에서 PenLens를 지웁니다.</li>
+    <li><strong>Drive의 백업 지우기</strong>: Drive 웹의 설정, 앱 관리에서 PenLens를 찾아 숨겨진 앱 데이터를 삭제합니다.</li>
+  </ul>
+  <p>PenLens 개발자는 사용자의 백업을 볼 수 없고, 사용자 정보를 모으지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
+
+  <h2 id="own-project">직접 Google Cloud 프로젝트 만들기(개발자용)</h2>
+  <p>이 사이트에서 받은 PenLens는 PenLens의 Google Cloud 프로젝트로 로그인하므로 사용자는 아무것도 설정하지 않습니다. 아래는 PenLens를 자기 서명 키로 다시 빌드하거나 같은 방식(앱 전용 폴더에 백업, 서버 없음)의 앱을 만들 때 필요한 설정입니다. 결제 계정은 필요 없습니다.</p>
+
+  <h3>1. 프로젝트와 API</h3>
+  <ol class="steps">
+    <li><a href="https://console.cloud.google.com/projectcreate">새 프로젝트</a>를 만듭니다. 이름은 아무거나 써도 됩니다.</li>
+    <li><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com">Google Drive API</a>에서 그 프로젝트를 고르고 <strong>사용</strong>을 누릅니다.</li>
+  </ol>
+
+  <h3>2. 동의 화면(Google 인증 플랫폼)</h3>
+  <ol class="steps">
+    <li><a href="https://console.cloud.google.com/auth/overview">개요</a>에서 <strong>시작하기</strong>를 누르고 앱 이름과 지원 이메일을 넣습니다. 대상은 <strong>외부</strong>를 고릅니다.</li>
+    <li><a href="https://console.cloud.google.com/auth/branding">브랜딩</a>에 홈페이지와 개인정보처리방침 주소, 승인된 도메인을 넣습니다. 개인정보처리방침에는 앱이 Drive에서 받는 정보와 쓰는 곳을 적습니다.</li>
+    <li><a href="https://console.cloud.google.com/auth/scopes">데이터 액세스</a>의 <strong>범위 추가 또는 삭제</strong>에서 <code>.../auth/drive.appdata</code>를 골라 저장합니다.</li>
+    <li><a href="https://console.cloud.google.com/auth/audience">대상</a>에서 <strong>앱 게시</strong>를 눌러 프로덕션으로 바꿉니다. 민감하지 않은 권한만 쓰므로 앱 검수는 필요 없습니다.</li>
+  </ol>
+  <div class="note">
+    <p>테스트 상태로 두면 <strong>테스트 사용자</strong>에 넣은 계정만 연결할 수 있고, 외부 사용자 유형의 테스트 앱이 받은 갱신 토큰은 7일 뒤 만료됩니다(<a href="https://developers.google.com/identity/protocols/oauth2#expiration">Google 안내</a>). 그러면 일주일마다 다시 연결해야 합니다.</p>
+  </div>
+
+  <h3>3. 클라이언트</h3>
+  <p><a href="https://console.cloud.google.com/auth/clients">클라이언트</a>에서 쓰는 앱마다 하나씩 만듭니다. 모두 <strong>같은 프로젝트</strong>에 있어야 같은 앱 전용 폴더를 봅니다.</p>
+  <table>
+    <tr><th>앱</th><th>유형</th><th>넣는 값</th></tr>
+    <tr><td>안드로이드 앱</td><td>Android</td><td>패키지 이름과 서명 인증서 SHA-1. 서명 키마다 하나씩(배포 키, 디버그 키) 만듭니다. 패키지 이름과 SHA-1 조합은 한 프로젝트에만 등록할 수 있으므로 자기 패키지 이름을 씁니다.</td></tr>
+    <tr><td>맥 앱</td><td>데스크톱 앱</td><td>만든 뒤 JSON을 내려받아 앱에 넣습니다. 데스크톱 앱의 클라이언트 비밀값은 Google 설명대로 비밀로 취급되지 않지만, 공개 저장소에는 올리지 않습니다.</td></tr>
+  </table>
+  <p>서명 SHA-1은 이렇게 봅니다.</p>
+  <pre><code>apksigner verify --print-certs 내앱.apk | grep SHA-1</code></pre>
+  <p>등록이 반영되기까지 몇 분 걸릴 수 있습니다.</p>
+
+  <h3>4. 앱에서 부르는 법</h3>
+  <ul>
+    <li><strong>안드로이드</strong>: Google Play 서비스의 <a href="https://developer.android.com/identity/authorization">Authorization API</a>로 <code>drive.appdata</code> 권한을 요청해 접근 토큰을 받습니다. 앱에 클라이언트 ID를 넣지 않습니다.</li>
+    <li><strong>맥(데스크톱)</strong>: 루프백 주소와 PKCE로 OAuth 2.0 인증 코드를 받고 토큰으로 바꿉니다. 갱신 토큰은 키체인에 둡니다.</li>
+    <li><strong>파일</strong>: Drive API v3에서 부모 폴더를 <code>appDataFolder</code>로, 목록을 볼 때 <code>spaces=appDataFolder</code>로 지정합니다(<a href="https://developers.google.com/workspace/drive/api/guides/appdata">앱 전용 데이터 저장하기</a>).</li>
+  </ul>
+
+  <h3>참고 자료</h3>
+  <ul>
+    <li><a href="https://developers.google.com/workspace/drive/api/guides/api-specific-auth">Choose Google Drive API scopes</a></li>
+    <li><a href="https://developers.google.com/workspace/drive/api/guides/appdata">Store application-specific data</a></li>
+    <li><a href="https://developer.android.com/identity/authorization">Authorize access to Google user data (Android)</a></li>
+    <li><a href="https://developers.google.com/identity/protocols/oauth2/native-app">OAuth 2.0 for iOS &amp; Desktop Apps</a></li>
+    <li><a href="https://support.google.com/cloud/answer/15549049">Brand verification</a></li>
+  </ul>
+
+  <div class="lang" lang="en" id="en">
+    <h2>Google Drive guide (English)</h2>
+    <p>PenLens backs up and syncs through the user's own Google Drive. There is no PenLens server: the tablet and Mac apps call the Google Drive API v3 directly. The only scope is <code>drive.appdata</code>, which Google classifies as non-sensitive and which opens only the app's hidden appDataFolder, never the user's other files. PenLens has not gone through Google brand verification, so the sign-in screen may show the app's domain instead of its name.</p>
+    <p>The tablet signs in through Google Play services (identified by package name and signing certificate, no embedded secret). The Mac signs in through the browser with a loopback redirect and PKCE, keeps the refresh token in the Keychain, and only reads. The folder holds a catalog, a deletion log, one zip per notebook and, with optional encryption, a wrapped key; encrypted backups also hide file names. Disconnect in the app's settings affects that device only; remove access at <a href="https://myaccount.google.com/connections">Google Account connections</a> and delete the hidden app data in Drive settings, Manage apps.</p>
+    <p>To build the same setup with your own Google Cloud project: enable the Drive API, configure the Google Auth Platform as External with your home page and privacy policy, add the <code>drive.appdata</code> scope, publish to production (no verification needed for non-sensitive scopes; testing apps get refresh tokens that expire after 7 days), and create an Android client (your package name and signing SHA-1) and a Desktop client in the same project, since appDataFolder is per project.</p>
+  </div>
+
+  <footer>
+    <a href="index.html">PenLens 홈 (Home)</a>
+    <a href="install.html">설치 안내 (Install)</a>
+    <a href="privacy.html">개인정보처리방침 (Privacy policy)</a>
+    <a href="https://github.com/JHKS24/penlens-site/issues">문의 (Contact)</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -10,6 +10,13 @@
 </head>
 <body>
 <main>
+  <nav>
+    <a href="index.html" aria-current="page">PenLens</a>
+    <a href="install.html">설치 안내</a>
+    <a href="drive.html">Google Drive 안내</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </nav>
+
   <header>
     <img src="icon.png" alt="">
     <div>
@@ -20,27 +27,52 @@
 
   <p>PenLens는 안드로이드 태블릿용 PDF와 노트 필기 앱(PenLens Next)과, 그 노트를 맥에서 받아 보는 앱(PenLens for Mac)으로 이루어져 있습니다.</p>
 
+  <!-- promo-video -->
+
   <h2>할 수 있는 일</h2>
   <ul>
     <li>태블릿에서 PDF와 빈 노트에 펜으로 쓰고, 글상자, 사진, 녹음을 넣습니다.</li>
     <li>노트를 사용자 본인의 Google Drive에 백업하고, 같은 계정을 쓰는 기기끼리 동기화합니다.</li>
     <li>맥에서는 같은 백업을 받아 노트를 쪽마다 보고, 글을 찾고, PDF로 내보냅니다. 맥은 받기만 하고 Drive에 쓰지 않습니다.</li>
     <li>원하면 백업을 암호 문구로 암호화할 수 있습니다.</li>
+    <li>보고 있는 쪽을 AI에게 물을 수 있습니다. AI는 사용자가 직접 연결한 계정(OpenAI, Claude, ChatGPT)으로만 씁니다.</li>
   </ul>
+
+  <h2 id="download">내려받기</h2>
+  <p>두 앱 모두 무료입니다. 파일은 <a href="https://github.com/JHKS24/penlens-site/releases">GitHub 릴리스</a>에 있습니다.</p>
+  <div class="downloads">
+    <div class="card">
+      <h3>PenLens Next (태블릿)</h3>
+      <p>Android 16 이상 태블릿</p>
+      <p>설치한 뒤에는 앱이 새 판을 스스로 받습니다.</p>
+      <a class="button" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">APK 받기</a>
+    </div>
+    <div class="card">
+      <h3>PenLens for Mac</h3>
+      <p>macOS 14 이상, Apple 실리콘 맥</p>
+      <p>처음 열 때 한 번 허용해야 합니다.</p>
+      <a class="button" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">맥 앱 받기</a>
+    </div>
+  </div>
+  <p>설치하는 법과 처음 열 때 나오는 경고는 <a href="install.html">설치 안내</a>에 차례대로 적었습니다.</p>
+
+  <!-- ad-slot -->
 
   <h2>Google Drive 사용</h2>
   <p>PenLens는 Google Drive의 <code>drive.appdata</code> 권한 하나만 요청합니다. 이 권한으로는 PenLens 전용 숨김 폴더만 열 수 있고, 사용자의 다른 Drive 파일은 보거나 바꿀 수 없습니다. 백업은 PenLens가 운영하는 서버를 거치지 않고 기기와 Google 사이에서만 오갑니다.</p>
-  <p>자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
+  <p>무엇이 어디에 저장되는지, 연결을 끊고 지우는 법, 직접 Google Cloud 프로젝트를 만드는 법은 <a href="drive.html">Google Drive 안내</a>에, 받는 정보는 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
 
   <div class="lang" lang="en">
     <h2>About PenLens</h2>
     <p>PenLens is a PDF and note-taking app for Android tablets (PenLens Next) with a companion Mac app (PenLens for Mac) that shows the same notes. Notes can be backed up to the user's own Google Drive and synced between the user's devices. The Mac app only reads the backup and never writes to Drive.</p>
     <p>PenLens requests a single Google scope, <code>drive.appdata</code>, which gives access only to the app's own hidden folder in the user's Drive. Backups travel directly between the user's devices and Google; PenLens runs no servers. See the <a href="privacy.html#en">privacy policy</a>.</p>
+    <p>Both apps are free. Download the <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">tablet APK</a> (Android 16 or later) or the <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">Mac app</a> (macOS 14 or later, Apple silicon), and see the <a href="install.html#en">install guide</a> and the <a href="drive.html#en">Google Drive guide</a>.</p>
   </div>
 
   <footer>
+    <a href="install.html">설치 안내 (Install)</a>
+    <a href="drive.html">Google Drive 안내</a>
     <a href="privacy.html">개인정보처리방침 (Privacy policy)</a>
-    &nbsp;&nbsp;
     <a href="https://github.com/JHKS24/penlens-site/issues">문의 (Contact)</a>
   </footer>
 </main>
