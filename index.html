@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PenLens</title>
+<meta name="description" content="PenLens: 태블릿 PDF 필기 앱과 맥 보기 앱">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>PenLens</h1>
+      <p>태블릿에서 PDF에 필기하고, 맥에서 이어서 보는 앱</p>
+    </div>
+  </header>
+
+  <p>PenLens는 안드로이드 태블릿용 PDF와 노트 필기 앱(PenLens Next)과, 그 노트를 맥에서 받아 보는 앱(PenLens for Mac)으로 이루어져 있습니다.</p>
+
+  <h2>할 수 있는 일</h2>
+  <ul>
+    <li>태블릿에서 PDF와 빈 노트에 펜으로 쓰고, 글상자, 사진, 녹음을 넣습니다.</li>
+    <li>노트를 사용자 본인의 Google Drive에 백업하고, 같은 계정을 쓰는 기기끼리 동기화합니다.</li>
+    <li>맥에서는 같은 백업을 받아 노트를 쪽마다 보고, 글을 찾고, PDF로 내보냅니다. 맥은 받기만 하고 Drive에 쓰지 않습니다.</li>
+    <li>원하면 백업을 암호 문구로 암호화할 수 있습니다.</li>
+  </ul>
+
+  <h2>Google Drive 사용</h2>
+  <p>PenLens는 Google Drive의 <code>drive.appdata</code> 권한 하나만 요청합니다. 이 권한으로는 PenLens 전용 숨김 폴더만 열 수 있고, 사용자의 다른 Drive 파일은 보거나 바꿀 수 없습니다. 백업은 PenLens가 운영하는 서버를 거치지 않고 기기와 Google 사이에서만 오갑니다.</p>
+  <p>자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
+
+  <div class="lang" lang="en">
+    <h2>About PenLens</h2>
+    <p>PenLens is a PDF and note-taking app for Android tablets (PenLens Next) with a companion Mac app (PenLens for Mac) that shows the same notes. Notes can be backed up to the user's own Google Drive and synced between the user's devices. The Mac app only reads the backup and never writes to Drive.</p>
+    <p>PenLens requests a single Google scope, <code>drive.appdata</code>, which gives access only to the app's own hidden folder in the user's Drive. Backups travel directly between the user's devices and Google; PenLens runs no servers. See the <a href="privacy.html#en">privacy policy</a>.</p>
+  </div>
+
+  <footer>
+    <a href="privacy.html">개인정보처리방침 (Privacy policy)</a>
+    &nbsp;&nbsp;
+    <a href="https://github.com/JHKS24/penlens-site/issues">문의 (Contact)</a>
+  </footer>
+</main>
+</body>
+</html>
