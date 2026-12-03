@@ -3,78 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PenLens</title>
-<meta name="description" content="PenLens: 태블릿 PDF 필기 앱과 맥 보기 앱">
+<title>PenLens, 안드로이드 태블릿과 맥을 함께 쓰는 무료 필기 앱</title>
+<meta name="description" content="안드로이드 태블릿에서 PDF에 필기하고 녹음하며, 맥에서 이어 보고 편집하는 무료 필기 앱 PenLens">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <nav>
-    <a href="index.html" aria-current="page">PenLens</a>
-    <a href="install.html">설치 안내</a>
-    <a href="drive.html">Google Drive 안내</a>
-    <a href="privacy.html">개인정보처리방침</a>
-  </nav>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
 
-  <header>
-    <img src="icon.png" alt="">
-    <div>
-      <h1>PenLens</h1>
-      <p>태블릿에서 PDF에 필기하고, 맥에서 이어서 보는 앱</p>
-    </div>
-  </header>
-
-  <p>PenLens는 안드로이드 태블릿용 PDF와 노트 필기 앱(PenLens Next)과, 그 노트를 맥에서 받아 보는 앱(PenLens for Mac)으로 이루어져 있습니다.</p>
-
-  <!-- promo-video -->
-
-  <h2>할 수 있는 일</h2>
-  <ul>
-    <li>태블릿에서 PDF와 빈 노트에 펜으로 쓰고, 글상자, 사진, 녹음을 넣습니다.</li>
-    <li>노트를 사용자 본인의 Google Drive에 백업하고, 같은 계정을 쓰는 기기끼리 동기화합니다.</li>
-    <li>맥에서는 같은 백업을 받아 노트를 쪽마다 보고, 글을 찾고, PDF로 내보냅니다. 맥은 받기만 하고 Drive에 쓰지 않습니다.</li>
-    <li>원하면 백업을 암호 문구로 암호화할 수 있습니다.</li>
-    <li>보고 있는 쪽이나 필기까지 담은 노트 전체를 AI에게 묻고, 같은 대화로 이어 물을 수 있습니다. AI는 사용자가 직접 연결한 계정(OpenAI, Claude, ChatGPT)과 사용자가 고른 모델로만 씁니다.</li>
-  </ul>
-
-  <h2 id="download">내려받기</h2>
-  <p>두 앱 모두 무료입니다. 파일은 <a href="https://github.com/JHKS24/penlens-site/releases">GitHub 릴리스</a>에 있습니다.</p>
-  <div class="downloads">
-    <div class="card">
-      <h3>PenLens Next (태블릿)</h3>
-      <p>Android 16 이상 태블릿</p>
-      <p>설치한 뒤에는 앱이 새 판을 스스로 받습니다.</p>
-      <a class="button" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">APK 받기</a>
-    </div>
-    <div class="card">
-      <h3>PenLens for Mac</h3>
-      <p>macOS 14 이상, Apple 실리콘 맥</p>
-      <p>처음 열 때 한 번 허용해야 합니다.</p>
-      <a class="button" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">맥 앱 받기</a>
-    </div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="icon.png" alt="">
+      <span>PenLens</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">홈</a>
+      <a href="features.html">기능 자세히</a>
+      <a href="install.html">설치</a>
+      <a href="manual.html">매뉴얼</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a class="nav-cta" href="#download">받기</a>
+    </nav>
   </div>
-  <p>설치하는 법과 처음 열 때 나오는 경고는 <a href="install.html">설치 안내</a>에 차례대로 적었습니다.</p>
+</header>
+
+<main id="main">
+  <section class="home-hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="eyebrow">안드로이드 태블릿과 맥을 같이 쓰는 사람을 위한 무료 필기 앱</span>
+        <h1>태블릿에서 필기하고,<br>맥에서 그대로 이어 씁니다.</h1>
+        <p class="lead">
+          PDF 위에 펜으로 쓰고 녹음하면서, 보고 있는 쪽을 바로 AI에게 묻습니다.
+          별도 서버나 월 구독 없이 내 Google Drive와 이미 쓰는 AI 계정만으로 돌아갑니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">무료로 받기</a>
+          <a class="btn btn-secondary" href="features.html">기능 자세히 보기</a>
+          <a class="btn btn-secondary" href="install.html">설치 안내</a>
+        </div>
+        <div class="hero-meta" aria-label="지원 환경 요약">
+          <span class="chip chip-accent">무료, 구독 없음</span>
+          <span class="chip">PenLens Next: Android 16 이상 태블릿</span>
+          <span class="chip">PenLens for Mac: macOS 14 이상, Apple 실리콘</span>
+        </div>
+      </div>
+
+      <figure class="shot-frame">
+        <img src="shots/26-lecture-place-answer.png" alt="PenLens 태블릿 편집 화면과 오른쪽 AI 창에서 놓친 부분을 정리해 주는 모습">
+        <figcaption>
+          보고 있는 PDF 쪽 옆에 AI 창이 바로 열립니다. 녹음 중 놓친 부분을 물으면 지금 다루는 쪽과 이어지는 곳을 알려 주고, 한 번 눌러 노트에 메모로 넣습니다. (에뮬레이터 시험 노트 화면)
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="why">
+    <div class="container">
+      <span class="eyebrow">왜 만들었는가</span>
+      <h2>필기하다가 앱을 나가지 않아도 되게</h2>
+      <p class="lead">
+        수업, 세미나, 회의를 들으면서 직접 겪은 불편을 하나씩 없애려고 만들었습니다.
+      </p>
+
+      <div class="story-grid" style="margin-top: 28px;">
+        <div class="story-card">
+          <h3>만들게 된 까닭</h3>
+          <p class="muted">
+            필기 앱과 AI 앱, 녹음 앱을 오가다 보면 정작 눈앞의 설명을 놓치기 쉽습니다.
+          </p>
+          <ul class="story-list">
+            <li>수업 필기하다가 어려운 부분이 나오면 ChatGPT나 Claude, Gemini를 부르러 직접 가야 했습니다. 그 파일을 다시 첨부하고 몇 페이지인지 일일이 알려 줘야 했습니다.</li>
+            <li>녹음을 켜 두고도 필기를 따라 적다 보면 교수님 설명을 놓쳤습니다.</li>
+            <li>영어 수업이라 중간에 못 알아듣는 순간도 생겼습니다.</li>
+            <li>회의나 세미나에서 녹음하면서 잠깐 흐름을 놓치는 경우도 늘 같았습니다.</li>
+            <li>안드로이드 태블릿과 맥을 같이 쓰면서, 필기에 AI를 붙이려고 또 다른 유료 구독을 내는 구조가 싫었습니다.</li>
+          </ul>
+        </div>
+
+        <div class="story-card">
+          <h3>PenLens가 푼 방식</h3>
+          <p>
+            PenLens는 따로 돌리는 서버도, 월 구독도 없습니다. 이미 쓰고 있는 네 가지 연결만으로 동기화와 백업, AI 질문까지 모두 해결합니다.
+          </p>
+          <div class="pillar-grid">
+            <div class="pillar-item">
+              <strong>내 Google Drive</strong>
+              <span>PenLens 전용 숨김 폴더로 태블릿과 맥을 자동 동기화하고 백업합니다.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>ChatGPT 로그인</strong>
+              <span>이미 쓰는 ChatGPT 계정(OAuth)을 그대로 연결해 묻습니다.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>OpenAI API</strong>
+              <span>본인 API 키로 질문, 놓친 부분, 혼용 받아쓰기, 전사를 씁니다.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>Claude API</strong>
+              <span>본인 Claude API 키를 연결해 원하는 모델을 직접 골라 씁니다.</span>
+            </div>
+          </div>
+          <p class="small muted" style="margin-top: 16px;">
+            참고: 현재 AI 연결은 OpenAI API, ChatGPT 로그인, Claude API를 지원합니다. Gemini 연결은 없습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="highlights">
+    <div class="container">
+      <span class="eyebrow">핵심 기능</span>
+      <h2>실제로 앱 안에서 되는 일</h2>
+      <p class="lead">
+        수업과 회의, 복습 흐름에 맞춰 태블릿과 맥에서 바로 쓸 수 있는 기능만 모았습니다.
+      </p>
+
+      <div class="feature-stack">
+        <div class="feature-row">
+          <div class="feature-copy">
+            <h3>보고 있는 쪽이 그대로 AI에게 갑니다</h3>
+            <p class="muted">
+              파일을 따로 첨부하거나 쪽 번호를 적을 필요가 없습니다. 현재 화면, 고른 범위, 필기까지 담긴 노트 전체 PDF 중에서 필요한 것만 칩으로 켜고 끌 수 있습니다.
+            </p>
+            <ul class="feature-points">
+              <li>범위를 펜으로 끌어 묻기, 화면 번역, 필기를 텍스트로 바꾸기</li>
+              <li>수식, 표, 코드, 도표까지 제 모양으로 보이는 AI 답</li>
+              <li>이 기기에서 무료 번역(Google ML Kit 기기 번역) 또는 AI 번역 선택</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <figure class="shot-frame">
+              <img src="shots/40-answer-format.png" alt="AI 답이 목록, 표, 수식 서식으로 표시된 화면">
+              <figcaption>수식과 표, 굵은 글씨가 깨지지 않고 노트 옆 AI 창에 바로 정리됩니다.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="feature-row reverse">
+          <div class="feature-copy">
+            <h3>녹음하면서 지금 몇 쪽인지 찾고, 놓친 부분을 잡습니다</h3>
+            <p class="muted">
+              앱 밖으로 나가거나 화면을 꺼도 녹음은 이어집니다. 녹음하는 동안 말소리를 듣고 지금 설명하는 쪽을 스스로 찾고, 다른 쪽으로 넘어가면 아래에서 알려 줍니다.
+            </p>
+            <ul class="feature-points">
+              <li>지금 쪽 찾기: 기기 음성 인식으로 무료 동작, 키나 요금 불필요</li>
+              <li>놓친 부분: 그때까지 수업을 글로 바꿔 지금 내용과 놓친 내용을 정리 (OpenAI API 키 필요, 요금은 본인)</li>
+              <li>녹음 메모(시험 중요, 다시 듣기, 질문할 것, 과제)와 실시간 받아쓰기</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <figure class="shot-frame">
+              <img src="shots/31-lecture-page-from-speech.png" alt="녹음 중 말소리로 수업이 4쪽으로 넘어갔음을 알려 주는 화면">
+              <figcaption>말소리로 현재 설명 중인 쪽을 찾아 상단 녹음 막대와 하단 알림으로 바로 이동할 수 있습니다.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-copy">
+            <h3>안드로이드 태블릿과 맥이 한 노트처럼 이어집니다</h3>
+            <p class="muted">
+              수업 시간에 태블릿으로 필기한 노트가 내 Google Drive 전용 숨김 폴더를 통해 맥에 올라옵니다. 맥에서도 보기만 하는 것이 아니라 직접 편집하고, PDF 위에 텍스트 모드로 글을 쓰고, AI 창과 녹음 전사까지 씁니다.
+            </p>
+            <ul class="feature-points">
+              <li>바뀐 부분만 주고받는 자동 동기화, 원하면 암호 문구로 암호화</li>
+              <li>한 기기에서 넣은 AI 연결을 같은 계정의 다른 기기와 암호화해 공유</li>
+              <li>태블릿과 맥 모두 앱 안에서 새 판을 확인해 스스로 업데이트</li>
+            </ul>
+          </div>
+          <div class="feature-media">
+            <figure class="shot-frame">
+              <img src="shots/01-library.png" alt="PenLens 서재 화면, 폴더와 노트 목록">
+              <figcaption>폴더와 노트가 태블릿과 맥 사이에서 같은 구조로 맞춰집니다. (에뮬레이터 시험 노트 화면)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <a class="btn btn-secondary" href="features.html">모든 기능 자세히 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="download">
+    <div class="container">
+      <span class="eyebrow">내려받기</span>
+      <h2>태블릿과 맥 모두 무료로 받으세요</h2>
+      <p class="lead">
+        Google Play나 Mac App Store를 거치지 않고 <a href="https://github.com/JHKS24/penlens-site/releases">GitHub 릴리스</a>에서 직접 받습니다. 처음 설치하는 순서는 <a href="install.html">설치 안내</a>에 차례대로 적었습니다.
+      </p>
+
+      <div class="download-grid">
+        <div class="download-card">
+          <span class="chip chip-accent" style="align-self: flex-start;">태블릿</span>
+          <h3>PenLens Next</h3>
+          <ul class="download-specs">
+            <li>지원 기기: Android 16 이상 태블릿 (Google 계정 연결에 Google Play 서비스 사용)</li>
+            <li>업데이트: 설치 후 앱 안에서 새 판을 스스로 확인하고 업데이트</li>
+            <li>필기 도구: 펜, 만년필, 형광펜, 지우개, 올가미, PDF, S Pen 에어 액션</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">PenLens-Next.apk 받기</a>
+        </div>
+
+        <div class="download-card">
+          <span class="chip chip-accent" style="align-self: flex-start;">맥</span>
+          <h3>PenLens for Mac</h3>
+          <ul class="download-specs">
+            <li>지원 기기: macOS 14 이상, Apple 실리콘 맥 (맥 전사는 macOS 26 이상)</li>
+            <li>업데이트: 앱 안에서 새 판을 받아 두고 설정에서 바로 적용</li>
+            <li>기능: 편집, 텍스트 모드, AI 창, 녹음 재생과 전사, Drive 자동 동기화</li>
+          </ul>
+          <a class="btn btn-primary" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">PenLens-Mac.zip 받기</a>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 24px;">
+        <div class="callout-title">Google Drive와 개인정보 안내</div>
+        <p>
+          PenLens는 Google Drive의 <code>drive.appdata</code> 권한 하나만 요청합니다. 이 권한으로는 PenLens 전용 숨김 폴더만 열 수 있고, 다른 Drive 파일은 보거나 바꿀 수 없습니다. 자세한 내용은 <a href="drive.html">Google Drive 안내</a>와 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <!-- ad-slot -->
 
-  <h2>Google Drive 사용</h2>
-  <p>PenLens는 Google Drive의 <code>drive.appdata</code> 권한 하나만 요청합니다. 이 권한으로는 PenLens 전용 숨김 폴더만 열 수 있고, 사용자의 다른 Drive 파일은 보거나 바꿀 수 없습니다. 백업은 PenLens가 운영하는 서버를 거치지 않고 기기와 Google 사이에서만 오갑니다.</p>
-  <p>무엇이 어디에 저장되는지, 연결을 끊고 지우는 법, 직접 Google Cloud 프로젝트를 만드는 법은 <a href="drive.html">Google Drive 안내</a>에, 받는 정보는 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
-
-  <div class="lang" lang="en">
-    <h2>About PenLens</h2>
-    <p>PenLens is a PDF and note-taking app for Android tablets (PenLens Next) with a companion Mac app (PenLens for Mac) that shows the same notes. Notes can be backed up to the user's own Google Drive and synced between the user's devices. The Mac app only reads the backup and never writes to Drive.</p>
-    <p>PenLens requests a single Google scope, <code>drive.appdata</code>, which gives access only to the app's own hidden folder in the user's Drive. Backups travel directly between the user's devices and Google; PenLens runs no servers. See the <a href="privacy.html#en">privacy policy</a>.</p>
-    <p>Both apps are free. Download the <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">tablet APK</a> (Android 16 or later) or the <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">Mac app</a> (macOS 14 or later, Apple silicon), and see the <a href="install.html#en">install guide</a> and the <a href="drive.html#en">Google Drive guide</a>.</p>
-  </div>
-
-  <footer>
-    <a href="install.html">설치 안내 (Install)</a>
-    <a href="drive.html">Google Drive 안내</a>
-    <a href="privacy.html">개인정보처리방침 (Privacy policy)</a>
-    <a href="https://github.com/JHKS24/penlens-site/issues">문의 (Contact)</a>
-  </footer>
+  <section class="section-tight">
+    <div class="container">
+      <div class="lang-en" lang="en" id="en">
+        <h2>About PenLens (English Summary)</h2>
+        <p>
+          PenLens is a free note-taking app built for people who use an Android tablet (Android 16 or later) together with an Apple silicon Mac (macOS 14 or later). Write on PDFs and blank pages, record lectures in the background, find the current lecture page from speech on-device for free, review what you missed, dictate live, and ask AI about the page you are looking at without attaching files or typing page numbers.
+        </p>
+        <p>
+          PenLens runs no servers and charges no subscription. Sync and backup use your own Google Drive hidden app folder (<code>drive.appdata</code>), with optional passphrase encryption. AI features connect directly to your own OpenAI API key, Claude API key, or ChatGPT sign-in (Gemini is not supported). Download the <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">tablet APK</a> or the <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">Mac app</a>, and see the <a href="install.html#en">install guide</a>, <a href="drive.html#en">Google Drive guide</a>, and <a href="privacy.html#en">privacy policy</a>.
+        </p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>PenLens, 안드로이드 태블릿과 맥을 위한 무료 필기 앱</div>
+    <div class="footer-links">
+      <a href="features.html">기능 자세히</a>
+      <a href="install.html">설치</a>
+      <a href="manual.html">매뉴얼</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="drive.html">Google Drive 안내</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="https://github.com/JHKS24/penlens-site/issues">문의</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
