@@ -39,7 +39,7 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">태블릿용 받기 <small>APK</small></a>
         <a class="btn btn-secondary" href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">맥용 받기 <small>ZIP</small></a>
-        <a class="text-link" href="#film">1분 영상 보기</a>
+        <a class="text-link" href="#film">영상 보기</a>
       </div>
       <p class="hero-req">Android 16 이상 태블릿, macOS 14 이상 Apple 실리콘 맥. 구독 없이 무료예요.</p>
     </div>
@@ -47,7 +47,7 @@
 
   <div class="desk desk-hero">
     <div class="wrap">
-      <img src="media/missed.webp" width="2616" height="1660" fetchpriority="high"
+      <img src="media/missed.webp" width="2944" height="1896" fetchpriority="high"
         alt="PenLens 태블릿 화면. 녹음 막대에 5쪽 설명 중이라고 나오고, 오른쪽 AI 창이 놓친 부분을 정리했어요. 정리한 내용은 노트 위에 메모로 들어가 있어요.">
     </div>
   </div>
@@ -60,7 +60,7 @@
         <ol class="note-steps">
           <li><span>ChatGPT나 Claude, Gemini 창을 따로 열고</span></li>
           <li><span>강의자료 PDF를 다시 첨부하고</span></li>
-          <li><span>몇 쪽인지 적었어요. <span class="said">"23쪽 두 번째 식이 왜 이렇게 돼?"</span></span></li>
+          <li><span>몇 쪽인지 적었어요. <span class="said">"4쪽 그래프가 왜 이렇게 돼?"</span></span></li>
         </ol>
         <p>녹음을 켜 두고도 필기를 따라가다 보면 교수님 설명을 놓쳤어요. 영어 수업이면 못 알아듣는 때도 있었고요. 회의에서도, 세미나에서도 마찬가지였어요.</p>
         <p>필기하면서 AI를 쓰려면 필기 앱의 유료 구독을 따로 해야 했고요.</p>
@@ -69,11 +69,10 @@
       </div>
 
       <figure class="film" id="film">
-        <video controls playsinline preload="metadata" poster="media/penlens-story-poster.jpg" aria-describedby="film-desc">
+        <video controls playsinline preload="metadata" poster="media/penlens-story-poster.jpg" aria-label="PenLens 소개 영상">
           <source src="media/penlens-story.mp4" type="video/mp4">
-          <a href="media/penlens-story.mp4">PenLens 이야기 영상 (MP4, 3.8MB)</a>
+          <a href="media/penlens-story.mp4">PenLens 이야기 영상 (MP4, 4.8MB)</a>
         </video>
-        <figcaption id="film-desc">같은 이야기를 1분 영상으로. 소리는 배경 음악뿐이고, 내용은 화면 글로 나와요.</figcaption>
       </figure>
     </div>
   </section>
@@ -82,7 +81,6 @@
     <div class="wrap">
       <div class="moments-head">
         <h2 class="section-title">그래서 이렇게 만들었어요.</h2>
-        <p>수업 하나를 따라가 볼게요. 막히는 순간, 놓치는 순간, 끝나고 맥으로 돌아가는 순간까지요.</p>
       </div>
 
       <article class="moment">
@@ -92,8 +90,8 @@
           <p class="where">연결한 ChatGPT 로그인, OpenAI API 키, Claude API 키 중에서 골라 물어요. 답의 수식과 표, 코드도 제 모양으로 보여요.</p>
         </div>
         <figure>
-          <img src="media/ask.webp" width="2616" height="1624" loading="lazy"
-            alt="노트 옆 AI 창에 '이 식이 왜 이렇게 되는지 설명해 줘'라고 묻고, 식을 풀어 쓴 답이 온 화면. 아래에 현재 화면과 이 노트(23쪽)가 같이 간다고 나와요.">
+          <img src="media/ask.webp" width="2944" height="1896" loading="lazy"
+            alt="수요와 공급 그래프가 있는 노트 옆 AI 창에 '이 그래프가 왜 이렇게 되는지 설명해 줘'라고 묻고, 두 선이 만나는 곳을 풀어 쓴 답이 온 화면">
         </figure>
       </article>
 
@@ -101,15 +99,14 @@
         <div>
           <h3>설명을 놓쳤으면, 놓친 부분 한 번.</h3>
           <p>녹음하는 동안 PenLens가 말소리로 지금 몇 쪽을 설명하는지 찾아요. 수업이 다음 쪽으로 넘어가면 알려 주고요.</p>
-          <p>놓친 부분을 누르면 그때까지의 수업을 글로 바꿔, 지금 다루는 내용과 놓친 내용, 필기와 이어지는 곳을 정리해 줘요. 맨 위 그림이 그 화면이에요. 정리한 내용은 한 번 눌러 노트에 메모로 넣어요.</p>
+          <p>놓친 부분을 누르면 그때까지의 수업을 글로 바꿔, 지금 다루는 내용과 놓친 내용, 필기와 이어지는 곳을 정리해 줘요. 정리한 내용은 한 번 눌러 노트에 메모로 넣어요.</p>
           <p class="where">쪽 찾기는 기기 안에서 무료로 해요. 놓친 부분 정리에는 OpenAI API 키가 필요하고, 요금은 내 OpenAI 계정에 나와요.</p>
         </div>
         <figure class="crop">
-          <img src="media/real-rec-bar.webp" width="1056" height="112" loading="lazy"
-            alt="실제 앱의 녹음 막대: 녹음 시간 00:04, 4쪽 설명 중, 메모, 받아쓰기, 놓친 부분, 녹음 끝내기 단추">
+          <img src="media/real-rec-bar.webp" width="1010" height="112" loading="lazy"
+            alt="녹음 막대: 녹음 시간 00:05, 4쪽 설명 중, 메모, 받아쓰기, 놓친 부분, 녹음 끝내기 단추">
           <img src="media/real-toast.webp" width="653" height="154" loading="lazy" style="margin-top: 20px; max-width: 62%;"
-            alt="실제 앱 알림: 수업이 4쪽으로 넘어간 것 같아요. 4쪽 보기">
-          <figcaption>실제 앱 화면이에요.</figcaption>
+            alt="알림: 수업이 4쪽으로 넘어간 것 같아요. 4쪽 보기">
         </figure>
       </article>
 
@@ -120,9 +117,9 @@
           <p class="where">받아쓰기는 기기 음성 인식(한국어나 영어, 무료) 또는 OpenAI(한국어와 영어가 섞여도)로 해요. 화면 번역은 이 기기에서 무료로(Google 번역 기기 모델), 또는 연결한 AI로 해요.</p>
         </div>
         <figure>
-          <img src="media/dictation.webp" width="2616" height="1624" loading="lazy"
+          <img src="media/dictation.webp" width="2944" height="1896" loading="lazy"
             alt="영어 슬라이드 위 화면 아래 받아쓰기 띠에 교수님 말이 영어 글로 나오고, 노트에 넣기 단추가 있는 화면">
-          <img src="media/translate.webp" width="2616" height="1624" loading="lazy" style="margin-top: 8px;"
+          <img src="media/translate.webp" width="2944" height="1896" loading="lazy" style="margin-top: 8px;"
             alt="같은 슬라이드를 화면 번역으로 본 모습. 영어 줄마다 한국어가 겹쳐 나오고 오른쪽 아래에 Google 번역 표시가 있어요.">
         </figure>
       </article>
@@ -136,9 +133,8 @@
             <p class="where">기기와 맥 전사는 무료예요. 맥 전사는 macOS 26 이상에서 돼요.</p>
           </div>
           <figure class="crop" style="margin: 0;">
-            <img src="media/real-memo.webp" width="774" height="643" loading="lazy"
-              alt="실제 앱의 녹음 메모 창: 녹음 0:00, 1쪽, 꼬리표 시험 중요, 다시 듣기, 질문할 것, 과제와 메모 입력칸, 노트에 넣기 단추">
-            <figcaption>녹음 메모 창, 실제 앱 화면이에요.</figcaption>
+            <img src="media/real-memo.webp" width="806" height="606" loading="lazy"
+              alt="녹음 메모 창: 녹음 0:01, 1쪽, 꼬리표 시험 중요, 다시 듣기, 질문할 것, 과제와 메모 입력칸, 노트에 넣기 단추">
           </figure>
         </div>
         <figure>
@@ -154,8 +150,8 @@
           <p class="where">한 기기에서 연결한 AI 계정은 다른 기기도 같이 써요. 원하면 노트를 암호화해서 올려요.</p>
         </div>
         <figure>
-          <img src="media/sync.webp" width="3716" height="1248" loading="lazy"
-            alt="왼쪽 태블릿과 오른쪽 맥에 같은 노트 04 진동과 감쇠가 열려 있고, 가운데에 내 Google Drive, PenLens 전용 숨김 폴더가 있어요.">
+          <img src="media/sync.webp" width="3716" height="1128" loading="lazy"
+            alt="왼쪽 태블릿과 오른쪽 맥에 같은 노트 04 수요와 공급이 열려 있고, 가운데에 내 Google Drive, PenLens 전용 숨김 폴더가 있어요.">
         </figure>
       </article>
 
