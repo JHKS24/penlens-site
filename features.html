@@ -32,7 +32,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>PenLens에 들어 있는 것</h1>
-      <p class="lead">태블릿 0.9.17, 맥 build 104 기준이에요. 쓰는 순서는 <a href="manual.html">매뉴얼</a>에 있어요.</p>
+      <p class="lead">태블릿 0.9.18, 맥 build 107 기준이에요. 쓰는 순서는 <a href="manual.html">매뉴얼</a>에 있어요.</p>
       <nav class="anchor-bar" aria-label="이 쪽 차례">
         <a href="#ai">AI 창과 번역</a>
         <a href="#lecture">녹음과 수업</a>
@@ -55,10 +55,12 @@
           <p>AI 버튼을 누르면 노트 옆에 AI 창이 열려요. 입력칸 위의 단추를 눌러 무엇을 같이 보낼지 골라요.</p>
           <ul>
             <li>현재 화면, 이 노트, 필기까지 담은 노트 전체 PDF</li>
-            <li>노트 PDF는 Claude 20MB, OpenAI 45MB, 600쪽까지</li>
+            <li>노트 PDF는 Claude 20MB, OpenAI 45MB, Gemini 14MB, 600쪽까지</li>
+            <li>웹 검색도 칩으로 켜고 끄고, 켠 상태는 다음에도 그대로</li>
+            <li>답 아래에서 바로 복사, 메모로 넣기, 다른 모델로 다시 만들기</li>
             <li>같은 대화로 이어 묻기, AI 창과 쪽 사이 경계를 끌어 넓히기</li>
           </ul>
-          <p class="where">연결: OpenAI API 키, ChatGPT 로그인, Claude API 키. Gemini는 연결할 수 없어요.</p>
+          <p class="where">연결: OpenAI API 키, ChatGPT 로그인, Claude API 키, Gemini API 키(지금은 태블릿에서만).</p>
         </div>
         <figure>
           <img src="media/ask.webp" width="2944" height="1896" loading="lazy"
@@ -261,7 +263,7 @@
       <div class="lang-en" lang="en" id="en">
         <h2>In English</h2>
         <p>
-          <strong>AI panel and translation:</strong> Send the current page, a lassoed region, or the whole annotated PDF to your own OpenAI API key, Claude API key, or ChatGPT sign-in (Gemini is not supported). Answers render Markdown, tables, code, LaTeX math, and diagrams. Free on-device screen translation uses Google Translate (Google ML Kit on-device translation) with no AI key required; see <a href="https://cloud.google.com/translate">Google Cloud Translation</a>.
+          <strong>AI panel and translation:</strong> Send the current page, a lassoed region, or the whole annotated PDF to your own OpenAI API key, Claude API key, Gemini API key (tablet only for now), or ChatGPT sign-in. Answers render Markdown, tables, code, LaTeX math, and diagrams. Free on-device screen translation uses Google Translate (Google ML Kit on-device translation) with no AI key required; see <a href="https://cloud.google.com/translate">Google Cloud Translation</a>.
         </p>
         <p>
           <strong>Recording and lectures:</strong> Background and screen-off recording, timestamped memos, free on-device page tracking from speech, "what did I miss" summaries (requires your OpenAI API key), live dictation (free on-device for Korean or English, or OpenAI for mixed languages), and transcription on the tablet, on the Mac (macOS 26 or later), or via OpenAI.
