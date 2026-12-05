@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기능, PenLens</title>
 <meta name="description" content="AI 창과 화면 번역, 녹음과 지금 쪽 찾기, 놓친 부분, 받아쓰기와 전사, 태블릿과 맥 동기화, 필기 도구까지 PenLens에 실제로 들어 있는 기능">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon.svg">
 <link rel="preload" href="fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://jhks24.github.io/penlens-site/features.html">
+<link rel="alternate" hreflang="ko" href="https://jhks24.github.io/penlens-site/features.html">
+<link rel="alternate" hreflang="en" href="https://jhks24.github.io/penlens-site/en/features.html">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -15,7 +18,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <img src="icon.png" alt="">
+      <img src="icon.svg" alt="">
       <span>PenLens</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
@@ -24,6 +27,7 @@
       <a href="install.html">설치</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a class="nav-cta" href="index.html#download">받기</a>
+          <a href="en/features.html" hreflang="en" lang="en">English</a>
     </nav>
   </div>
 </header>
@@ -32,7 +36,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>PenLens에 들어 있는 것</h1>
-      <p class="lead">태블릿 0.9.26 기준이에요. 영어 앱 화면은 준비 중이에요. 쓰는 순서는 <a href="manual.html">매뉴얼</a>에 있어요.</p>
+      <p class="lead">태블릿 0.9.29와 맥 빌드 192 기준이에요. 두 앱의 메뉴는 한국어이고 영어 화면은 준비 중이에요. 쓰는 순서는 <a href="manual.html">매뉴얼</a>에 있어요.</p>
       <nav class="anchor-bar" aria-label="이 쪽 차례">
         <a href="#ai">AI 창과 번역</a>
         <a href="#lecture">녹음과 수업</a>
@@ -58,8 +62,10 @@
             <li>노트 PDF는 Claude 20MB, OpenAI 45MB, Gemini 14MB, 600쪽까지</li>
             <li>웹 검색도 칩으로 켜고 끄고, 켠 상태는 다음에도 그대로</li>
             <li>답 아래에서 바로 복사, 메모로 넣기, 다른 모델로 다시 만들기</li>
-            <li>같은 대화로 이어 묻기, AI 창과 쪽 사이 경계를 끌어 넓히기</li>
+            <li>AI 창을 노트 왼쪽이나 오른쪽으로 옮기고 경계를 끌어 너비 조절하기</li>
           </ul>
+          <p>대화 목록에서 새 대화를 만들거나 이전 대화를 이어 갈 수 있어요. 노트를 바꿔도 같은 대화를 쓰려면 <strong>대화 유지</strong>, 노트마다 마지막 대화를 열려면 <strong>노트별 대화</strong>를 고르세요.</p>
+          <p>질문과 작성 중인 답변은 자동으로 저장돼요. 기록을 검색해 해당 문답을 열고, 쪽 정보가 있는 기록에서는 질문한 노트의 원래 쪽으로 돌아갈 수 있어요. 대화 목록에서는 선택한 대화 전체를 Markdown, TXT, JSON으로 내보내요.</p>
           <p class="where">연결: OpenAI API 키, ChatGPT 로그인, Claude API 키, Gemini API 키(지금은 태블릿에서만).</p>
         </div>
         <figure>
@@ -82,7 +88,7 @@
       <article class="moment">
         <div>
           <h3>답은 제 모양으로.</h3>
-          <p>제목, 목록, 표, 코드, LaTeX 수식과 화학식, 누르면 열리는 링크, AI가 그린 도표까지 노트 옆에서 그대로 읽어요. 크게 펼쳐 볼 수도 있어요.</p>
+          <p>제목, 목록, 표, 코드, LaTeX 수식과 화학식, 누르면 열리는 링크, AI가 그린 도표까지 노트 옆에서 읽어요. 코드의 줄바꿈을 바꾸거나 사진과 도표를 확대해 복사할 수 있어요.</p>
         </div>
         <figure class="crop" style="max-width: 400px;">
           <img src="media/real-answer.webp" width="793" height="1118" loading="lazy"
@@ -201,7 +207,7 @@
           <ul>
             <li>맥에서 편집: 펜, 형광펜, 지우개, 올가미, 텍스트 상자, 그림, 페이지 관리, PDF 위 텍스트 모드, 북마크</li>
             <li>PDF 글자 고르기: 인쇄된 글자를 태블릿은 길게 눌러서, 맥은 끌어서 골라 복사하거나 AI에게 바로 물어요</li>
-            <li>맥 서재: 새 노트, PDF 가져오기, 폴더 정리, 끌어다 놓기, 녹음 재생</li>
+            <li>맥 서재: 새 노트, PDF 가져오기, 폴더 정리, 끌어다 놓기, 녹음 재생. PDF는 백그라운드에서 가져오고, 창 크기를 바꿀 때는 이미 그린 표지를 다시 써요.</li>
             <li>AI 연결 공유: 한 기기에서 넣은 키와 ChatGPT 로그인을 암호화해 두 기기가 같이 써요</li>
             <li>원하면 백업 암호 문구로 노트를 암호화해 올려요</li>
             <li>오래 안 연 노트는 Drive에만 두기(1, 3, 6개월)로 기기 공간을 비워요</li>
@@ -241,8 +247,12 @@
           <dd>자유형이나 사각형으로 골라 옮기고 붙여요. 텍스트 상자, 이미지, 카메라, 파일 첨부, 녹음과 받아쓰기를 넣기 메뉴에서 바로 넣어요.</dd>
         </div>
         <div>
+          <dt>외부 이미지와 시각화</dt>
+          <dd>ChatGPT 등에서 저장한 사진, HTML, SVG, 웹 페이지가 들어 있는 ZIP을 가져올 수 있어요. 태블릿에서는 노트의 더 보기 → 아티팩트 → 파일 가져와 연결을, 맥에서는 녹음과 첨부 보기 → 이미지·시각화 가져오기를 열어요. 보낼 장면을 띄운 뒤 AI 참고로 고르세요.</dd>
+        </div>
+        <div>
           <dt>PDF와 페이지</dt>
-          <dd>손글씨 노트에는 이미지나 PDF를 쪽으로 삽입할 수 있고, 여러 쪽을 선택해 지우거나 복제할 수 있어요. PDF 노트에서도 페이지 관리로 빈 쪽을 추가하거나 필기한 쪽을 복제할 수 있어요. 원본 PDF는 그대로예요.</dd>
+          <dd>손글씨 노트에는 이미지나 PDF를 쪽으로 삽입할 수 있고, 여러 쪽을 선택해 지우거나 복제할 수 있어요. PDF 노트에서도 페이지 관리로 빈 쪽을 추가하거나 필기한 쪽을 복제할 수 있어요. 여러 쪽을 골라 함께 옮기면 그 순서로 새 PDF를 내보내요. 원본 PDF는 그대로예요. 태블릿에서는 긴 노트나 PDF를 두 손가락으로 확대할 때 손가락 아래 내용이 밀리는 현상을 줄였어요.</dd>
         </div>
         <div>
           <dt>삼성 노트 가져오기와 복사</dt>
@@ -275,7 +285,7 @@
           <strong>Recording and lectures:</strong> Background and screen-off recording, timestamped memos, free on-device page tracking from speech, "what did I miss" summaries (requires your OpenAI API key), live dictation (free on-device for Korean or English, or OpenAI for mixed languages), and transcription on the tablet, on the Mac (macOS 26 or later), or via OpenAI.
         </p>
         <p>
-          <strong>Tablet and Mac sync:</strong> Automatic delta sync through your own Google Drive <code>drive.appdata</code> folder with optional encryption and shared encrypted AI credentials. Both apps support full editing, page management, dark mode, and in-app updates.
+          <strong>Tablet and Mac sync:</strong> Automatic delta sync through your own Google Drive <code>drive.appdata</code> folder with optional encryption and shared encrypted AI credentials. Both apps support pen and text editing, page management, dark mode, and in-app updates.
         </p>
       </div>
     </div>

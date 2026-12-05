@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PenLens User Manual</title>
 <meta name="description" content="A guide to PenLens on Android tablets and Mac. Install the apps, sync with Google Drive, write on PDFs, import Samsung Notes, record and transcribe lectures, and use AI with your notes.">
-<link rel="icon" href="../icon.png">
+<link rel="icon" href="../icon.svg">
 <link rel="preload" href="../fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://jhks24.github.io/penlens-site/en/manual.html">
+<link rel="alternate" hreflang="ko" href="https://jhks24.github.io/penlens-site/manual.html">
+<link rel="alternate" hreflang="en" href="https://jhks24.github.io/penlens-site/en/manual.html">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -15,7 +18,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <img src="../icon.png" alt="">
+      <img src="../icon.svg" alt="">
       <span>PenLens</span>
     </a>
     <nav class="site-nav" aria-label="Main navigation">
@@ -24,6 +27,7 @@
       <a href="install.html">Install</a>
       <a href="faq.html">FAQ</a>
       <a class="nav-cta" href="index.html#download">Download</a>
+          <a href="../manual.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
@@ -32,7 +36,7 @@
   <section class="page-hero">
     <div class="container">
       <h1>PenLens User Manual</h1>
-      <p class="lead">This guide covers PenLens Next 0.9.26 for Android tablets and PenLens for Mac build 161. Start with chapter 1 to set up the apps, or jump to chapter 3 to use PenLens in class. The app currently shows Korean labels. You’ll find them in parentheses beside the English instructions.</p>
+      <p class="lead">This guide covers PenLens Next 0.9.29 (build 39) for Android tablets and PenLens for Mac build 192. Start with chapter 1 to set up the apps, or jump to chapter 3 to use PenLens in class. The app interface is currently in Korean. English localization is in preparation. Korean menu labels appear in parentheses beside the English instructions.</p>
     </div>
   </section>
 
@@ -71,7 +75,7 @@
             <div class="toc-group-title">4. The AI panel and on-screen translation</div>
             <ul class="toc-list">
               <li><a href="#m4-1">4-1. Ask about a page or a selected area</a></li>
-              <li><a href="#m4-2">4-2. Conversations, memos and models</a></li>
+              <li><a href="#m4-2">4-2. Switch, search and export conversations</a></li>
               <li><a href="#m4-3">4-3. Translate a page and read text with OCR</a></li>
             </ul>
           </div>
@@ -126,7 +130,7 @@
             <div class="toc-group-title">4. The AI panel and on-screen translation</div>
             <ul class="toc-list">
               <li><a href="#m4-1">4-1. Ask about a page or a selected area</a></li>
-              <li><a href="#m4-2">4-2. Conversations, memos and models</a></li>
+              <li><a href="#m4-2">4-2. Switch, search and export conversations</a></li>
               <li><a href="#m4-3">4-3. Translate a page and read text with OCR</a></li>
             </ul>
           </div>
@@ -304,13 +308,15 @@
             <h3>Jump to a page and manage pages</h3>
             <ol class="steps">
               <li><strong>Tap the page number in the header to open the page navigator.</strong></li>
-              <li><strong>Choose Manage pages (페이지 관리) for a grid of thumbnails.</strong><br>Tap a thumbnail or enter a page number to jump there. To make copies, tap <strong>Select (선택)</strong>, choose one or more pages, then tap <strong>Duplicate (복제)</strong>. In a regular handwritten note, you can also delete selected pages or press and hold a thumbnail and drag to reorder pages.</li>
+              <li><strong>Choose Manage pages (페이지 관리) for a grid of thumbnails.</strong><br>Tap a thumbnail or enter a page number to jump there. To make copies, tap <strong>Select (선택)</strong>, choose one or more pages, then tap <strong>Duplicate (복제)</strong>. To move the selected pages together in a handwritten note or PDF, press and hold one of their thumbnails and drag it. Drop on the left half of a destination thumbnail to insert before that page, or on its right half to insert after it. In a regular handwritten note, you can also delete selected pages.</li>
             </ol>
             <figure class="shot-frame" style="margin: 24px 0;">
               <img src="../shots/55-page-manage.png" alt="A grid of page thumbnails in Manage pages" loading="lazy">
-              <figcaption>Manage pages.</figcaption>
+              <figcaption>Manage pages. Select multiple thumbnails to move the pages together.</figcaption>
             </figure>
             <p>To change the note style or display one page at a time, open <strong>Page settings (페이지 설정)</strong> in More. To export an annotated note, choose <strong>Save as PDF (PDF로 저장)</strong>, print or share it.</p>
+            <p>On Mac, Command-click thumbnails to select individual pages, or Shift-click to select a range. Drag the selection to the top or bottom half of a destination thumbnail. The pages move to the indicated position in their original order.</p>
+            <p>On the tablet, spread or pinch two fingers around the passage you want to read. Zoom follows the point between your fingers, including near the end of a long PDF.</p>
             <h3>Bookmarks and reopening a note</h3>
             <p>Tap the bookmark in the header to mark or unmark the current page. A ribbon identifies bookmarked pages. Press and hold the bookmark button, or choose <strong>Bookmarked pages (북마크한 쪽)</strong> in More, to jump to one. Bookmarks sync with the note. On Mac, ⌘D toggles the current page’s bookmark.</p>
             <p>Reopening a note restores the last page, position and zoom. The tablet and Mac each remember their own reading position.</p>
@@ -475,14 +481,17 @@
               <img src="../shots/40-answer-format.png" alt="An AI answer displaying a list, table and equation" loading="lazy">
               <figcaption>A formatted answer in the AI panel.</figcaption>
             </figure>
-            <p>Drag the divider between the note and the AI panel to resize it. Double-tap to restore the default width. On a physical keyboard, Enter sends the message and Shift+Enter starts a new line.</p>
+            <p>When the tablet displays the AI panel beside the page, use the side-switch button (AI 패널 좌우 전환) next to the conversation controls to move it to the opposite side. On Mac, use the sidebar button in the panel header. Drag the divider to adjust the width, or double-tap it (double-click on Mac) to restore the default. On a physical keyboard, Enter sends the message and Shift+Enter starts a new line.</p>
           </section>
 
           <section class="manual-section" id="m4-2">
-            <h2>4-2. Conversations, memos and models</h2>
+            <h2>4-2. Switch, search and export conversations</h2>
             <ul>
               <li><strong>Follow up.</strong> Ask another question in the same conversation to include earlier questions and answers. Some providers and models offer discounted rates for repeated context.</li>
-              <li><strong>Conversation list (대화 목록).</strong> Use the list in the panel header to reopen a conversation or start a new one.</li>
+              <li><strong>Start or reopen a conversation.</strong> Choose <strong>New conversation (새 대화)</strong> in the AI panel to start with an empty history. Your previous conversation stays in the list. Choose <strong>Conversations (대화)</strong> and select a title to reopen its questions and answers.</li>
+              <li><strong>Choose what happens when you switch notes.</strong> In the conversation list, <strong>Keep conversation (대화 유지)</strong> lets you continue the same chat after opening another note. For example, discuss note A, then open note B and ask how they differ. <strong>Per-note conversations (노트별 대화)</strong> returns you to the conversation you last used in each note.</li>
+              <li><strong>Find a particular question.</strong> On the tablet, choose <strong>Search conversations (대화 검색)</strong> in the list. On Mac, use the search field above the list. Select a matching question or answer to jump to that question in its conversation.</li>
+              <li><strong>Export one conversation.</strong> Open the menu next to its title and choose <strong>Export conversation (대화 내보내기)</strong>. Select Markdown (.md), plain text (.txt) or JSON (.json). On the tablet, choose <strong>Save to file (파일에 저장)</strong> or <strong>Share (공유)</strong>. On Mac, choose where to save the file. The export contains the selected conversation’s questions and answers.</li>
               <li><strong>Conversations and memos (대화와 메모).</strong> Write a memo and tick it to include it with your question. You can delete conversations and memos. Deleting a conversation stored with OpenAI also removes that provider-side copy.</li>
               <li><strong>AI and model.</strong> Use the AI button in the panel header to choose the connection, model and reasoning effort for the question.</li>
               <li><strong>Actions under an answer.</strong> Copy it, add a memo to the page or conversation, or regenerate the answer with the same or a different model. The answer identifies the provider and model used.</li>

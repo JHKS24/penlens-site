@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Features | PenLens</title>
 <meta name="description" content="Explore handwriting and PDF tools, AI questions and translation, lecture recording and transcription, and Google Drive sync between your tablet and Mac.">
-<link rel="icon" href="../icon.png">
+<link rel="icon" href="../icon.svg">
 <link rel="preload" href="../fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://jhks24.github.io/penlens-site/en/features.html">
+<link rel="alternate" hreflang="ko" href="https://jhks24.github.io/penlens-site/features.html">
+<link rel="alternate" hreflang="en" href="https://jhks24.github.io/penlens-site/en/features.html">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -15,7 +18,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <img src="../icon.png" alt="">
+      <img src="../icon.svg" alt="">
       <span>PenLens</span>
     </a>
     <nav class="site-nav" aria-label="Main navigation">
@@ -24,6 +27,7 @@
       <a href="install.html">Install</a>
       <a href="faq.html">Frequently asked questions</a>
       <a class="nav-cta" href="index.html#download">Download</a>
+          <a href="../features.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
@@ -32,7 +36,7 @@
   <section class="page-hero" id="en">
     <div class="wrap">
       <h1>What you can do with PenLens</h1>
-      <p class="lead">This guide covers tablet version 0.9.26. The current apps have Korean menus. English interfaces are in development. For step-by-step instructions, see the <a href="manual.html">manual</a>.</p>
+      <p class="lead">This guide covers tablet version 0.9.29 and Mac build 192. Both apps have Korean menus. English interfaces are in development. For step-by-step instructions, see the <a href="manual.html">manual</a>.</p>
       <nav class="anchor-bar" aria-label="On this page">
         <a href="#ai">AI and translation</a>
         <a href="#lecture">Recording and lectures</a>
@@ -58,8 +62,10 @@
             <li>PDF attachments can have up to 600 pages. The size limit is 20 MB for Claude, 45 MB for OpenAI, and 14 MB for Gemini.</li>
             <li>Switch web search on or off for supported providers. PenLens remembers your choice.</li>
             <li>Copy an answer, add it to your note as a memo, or generate it again with another model.</li>
-            <li>Ask follow-up questions in the same conversation. Drag the divider to give the AI panel more room.</li>
+            <li>Move the AI panel to either side of the note. Drag the divider to adjust its width.</li>
           </ul>
+          <p>Open the conversation list to start a new chat or return to an earlier one. Choose Keep conversation (대화 유지) to continue the same chat across notes, or Per-note conversations (노트별 대화) to open each note’s last chat.</p>
+          <p>PenLens saves your question and the answer as it arrives. Search your history to jump to a message. If it has a page reference, you can reopen the note at that page. From the conversation list, export the entire selected chat as Markdown, TXT, or JSON.</p>
           <p class="where">Connect an OpenAI API key, a ChatGPT account, a Claude API key, or a Gemini API key. Gemini currently works on the tablet.</p>
         </div>
         <figure>
@@ -80,7 +86,7 @@
       <article class="moment">
         <div>
           <h3>Read formatted answers beside the note</h3>
-          <p>Headings, lists, tables, code, LaTeX equations, chemical formulas, links, and diagrams appear in the panel. Expand it for a larger view.</p>
+          <p>Headings, lists, tables, code, LaTeX equations, chemical formulas, links, and diagrams appear in the panel. Toggle line wrapping for code, or enlarge and copy an image or diagram.</p>
         </div>
         <figure class="crop" style="max-width: 400px;">
           <img src="../media/real-answer.webp" width="793" height="1118" loading="lazy" alt="An AI answer showing a list, table, quotation, and equation, with controls to copy it, add a memo, or generate it again.">
@@ -190,7 +196,7 @@
           <ul>
             <li>Edit on the Mac with the pen, highlighter, eraser, lasso, text boxes, pictures, page organizer, PDF text mode, and bookmarks.</li>
             <li>Select printed PDF text by pressing and holding with a finger on the tablet or dragging on the Mac. Copy the passage or ask AI about it.</li>
-            <li>Create notes, import PDFs, organize folders, drag items, and play recordings from the Mac library.</li>
+            <li>Create notes, import PDFs, organize folders, drag items, and play recordings from the Mac library. PDF imports run in the background, and resizing the window reuses existing cover images.</li>
             <li>Share encrypted AI keys and ChatGPT sign-in details between devices on the same Drive account.</li>
             <li>Optionally encrypt note backups with a passphrase before uploading.</li>
             <li>Free up space with Keep only in Drive (Drive에만 두기) for notes you haven’t opened in one, three, or six months.</li>
@@ -228,8 +234,12 @@
           <dd>Use the freehand or rectangular lasso to move, copy, and paste selections. Open Insert (넣기) to add a text box, picture, camera shot, file attachment, recording, or dictation.</dd>
         </div>
         <div>
+          <dt>Images and visualizations from other apps</dt>
+          <dd>Import a picture, HTML or SVG file, or a ZIP containing a ready-to-open web page saved from ChatGPT or another app. On the tablet, open More → Artifacts → Import and link (파일 가져와 연결). On the Mac, open Recordings and attachments (녹음과 첨부 보기) and choose 이미지·시각화 가져오기. Select the visible preview as the image for your next AI question.</dd>
+        </div>
+        <div>
           <dt>PDFs and pages</dt>
-          <dd>In a handwriting notebook, insert images or PDFs as pages, or select several pages to delete or duplicate together. In the page organizer, add a blank page to a PDF note or duplicate an annotated page. PenLens keeps the original PDF intact.</dd>
+          <dd>In a handwriting notebook, insert images or PDFs as pages, or select several pages to delete or duplicate together. In the page organizer, add a blank page to a PDF note or duplicate an annotated page. Move selected pages together to change their order in the exported PDF. The original PDF stays intact. On Android, pinch zoom keeps the point under your fingers more stable in long notes and PDFs.</dd>
         </div>
         <div>
           <dt>Import and copy from Samsung Notes</dt>
