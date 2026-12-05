@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PenLens User Manual</title>
+<meta name="description" content="A guide to PenLens on Android tablets and Mac. Install the apps, sync with Google Drive, write on PDFs, import Samsung Notes, record and transcribe lectures, and use AI with your notes.">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="../icon.png" alt="">
+      <span>PenLens</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="features.html">Features</a>
+      <a href="manual.html" aria-current="page">Manual</a>
+      <a href="install.html">Install</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-cta" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <h1>PenLens User Manual</h1>
+      <p class="lead">This guide covers PenLens Next 0.9.26 for Android tablets and PenLens for Mac build 161. Start with chapter 1 to set up the apps, or jump to chapter 3 to use PenLens in class. The app currently shows Korean labels. You’ll find them in parentheses beside the English instructions.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <details class="mobile-toc">
+        <summary>Open the table of contents</summary>
+        <div style="margin-top: 14px;">
+          <div class="toc-group">
+            <div class="toc-group-title">1. Getting started</div>
+            <ul class="toc-list">
+              <li><a href="#m1-1">1-1. Install PenLens on a tablet and Mac</a></li>
+              <li><a href="#m1-2">1-2. Sync and encrypt notes with Google Drive</a></li>
+              <li><a href="#m1-3">1-3. Connect an AI account and share it across devices</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">2. Writing and managing pages</div>
+            <ul class="toc-list">
+              <li><a href="#m2-1">2-1. Pens, highlighters and erasers</a></li>
+              <li><a href="#m2-2">2-2. Select handwriting, text boxes and pictures</a></li>
+              <li><a href="#m2-3">2-3. Import PDFs and Samsung Notes, and manage pages</a></li>
+              <li><a href="#m2-4">2-4. S Pen Air actions and display settings</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">3. Recording and following a lecture</div>
+            <ul class="toc-list">
+              <li><a href="#m3-1">3-1. Record audio and add timestamped memos</a></li>
+              <li><a href="#m3-2">3-2. Find the lecture page from speech</a></li>
+              <li><a href="#m3-3">3-3. Catch up on a missed explanation</a></li>
+              <li><a href="#m3-4">3-4. Dictate live or transcribe a recording</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">4. The AI panel and on-screen translation</div>
+            <ul class="toc-list">
+              <li><a href="#m4-1">4-1. Ask about a page or a selected area</a></li>
+              <li><a href="#m4-2">4-2. Conversations, memos and models</a></li>
+              <li><a href="#m4-3">4-3. Translate a page and read text with OCR</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">5. Continue on a Mac</div>
+            <ul class="toc-list">
+              <li><a href="#m5-1">5-1. Organize the library and select multiple notes</a></li>
+              <li><a href="#m5-2">5-2. Type and edit on a Mac</a></li>
+              <li><a href="#m5-3">5-3. Play and transcribe recordings on a Mac</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">6. Storage and updates</div>
+            <ul class="toc-list">
+              <li><a href="#m6-1">6-1. Keep older notes on Drive</a></li>
+              <li><a href="#m6-2">6-2. Update the apps</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <div class="manual-layout">
+        <aside class="manual-toc" aria-label="Manual contents">
+          <div class="manual-toc-title">Contents</div>
+          <div class="toc-group">
+            <div class="toc-group-title">1. Getting started</div>
+            <ul class="toc-list">
+              <li><a href="#m1-1">1-1. Install PenLens on a tablet and Mac</a></li>
+              <li><a href="#m1-2">1-2. Sync and encrypt notes with Google Drive</a></li>
+              <li><a href="#m1-3">1-3. Connect an AI account and share it across devices</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">2. Writing and managing pages</div>
+            <ul class="toc-list">
+              <li><a href="#m2-1">2-1. Pens, highlighters and erasers</a></li>
+              <li><a href="#m2-2">2-2. Select handwriting, text boxes and pictures</a></li>
+              <li><a href="#m2-3">2-3. Import PDFs and Samsung Notes, and manage pages</a></li>
+              <li><a href="#m2-4">2-4. S Pen Air actions and display settings</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">3. Recording and following a lecture</div>
+            <ul class="toc-list">
+              <li><a href="#m3-1">3-1. Record audio and add timestamped memos</a></li>
+              <li><a href="#m3-2">3-2. Find the lecture page from speech</a></li>
+              <li><a href="#m3-3">3-3. Catch up on a missed explanation</a></li>
+              <li><a href="#m3-4">3-4. Dictate live or transcribe a recording</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">4. The AI panel and on-screen translation</div>
+            <ul class="toc-list">
+              <li><a href="#m4-1">4-1. Ask about a page or a selected area</a></li>
+              <li><a href="#m4-2">4-2. Conversations, memos and models</a></li>
+              <li><a href="#m4-3">4-3. Translate a page and read text with OCR</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">5. Continue on a Mac</div>
+            <ul class="toc-list">
+              <li><a href="#m5-1">5-1. Organize the library and select multiple notes</a></li>
+              <li><a href="#m5-2">5-2. Type and edit on a Mac</a></li>
+              <li><a href="#m5-3">5-3. Play and transcribe recordings on a Mac</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <div class="toc-group-title">6. Storage and updates</div>
+            <ul class="toc-list">
+              <li><a href="#m6-1">6-1. Keep older notes on Drive</a></li>
+              <li><a href="#m6-2">6-2. Update the apps</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="manual-article">
+
+          <section class="manual-section" id="m1-1">
+            <h2>1-1. Install PenLens on a tablet and Mac</h2>
+            <p>Install <strong>PenLens Next</strong> on your Android tablet and <strong>PenLens for Mac</strong> on your Mac. Both are free and available directly from GitHub Releases.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Device</th><th>Requirements</th><th>Download</th></tr></thead>
+                <tbody>
+                  <tr><td>Tablet</td><td>Android 13 or later</td><td><a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">PenLens-Next.apk</a></td></tr>
+                  <tr><td>Mac</td><td>macOS 14 or later on Apple silicon (M1 or later). On-device audio transcription requires macOS 26 or later.</td><td><a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">PenLens-Mac.zip</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Tablet</h3>
+            <ol class="steps">
+              <li><strong>Download PenLens-Next.apk in your tablet’s browser.</strong><br>When the download finishes, open the APK from the notification or from My Files.</li>
+              <li><strong>Allow the browser to install apps, then tap Install.</strong><br>Android may ask you to allow installations from this source the first time.</li>
+              <li><strong>If a Galaxy tablet blocks installation, check Auto Blocker.</strong><br>In the tablet’s Settings, open Security and privacy, then Auto Blocker. Enabling it blocks apps obtained outside an app store.</li>
+            </ol>
+            <h3>Mac</h3>
+            <ol class="steps">
+              <li><strong>Download and unzip PenLens-Mac.zip, then drag PenLens.app to Applications.</strong></li>
+              <li><strong>Approve the app the first time you open it.</strong><br>Apple has not notarized this build, so macOS may initially block it. In System Settings, open Privacy &amp; Security and choose <strong>Open Anyway</strong> for PenLens.</li>
+            </ol>
+            <div class="callout callout-soft">
+              <div class="callout-title">Installation help</div>
+              <p>The <a href="install.html">installation guide</a> includes signing checks and help with blocked installations. Both apps can update themselves after installation. See <a href="#m6-2">section 6-2</a>.</p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m1-2">
+            <h2>1-2. Sync and encrypt notes with Google Drive</h2>
+            <p>The tablet and Mac exchange notes through a <strong>private PenLens app folder in your own Google Drive</strong>. PenLens runs no separate sync server. Its Drive access is limited to this folder. See the <a href="drive.html">Google Drive guide</a>.</p>
+            <h3>Connect on a tablet</h3>
+            <ol class="steps">
+              <li><strong>In Settings (설정), open Backup and sync (백업 및 동기화) and tap Connect Google account (Google 계정 연결).</strong><br>Choose your account. Google Play services handles sign-in, and you enter your password only on Google’s sign-in screen.</li>
+              <li><strong>Turn on encryption if you want an encrypted backup.</strong><br>Set a sync password to encrypt notes on this device before upload. Drive receives encrypted files. Enter the password once on each new device. If you lose the password, you can still use notes on this device, but you cannot open the encrypted Drive backup.</li>
+            </ol>
+            <h3>Connect on a Mac</h3>
+            <ol class="steps">
+              <li><strong>In the library, choose Connect sync (동기화 연결하기), then Connect in browser (브라우저에서 연결).</strong><br>Sign in with the <strong>same Google account</strong> you use on the tablet and grant access. The browser returns you to PenLens.</li>
+              <li><strong>If you enabled encryption, enter your sync password once.</strong></li>
+            </ol>
+            <figure class="shot-frame shot-portrait" style="margin: 24px auto;">
+              <img src="../shots/drive-card-sealed.png" alt="The AI connection and Backup and sync cards in Settings" loading="lazy">
+              <figcaption>Backup and sync brings together the Google Drive connection, automatic sync and encryption settings.</figcaption>
+            </figure>
+            <h3>When changes sync</h3>
+            <ul>
+              <li>With automatic sync enabled, a pause in writing gives PenLens a chance to upload edits, even while the note is open. It groups consecutive pen strokes into one upload.</li>
+              <li>When you leave the app or turn off the screen, PenLens attempts to upload any pending edits.</li>
+              <li>Reopening the app or running automatic sync checks for changes on your other device. Incoming changes that could interfere with writing in an open note wait until you finish editing.</li>
+              <li>Changes you make on your Mac also upload to Drive, so you can pick up the same note on your tablet.</li>
+              <li>To sync immediately, tap <strong>Sync now (지금 동기화)</strong>. The status appears at the bottom of the library.</li>
+            </ul>
+            <div class="callout">
+              <div class="callout-title">Pause sync or disconnect a device</div>
+              <p>Turn off <strong>Automatic sync (자동 동기화)</strong> under Backup and sync to sync only when you choose Sync now. <strong>Disconnect (연결 해제)</strong> disconnects this device. Your local notes and Drive backup stay available.</p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m1-3">
+            <h2>1-3. Connect an AI account and share it across devices</h2>
+            <p>Connect an AI account you already use. You need just one of the four connections below. PenLens does not sell an AI subscription. The Gemini API connection is currently available on the tablet.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Connection</th><th>What you need</th><th>Billing</th></tr></thead>
+                <tbody>
+                  <tr><td>ChatGPT sign-in</td><td>Sign in to ChatGPT in your browser</td><td>Subject to your existing ChatGPT plan and its limits</td></tr>
+                  <tr><td>OpenAI API</td><td>Your OpenAI API key</td><td>Usage is billed to your OpenAI account</td></tr>
+                  <tr><td>Claude API</td><td>Your Anthropic API key</td><td>Usage is billed to your Anthropic account</td></tr>
+                  <tr><td>Gemini API</td><td>An API key created in Google AI Studio</td><td>Subject to the billing tier of the Google project that owns the key</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ol class="steps">
+              <li><strong>In Settings (설정), open AI connections (AI 연결).</strong></li>
+              <li><strong>For an API connection, paste the key and tap Save key (키 저장).</strong><br>PenLens loads the available models. Choose <strong>Model (모델 선택)</strong> and <strong>Reasoning effort (추론 강도)</strong>.</li>
+              <li><strong>For ChatGPT, tap ChatGPT sign-in (ChatGPT 로그인) and complete sign-in in your browser.</strong></li>
+            </ol>
+            <ul>
+              <li>PenLens stores keys and sign-in credentials encrypted on the device. When you send a question, the switches above the message field determine which screen or note content goes to the AI provider.</li>
+              <li>You choose the model. If it disappears from the provider’s list, PenLens asks you to choose another.</li>
+              <li>On the OpenAI card, <strong>Store conversations with OpenAI for follow-ups (대화를 OpenAI에 보관하고 이어 묻기)</strong> lets PenLens send only the next question. OpenAI retains the conversation for 30 days in this mode. With the switch off, the default, PenLens includes the earlier turns from this device with each request.</li>
+            </ul>
+            <div class="callout callout-soft">
+              <div class="callout-title">Share an AI connection across your tablet and Mac</div>
+              <p>When both devices use the same Google Drive account, they can share OpenAI and Claude keys, ChatGPT sign-in, model choices and reasoning settings. The first device generates a random 16-character secret to encrypt the connection information before storing it in PenLens’s private Drive folder. AI conversations and memos associated with a note sync with that note. Each device asks separately for permission to send material to an AI provider.</p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m2-1">
+            <h2>2-1. Pens, highlighters and erasers</h2>
+            <p>The note toolbar includes the pen, highlighter, eraser, selection tool, AI, undo and redo, favorite pens and colors. <strong>Tap the active tool again</strong> to open its settings.</p>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/58-pen-settings.png" alt="Pen settings for nib, width, pressure, shape correction and color" loading="lazy">
+              <figcaption>The pen card lets you choose a nib and color, switch between fixed and pressure-sensitive widths, and enable shape correction.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Pen type (펜 종류).</strong> Choose a ballpoint, fountain pen, pencil, brush or calligraphy pen. With the fountain pen, downstrokes are heavier than upstrokes or sideways strokes.</li>
+              <li><strong>Width (굵기).</strong> Choose a fixed width or let pen pressure control the width. Fine-tune pressure sensitivity in the detailed settings.</li>
+              <li><strong>Shape correction (도형 자동 보정).</strong> Pause briefly with the pen down at the end of a stroke to straighten a line or refine a shape.</li>
+              <li><strong>Favorite pens (즐겨찾는 펜).</strong> Put frequently used pens on the toolbar and organize them in Manage favorite pens (즐겨찾는 펜 관리). The color sets include Writing ink (필기 잉크).</li>
+              <li><strong>Eraser (지우개).</strong> Erase entire strokes, part of a stroke or a drawn area. You can adjust the size and erase only highlighter marks.</li>
+              <li><strong>Customize toolbar (툴바 직접 설정).</strong> Choose which tools appear and in what order. In portrait orientation or a narrow window, the toolbar contracts. Look in the pen card and More (더보기) for tools that no longer fit.</li>
+            </ul>
+          </section>
+
+          <section class="manual-section" id="m2-2">
+            <h2>2-2. Select handwriting, text boxes and pictures</h2>
+            <h3>Select with the lasso</h3>
+            <p>Tap the selection tool again to choose <strong>Freehand (자유형)</strong> to draw around objects or <strong>Rectangle (사각형)</strong> to drag out a box. This card also lets you include partially enclosed objects, keep proportions when resizing, select all or paste.</p>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/57-select-modes.png" alt="Selection settings for freehand and rectangular selection, partial objects and aspect ratio" loading="lazy">
+              <figcaption>The selection settings card.</figcaption>
+            </figure>
+            <ul>
+              <li>Drag selected handwriting to move it, or drag a corner to resize it. To move it to another page, hold the selection at the edge of the screen until the page turns.</li>
+              <li>Press and hold the selection to open its menu. You can copy it and paste it elsewhere.</li>
+              <li>The lasso can select handwriting, text boxes and pictures together. When you cut or copy a selection that includes text boxes, they paste back as editable boxes.</li>
+            </ul>
+            <h3>The Insert menu</h3>
+            <p>Tap <strong>+</strong> on the toolbar to insert a voice recording, dictation, image, camera photo, text box or file attachment.</p>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/53-insert-menu.png" alt="The Insert menu with recording, dictation, image, camera, text box and attachment options" loading="lazy">
+              <figcaption>The Insert menu.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Text box (텍스트 상자).</strong> Place a box on the page and type. With a writing tool active, tap a box once to select it without opening the keyboard. Drag to move it, or tap again to type. Use the bar above it to cut, copy or delete it. If you delete a box, tap <strong>Undo (되돌리기)</strong> in the notification to restore it.</li>
+              <li><strong>Image and camera (이미지, 카메라).</strong> Pictures are resized to a maximum of 2,400 pixels on the longer side.</li>
+              <li><strong>Attach file (파일 첨부).</strong> Keep a file with the note. Reopen it under <strong>Recordings and attachments (녹음과 첨부)</strong>.</li>
+            </ul>
+          </section>
+
+          <section class="manual-section" id="m2-3">
+            <h2>2-3. Import PDFs and Samsung Notes, and manage pages</h2>
+            <h3>Create a note from a PDF</h3>
+            <p>Choose <strong>Import PDF (PDF 가져오기)</strong> in the library toolbar and select your lecture slides or other document. You can write directly on each page. You can also import a PDF from the Mac library.</p>
+            <h3>Import a Samsung Notes file on a tablet</h3>
+            <p>In Samsung Notes, save the note as a <strong>Samsung Notes file (.sdocx)</strong>. In the PenLens library, open More (더보기), choose <strong>Import Samsung note (삼성 노트 가져오기)</strong> and select the file. You can also open the .sdocx with PenLens from an Android file manager.</p>
+            <p>Supported pen and highlighter strokes stay individually selectable and erasable. Body text and text boxes become editable text, and supported photos become picture objects. Embedded PDF pages become background images. The original .sdocx stays with the note as an attachment. The import report identifies differences such as simplified text formatting and objects available only in the original.</p>
+            <p>To bring across just a selection, copy it in Samsung Notes and tap <strong>Paste (붙여넣기)</strong> in PenLens. A clipboard image shared by Samsung Notes pastes as a single picture. Use file import when you need to edit the individual strokes.</p>
+            <h3>Select and copy text in a PDF</h3>
+            <p>On a tablet, press and hold a word in the PDF’s text layer. Drag either handle to extend the selection across lines. Use the bottom bar to <strong>Copy (복사)</strong>, <strong>Select all (모두 선택)</strong> on this page, or <strong>Ask AI (AI에게 묻기)</strong>.</p>
+            <p>On a Mac, drag across text in Reading mode or with the hand tool. Double-click for a word, triple-click for a line, or press ⌘A for the page’s text. Use ⌘C to copy and Esc to clear. Right-click a selection to copy it or <strong>Ask AI (AI에게 묻기)</strong>.</p>
+            <h3>Add a page</h3>
+            <p>In a regular handwritten note, choose Add page (페이지 추가) to see the following three options.</p>
+            <ul>
+              <li><strong>Blank page (빈 페이지)</strong> inserts an empty page.</li>
+              <li><strong>Insert image (이미지 삽입)</strong> creates one page for each selected picture.</li>
+              <li><strong>Insert PDF (PDF 삽입)</strong> creates one note page for each page of the selected PDF.</li>
+            </ul>
+            <p>A PDF note can contain blank pages and duplicates of its original pages. You can write on each copy independently. Duplicating a page also copies its handwriting, text boxes and pictures. You can add a blank page while recording.</p>
+            <h3>Jump to a page and manage pages</h3>
+            <ol class="steps">
+              <li><strong>Tap the page number in the header to open the page navigator.</strong></li>
+              <li><strong>Choose Manage pages (페이지 관리) for a grid of thumbnails.</strong><br>Tap a thumbnail or enter a page number to jump there. To make copies, tap <strong>Select (선택)</strong>, choose one or more pages, then tap <strong>Duplicate (복제)</strong>. In a regular handwritten note, you can also delete selected pages or press and hold a thumbnail and drag to reorder pages.</li>
+            </ol>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/55-page-manage.png" alt="A grid of page thumbnails in Manage pages" loading="lazy">
+              <figcaption>Manage pages.</figcaption>
+            </figure>
+            <p>To change the note style or display one page at a time, open <strong>Page settings (페이지 설정)</strong> in More. To export an annotated note, choose <strong>Save as PDF (PDF로 저장)</strong>, print or share it.</p>
+            <h3>Bookmarks and reopening a note</h3>
+            <p>Tap the bookmark in the header to mark or unmark the current page. A ribbon identifies bookmarked pages. Press and hold the bookmark button, or choose <strong>Bookmarked pages (북마크한 쪽)</strong> in More, to jump to one. Bookmarks sync with the note. On Mac, ⌘D toggles the current page’s bookmark.</p>
+            <p>Reopening a note restores the last page, position and zoom. The tablet and Mac each remember their own reading position.</p>
+          </section>
+
+          <section class="manual-section" id="m2-4">
+            <h2>2-4. S Pen Air actions and display settings</h2>
+            <h3>S Pen Air actions</h3>
+            <ul>
+              <li>With a compatible S Pen held away from the screen, press the pen button to switch pens as you would with the pen nearby.</li>
+              <li>Press twice to switch between pen and eraser.</li>
+              <li>Move the pen left or right in the air to undo or redo.</li>
+            </ul>
+            <div class="callout">
+              <div class="callout-title">Enable Air actions</div>
+              <p>In the tablet’s Settings, open Advanced features, S Pen, then Air actions (에어 액션), and enable PenLens. Air actions require a Bluetooth-capable S Pen. Some models, including the Tab S11 S Pen, do not support them.</p>
+            </div>
+            <h3>Display settings</h3>
+            <p>Under Settings (설정), open Display (화면) and choose <strong>Follow system (시스템 설정 따르기)</strong>, <strong>Light (밝게)</strong> or <strong>Dark (어둡게)</strong>. Dark mode adjusts the brightness of handwritten paper, ruling, ink and text boxes. PDFs, inserted pictures and exports keep their original colors. To keep note paper light, turn off <strong>Adjust note colors in dark mode (다크 모드일 때 노트 색 조절)</strong>. The Mac app offers the same display choices.</p>
+          </section>
+
+          <section class="manual-section" id="m3-1">
+            <h2>3-1. Record audio and add timestamped memos</h2>
+            <ol class="steps">
+              <li><strong>Tap Record in the note header.</strong><br>You can also choose Voice recording (음성 녹음) in the Insert menu. The first time, the app asks for microphone and notification permissions.</li>
+              <li><strong>Use the recording bar while writing.</strong><br>The bar shows elapsed time and the current page, with actions for Memo, Dictate, Catch up and Finish.</li>
+              <li><strong>Tap Finish (끝내기) to save the recording with your note.</strong></li>
+            </ol>
+            <ul>
+              <li>Recording continues if you switch to another app or turn off the screen. Its notification shows elapsed time and lets you stop the recording.</li>
+              <li>If another app or the system microphone switch blocks audio, the bar shows “Microphone blocked” (마이크 막힘).</li>
+              <li>If storage fails during recording, PenLens stops, saves what it has recorded so far and alerts you.</li>
+            </ul>
+            <h3>Timestamped memos</h3>
+            <p>Tap <strong>Memo (메모)</strong> on the recording bar to write a memo at the current audio timestamp. Choose a tag such as <strong>Exam (시험 중요)</strong>, <strong>Listen again (다시 듣기)</strong>, <strong>Question (질문할 것)</strong> or <strong>Assignment (과제)</strong>, then tap <strong>Add to note (노트에 넣기)</strong> to place it in a text box on the visible page. Playback shows the page when it reaches that time.</p>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/21a-recording-memo.png" alt="Recording memo with a timestamp, tag, text and Add to note button" loading="lazy">
+              <figcaption>PenLens looks for free space around PDF text and existing text boxes when placing a recording memo or dictation.</figcaption>
+            </figure>
+            <h3>Recordings and attachments</h3>
+            <p>Press and hold the microphone button or choose <strong>View recordings and attachments (녹음과 첨부 보기)</strong> in More. Recordings have a number, date and start time. Tap a recording to play, rename, export, share, transcribe (see <a href="#m3-4">section 3-4</a>) or delete it.</p>
+            <h3>Follow your handwriting during playback</h3>
+            <p>PenLens timestamps strokes written during a recording. On playback, later handwriting and text boxes appear faint until the audio reaches them. Tap a recorded stroke with your finger or pen to hear the audio starting two seconds before you wrote it. On a Mac, playback controls appear below the page and clicking a stroke jumps to the same spot. Handwriting recorded before version 0.9.19 has no timestamps.</p>
+          </section>
+
+          <section class="manual-section" id="m3-2">
+            <h2>3-2. Find the lecture page from speech</h2>
+            <p>While recording, PenLens can match what the speaker says to a page in your notes. The bar might say “Discussing page 4” (4쪽 설명 중). By default, page matching uses on-device speech recognition and needs no API key.</p>
+            <ul>
+              <li>If the speaker appears to have moved to another page, a prompt offers to take you there. Tap <strong>View page 4 (4쪽 보기)</strong>, for example, to open it.</li>
+              <li>Before matching starts, the bar shows <strong>View position (위치 보기)</strong>. During the search it shows <strong>Finding page (쪽 찾는 중)</strong>.</li>
+            </ul>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/31-lecture-page-from-speech.png" alt="The recording bar identifies page 4 and a prompt offers to jump to it" loading="lazy">
+              <figcaption>A page match found from speech, with a shortcut to open it.</figcaption>
+            </figure>
+            <div class="callout">
+              <div class="callout-title">Turn page matching off or use OpenAI</div>
+              <p>Press and hold <strong>Catch up (놓친 부분)</strong> to toggle <strong>Automatically find the page while recording (녹음하면 쪽 자동으로 찾기)</strong>. In the same menu, <strong>Continuously transcribe while recording (녹음하는 동안 계속 글로 바꾸기)</strong> sends 30-second audio segments to the OpenAI API to locate the page. Usage is billed to your OpenAI account. Choose <strong>View transcript so far (지금까지 전사 보기)</strong> to read the result.</p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m3-3">
+            <h2>3-3. Catch up on a missed explanation</h2>
+            <p>If you miss part of a lecture while writing, PenLens can transcribe the recording so far and ask AI to identify the current page, summarize the missed explanation and connect it to your notes.</p>
+            <div class="callout callout-soft">
+              <div class="callout-title">What you need</div>
+              <p>Audio transcription requires your own OpenAI API key (see <a href="#m1-3">section 1-3</a>) and is billed to your account. The first time, a consent prompt explains what will be sent.</p>
+            </div>
+            <ol class="steps">
+              <li><strong>Tap Catch up (놓친 부분) on the recording bar.</strong><br>Recording continues in the same file. The response appears in the AI panel with three parts.<ul>
+                  <li>Current position (지금 위치) identifies the page and topic.</li>
+                  <li>What you missed (놓친 부분) summarizes the explanation.</li>
+                  <li>Connection to your notes (필기와 이어지는 곳) points you to the relevant place in your writing.</li>
+                </ul>
+              </li>
+              <li><strong>Tap Go to page N (N쪽으로 가기) to open the page and briefly highlight the passage.</strong></li>
+              <li><strong>Tap Add as a note memo (노트에 메모로 넣기) to place the summary on the visible page.</strong><br>The memo includes the recording interval, for example 11:20–18:45.</li>
+            </ol>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/26-lecture-place-answer.png" alt="The AI catch-up response shows the current topic, missed explanation, connection to your notes and actions for opening the page or adding a memo" loading="lazy">
+              <figcaption>A catch-up response in the AI panel.</figcaption>
+            </figure>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/27-lecture-place-shown.png" alt="A passage highlighted after using Go to page" loading="lazy">
+              <figcaption>The relevant passage is highlighted briefly after you jump to the page.</figcaption>
+            </figure>
+          </section>
+
+          <section class="manual-section" id="m3-4">
+            <h2>3-4. Dictate live or transcribe a recording</h2>
+            <h3>Dictate as you speak</h3>
+            <ol class="steps">
+              <li><strong>Tap Dictate (받아쓰기) in Insert or on the recording bar.</strong><br>Words appear in a strip at the bottom of the screen. The unconfirmed ending appears faint until it is finalized.</li>
+              <li><strong>Choose the language in the strip.</strong><br>Choose Korean (한국어), English, or both Korean and English using the paid OpenAI option (한국어와 영어 함께).</li>
+              <li><strong>Tap Add to note (노트에 넣기) to place the text in a box on the visible page.</strong><br>Text inserted during recording includes the recording time.</li>
+            </ol>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/30-dictation-strip.png" alt="The dictation strip with recognition status, language and Add to note" loading="lazy">
+              <figcaption>The dictation strip.</figcaption>
+            </figure>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Method</th><th>Recognized languages</th><th>Billing</th></tr></thead>
+                <tbody>
+                  <tr><td>On-device speech recognition</td><td>Korean or English, one language at a time</td><td>Free. If the language model is missing, the app offers to download it once (about 40 MB).</td></tr>
+                  <tr><td>OpenAI</td><td>Korean and English, including mixed speech</td><td>Requires your OpenAI API key. Your chosen model’s rates apply.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>You can dictate while recording. The audio continues uninterrupted. Dictation pauses when you leave the app and resumes when you return.</p>
+            <h3>Transcribe a finished recording</h3>
+            <p>Open <strong>Recordings and attachments (녹음과 첨부)</strong>, tap a recording and choose a transcription method.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Menu option</th><th>Where it runs</th><th>Billing</th></tr></thead>
+                <tbody>
+                  <tr><td>Transcribe on this device (이 기기에서 전사)</td><td>Speech recognition on the tablet</td><td>Free</td></tr>
+                  <tr><td>Transcribe on Mac (맥에서 전사)</td><td>Speech recognition on your Mac (see <a href="#m5-3">section 5-3</a>)</td><td>Free</td></tr>
+                  <tr><td>Transcribe with OpenAI (OpenAI로 전사)</td><td>OpenAI</td><td>Billed to your OpenAI account. Recordings larger than 25 MB cannot use this option.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The transcript is saved with the note. Tap the recording again and choose <strong>View transcript (전사 보기)</strong>.</p>
+            <div class="callout">
+              <div class="callout-title">Requirements for transcription on Mac</div>
+              <p>Enable Google Drive backup on the tablet and connect PenLens on the Mac to the same Google account. When PenLens is open on the Mac, it transcribes the recording and saves the result in the note. This requires macOS 26 or later.</p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m4-1">
+            <h2>4-1. Ask about a page or a selected area</h2>
+            <p>Tap <strong>AI</strong> in the toolbar to open the panel beside your note. The panel can include your view and note details with a question, so you can ask about a passage without attaching a file or typing a page number.</p>
+            <h3>Choose what accompanies a question</h3>
+            <p>Tap the switches above the message field to include or exclude each item.</p>
+            <ul>
+              <li><strong>Current screen (현재 화면)</strong> includes an image of the visible area with your handwriting.</li>
+              <li><strong>This note (이 노트)</strong> includes the note title, page count, current page number and text-box contents. The page number follows the page you are viewing.</li>
+              <li><strong>Entire note as PDF (노트 전체 PDF)</strong> sends the whole note with its annotations. PenLens allows up to 600 pages, with size limits of 20 MB for Claude, 45 MB for OpenAI and 14 MB for Gemini.</li>
+              <li><strong>Selected area (선택 범위)</strong> includes an image of the area you marked. If you turn it off, it stays off until you choose Explain this area or Ask a question again.</li>
+              <li><strong>Web search (웹 검색)</strong> lets the model search the web for its answer. The switch is available with supported OpenAI API and Claude API models. PenLens remembers your choice.</li>
+            </ul>
+            <p>The first time you send a question, a confirmation shows what will be sent and to which service. Choose <strong>Send without asking next time (다음부터 묻지 않고 바로 보내기)</strong> to skip that confirmation on future requests.</p>
+            <h3>Open AI tools by holding the AI button</h3>
+            <p>Press and hold AI for the panel, a question about a selected area, on-screen translation, handwriting-to-text conversion, OCR for the current page or the note assistant. The bottom of the AI panel has one-tap prompts to summarize, translate, explain, identify key points, solve a problem, proofread or make a quiz.</p>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/56-ai-panel-empty.png" alt="The AI tools menu opened by holding the toolbar’s AI button" loading="lazy">
+              <figcaption>The AI tools menu.</figcaption>
+            </figure>
+            <h3>Ask about a selected area</h3>
+            <ol class="steps">
+              <li><strong>Tap Ask about an area (범위 골라 묻기) and drag with the pen to mark it.</strong><br>Drag the corners to adjust the selection.</li>
+              <li><strong>Choose an action from the bottom bar.</strong><br>Explain this area (이 범위 설명), Ask a question (직접 묻기), Read text (글자 읽기) or Convert handwriting to text (필기를 텍스트로).</li>
+            </ol>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/03-range-and-lens.png" alt="The area marked with the pen and the bottom bar for explaining, asking about or reading it" loading="lazy">
+              <figcaption>Asking about a selected area.</figcaption>
+            </figure>
+            <h3>Read an answer</h3>
+            <p>Answers can include headings, lists, tables, code, LaTeX and chemical formulas, and links that open in a browser. Tap an AI-generated diagram or image to enlarge it. Swipe sideways to read a wide table.</p>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/40-answer-format.png" alt="An AI answer displaying a list, table and equation" loading="lazy">
+              <figcaption>A formatted answer in the AI panel.</figcaption>
+            </figure>
+            <p>Drag the divider between the note and the AI panel to resize it. Double-tap to restore the default width. On a physical keyboard, Enter sends the message and Shift+Enter starts a new line.</p>
+          </section>
+
+          <section class="manual-section" id="m4-2">
+            <h2>4-2. Conversations, memos and models</h2>
+            <ul>
+              <li><strong>Follow up.</strong> Ask another question in the same conversation to include earlier questions and answers. Some providers and models offer discounted rates for repeated context.</li>
+              <li><strong>Conversation list (대화 목록).</strong> Use the list in the panel header to reopen a conversation or start a new one.</li>
+              <li><strong>Conversations and memos (대화와 메모).</strong> Write a memo and tick it to include it with your question. You can delete conversations and memos. Deleting a conversation stored with OpenAI also removes that provider-side copy.</li>
+              <li><strong>AI and model.</strong> Use the AI button in the panel header to choose the connection, model and reasoning effort for the question.</li>
+              <li><strong>Actions under an answer.</strong> Copy it, add a memo to the page or conversation, or regenerate the answer with the same or a different model. The answer identifies the provider and model used.</li>
+              <li><strong>Jump to the top or bottom.</strong> Use the arrows to reach the start of a long conversation or the latest answer. Choose <strong>Load earlier messages (앞의 대화 더 보기)</strong> to see more history. On Mac, drag the panel edge to change its width.</li>
+            </ul>
+            <div class="callout">
+              <div class="callout-title">One-tap prompts</div>
+              <p>Tap Summarize (요약), Translate (번역), Explain simply (쉽게 설명), Key points (핵심 정리), Solve (문제 풀이) or Proofread (교정) above the message field to send a prompt immediately. The panel also suggests questions when first opened, such as “Why does this equation work?”</p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m4-3">
+            <h2>4-3. Translate a page and read text with OCR</h2>
+            <p>Read English course material in Korean or Korean material in English. Turn on <strong>Show on-screen translation (화면 번역해서 보기)</strong> to overlay the translation on the page. Turn it off to see the original.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Method</th><th>How it works</th><th>Billing</th></tr></thead>
+                <tbody>
+                  <tr><td>On this device (이 기기에서, 무료)</td><td>The tablet reads and translates the text locally. This requires no AI key and sends no page content over the internet.</td><td>Free</td></tr>
+                  <tr><td>AI</td><td>The tablet reads the text on each page and sends only that text to your selected AI provider. Page images and handwriting stay on the device. A page that has already been translated is reused.</td><td>Your connected provider’s rates</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li>The first time you use on-device translation, PenLens offers to download the language models (about 30 MB per language). Downloads use Wi-Fi by default. You can remove models under Settings, On-device translation (기기 번역).</li>
+              <li>Choose View full translation (번역문 전체 보기) to read the translation of a whole page at once.</li>
+              <li>OCR reads Korean and English offline. Mark an area and tap Read text (글자 읽기), or choose Read this page (이 쪽 글자 읽기) in AI tools. For a PDF, PenLens uses the existing text layer inside the selection when it can. Otherwise it recognizes text from the image.</li>
+            </ul>
+            <div class="callout callout-soft">
+              <div class="callout-title">Google Translate notice</div>
+              <p>On-device translation uses Google Translate through Google ML Kit. Translated text is identified with Google attribution. For Google’s disclaimer, open Settings, On-device translation (기기 번역), then Google Translate notice (Google 번역 고지). <a href="https://cloud.google.com/translate">Google Cloud Translation</a></p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m5-1">
+            <h2>5-1. Organize the library and select multiple notes</h2>
+            <p>The Mac library follows the same layout as the tablet. Its sidebar contains All notes, Recent documents, Favorites, Trash and your folders. You can create folders within folders.</p>
+            <ul>
+              <li><strong>Create a note (새 노트), import a PDF (PDF 가져오기) or create a folder (폴더 만들기)</strong> in the library. You can rename and delete folders and notes. Deleted notes go to Trash.</li>
+              <li><strong>Select several notes.</strong> Shift-click to select a range. Command-click individual notes to add or remove them. Drag from an empty space between notes to select the notes touched by the selection rectangle.</li>
+              <li><strong>Move notes.</strong> Drag a selection onto a folder in the sidebar or a folder tile in the library.</li>
+              <li><strong>Sort and view.</strong> Change either option with the buttons in the top bar.</li>
+              <li><strong>Hide the sidebar.</strong> Click the sidebar button or press ⌃⌘S to hide or show it. You can also collapse the tablet sidebar at any screen width.</li>
+            </ul>
+            <figure class="shot-frame" style="margin: 24px 0;">
+              <img src="../shots/01-library.png" alt="Tablet library with All notes, a course folder and its note list" loading="lazy">
+              <figcaption>The tablet library. The Mac uses the same organization.</figcaption>
+            </figure>
+            <p>On the tablet, the top bar also has Sort and View buttons. Group by date and Pin favorites at the top are in the Sort menu.</p>
+          </section>
+
+          <section class="manual-section" id="m5-2">
+            <h2>5-2. Type and edit on a Mac</h2>
+            <p>Opening a note on Mac restores the last tool you used. Select Text mode (텍스트 모드) at the front of the toolbar to type on any page, including a PDF. For example, you can write lecture notes with the pen on your tablet and type a summary on the Mac.</p>
+            <ul>
+              <li><strong>Editing tools.</strong> Use the pen, highlighter, eraser, lasso, text boxes, pictures and page manager as you would on the tablet. In a regular handwritten note, add a blank page, a picture or a PDF. In a PDF note, insert a blank page or duplicate the current page.</li>
+              <li><strong>Text boxes (글상자).</strong> With the selection tool, click a box to select it and drag to move it. In Text mode, drag its border to move it or click inside to type.</li>
+              <li><strong>Reading mode (읽기 모드).</strong> Toggle it from the title bar. Click a page to navigate, or drag across PDF text to select it (section 2-3).</li>
+              <li><strong>AI panel.</strong> Ask about the current view, the note or the full PDF, and use conversations and memos. The Mac can use an AI account you connected on the tablet.</li>
+              <li><strong>Esc</strong> first closes an open card or the AI panel. Press it again to leave the note.</li>
+            </ul>
+            <p>With Drive sync enabled, edits on your Mac upload automatically so you can continue on your tablet.</p>
+          </section>
+
+          <section class="manual-section" id="m5-3">
+            <h2>5-3. Play and transcribe recordings on a Mac</h2>
+            <p>Open a note recorded on the tablet and choose <strong>View recordings and attachments (녹음과 첨부 보기)</strong>. Each recording appears under the same name it has on the tablet.</p>
+            <ul>
+              <li>You can play a recording or export it to a file.</li>
+              <li>Choose <strong>Transcribe on this Mac (이 맥에서 전사)</strong> to transcribe a Korean or English recording using the Mac’s speech recognition. Open View transcript (전사 보기) to read or copy the text.</li>
+            </ul>
+            <h3>Transcribe a tablet recording on your Mac</h3>
+            <ol class="steps">
+              <li><strong>In Mac Settings, open Transcription (전사) and enable Handle tablet transcription requests on this Mac (태블릿이 맡긴 전사를 이 맥에서 하기).</strong></li>
+              <li><strong>On the tablet, tap a recording in Recordings and attachments and choose Transcribe on Mac (맥에서 전사).</strong><br>The tablet confirms that the request has been sent to your Mac.</li>
+              <li><strong>Keep PenLens open on the Mac.</strong><br>It displays the transcription progress and saves the result to the same note.</li>
+            </ol>
+            <div class="callout">
+              <div class="callout-title">On-device transcription</div>
+              <p>Mac speech recognition runs locally, so transcription is free and the audio stays on the Mac during recognition. It requires macOS 26 or later. If the language model is missing, PenLens asks you to prepare it in macOS before trying again.</p>
+            </div>
+          </section>
+
+          <section class="manual-section" id="m6-1">
+            <h2>6-1. Keep older notes on Drive</h2>
+            <p>Free up local space by keeping notes you have not opened for a while in your Google Drive backup. This option is off by default.</p>
+            <ol class="steps">
+              <li><strong>In Settings, Backup and sync, turn on Keep only on Drive (Drive에만 두기).</strong><br>This option appears when Google Drive is connected.</li>
+              <li><strong>Choose a time period.</strong><br>Choose notes that have been unopened for one, three or six months.</li>
+            </ol>
+            <ul>
+              <li>A note kept on Drive still has a cover in the library. Tap it to download and open it.</li>
+              <li>Favorites stay on the device. PenLens also keeps the local copy when it cannot confirm that Drive has the latest version.</li>
+              <li>You can also enable Keep only on Drive in Mac Settings.</li>
+            </ul>
+          </section>
+
+          <section class="manual-section" id="m6-2">
+            <h2>6-2. Update the apps</h2>
+            <h3>Tablet</h3>
+            <ul>
+              <li>The tablet checks GitHub Releases when you reopen PenLens and after sync, at most once every 30 minutes.</li>
+              <li>PenLens downloads the new APK on an unmetered connection, checks its signature and asks you to install it. The first time, Android may ask you to allow app installations from PenLens Next.</li>
+              <li>Installation waits while you edit. To check manually, open Settings, App updates (앱 업데이트), then <strong>Check for updates (업데이트 확인)</strong>.</li>
+            </ul>
+            <h3>Mac</h3>
+            <ul>
+              <li>Since build 101, the Mac app can download updates when you open it or after it receives notes.</li>
+              <li>In Settings, Updates (업데이트), choose <strong>Install and reopen (설치하고 다시 열기)</strong>. PenLens checks that the new build is signed by the same identity as the installed app.</li>
+              <li>From build 104 onward, Google sign-in and AI credentials are held in files protected by this Mac’s Secure Enclave. Another Mac cannot unlock them. Routine updates do not require your login password. Migrating credentials from an older Keychain-based build may prompt for it once.</li>
+            </ul>
+            <div class="callout callout-soft">
+              <div class="callout-title">More help</div>
+              <p>Read the <a href="faq.html">FAQ</a> or post a question on the <a href="https://github.com/JHKS24/penlens-site/issues">GitHub issue tracker</a>.</p>
+            </div>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="lang-en" lang="ko" id="en">
+        <h2>한국어 매뉴얼</h2>
+        <p><a href="../manual.html" hreflang="ko">한국어로 전체 매뉴얼 읽기</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>PenLens, a free note-taking app for Android tablets and Mac</div>
+    <div class="footer-links">
+      <a href="features.html">Features</a>
+      <a href="manual.html">Manual</a>
+      <a href="install.html">Install</a>
+      <a href="faq.html">FAQ</a>
+      <a href="drive.html">Google Drive guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://github.com/JHKS24/penlens-site/issues">Contact</a>
+    </div>
+    <div class="footer-note">Headings use Naver’s MaruBuri typeface, licensed under the SIL Open Font License.</div>
+  </div>
+</footer>
+</body>
+</html>
