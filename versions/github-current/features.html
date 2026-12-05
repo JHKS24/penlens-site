@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능, PenLens</title>
+<meta name="description" content="AI 창과 화면 번역, 녹음과 지금 쪽 찾기, 놓친 부분, 받아쓰기와 전사, 태블릿과 맥 동기화, 필기 도구까지 PenLens에 실제로 들어 있는 기능">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://jhks24.github.io/penlens-site/features.html">
+<link rel="alternate" hreflang="ko" href="https://jhks24.github.io/penlens-site/features.html">
+<link rel="alternate" hreflang="en" href="https://jhks24.github.io/penlens-site/en/features.html">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="icon.svg" alt="">
+      <span>PenLens</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="features.html" aria-current="page">기능</a>
+      <a href="manual.html">매뉴얼</a>
+      <a href="install.html">설치</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a class="nav-cta" href="index.html#download">받기</a>
+          <a href="en/features.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>PenLens에 들어 있는 것</h1>
+      <p class="lead">태블릿 0.9.29와 맥 빌드 192 기준이에요. 두 앱의 메뉴는 한국어이고 영어 화면은 준비 중이에요. 쓰는 순서는 <a href="manual.html">매뉴얼</a>에 있어요.</p>
+      <nav class="anchor-bar" aria-label="이 쪽 차례">
+        <a href="#ai">AI 창과 번역</a>
+        <a href="#lecture">녹음과 수업</a>
+        <a href="#sync">태블릿과 맥</a>
+        <a href="#writing">필기 도구</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="desk moments" id="ai">
+    <div class="wrap">
+      <div class="moments-head">
+        <h2 class="section-title">AI 창과 번역</h2>
+        <p>필기하던 화면에서 나가지 않고 물어요. 보고 있는 쪽이 같이 가요.</p>
+      </div>
+
+      <article class="moment">
+        <div>
+          <h3>보고 있는 쪽이 그대로 가요.</h3>
+          <p>AI 버튼을 누르면 노트 옆에 AI 창이 열려요. 입력칸 위의 단추를 눌러 무엇을 같이 보낼지 골라요.</p>
+          <ul>
+            <li>현재 화면, 이 노트, 필기까지 담은 노트 전체 PDF</li>
+            <li>노트 PDF는 Claude 20MB, OpenAI 45MB, Gemini 14MB, 600쪽까지</li>
+            <li>웹 검색도 칩으로 켜고 끄고, 켠 상태는 다음에도 그대로</li>
+            <li>답 아래에서 바로 복사, 메모로 넣기, 다른 모델로 다시 만들기</li>
+            <li>AI 창을 노트 왼쪽이나 오른쪽으로 옮기고 경계를 끌어 너비 조절하기</li>
+          </ul>
+          <p>대화 목록에서 새 대화를 만들거나 이전 대화를 이어 갈 수 있어요. 노트를 바꿔도 같은 대화를 쓰려면 <strong>대화 유지</strong>, 노트마다 마지막 대화를 열려면 <strong>노트별 대화</strong>를 고르세요.</p>
+          <p>질문과 작성 중인 답변은 자동으로 저장돼요. 기록을 검색해 해당 문답을 열고, 쪽 정보가 있는 기록에서는 질문한 노트의 원래 쪽으로 돌아갈 수 있어요. 대화 목록에서는 선택한 대화 전체를 Markdown, TXT, JSON으로 내보내요.</p>
+          <p class="where">연결: OpenAI API 키, ChatGPT 로그인, Claude API 키, Gemini API 키(지금은 태블릿에서만).</p>
+        </div>
+        <figure>
+          <img src="media/ask.webp" width="2944" height="1896" loading="lazy"
+            alt="노트 옆 AI 창에 질문과 답이 있고, 아래에 현재 화면과 이 노트(4쪽)가 같이 간다고 나오는 화면">
+        </figure>
+      </article>
+
+      <article class="moment">
+        <div>
+          <h3>범위를 골라서, 그 부분만.</h3>
+          <p>수식이나 도표만 펜으로 네모 쳐서 고르면, 그 자리에서 설명을 듣거나 직접 묻거나, 글자를 읽거나, 필기를 텍스트로 바꿔요. 모서리를 끌어 범위를 고칠 수 있어요.</p>
+        </div>
+        <figure class="crop">
+          <img src="media/real-range.webp" width="1843" height="935" loading="lazy"
+            alt="펜으로 고른 네모 범위 아래에 모서리를 끌어 범위 조정, 닫기, 이 범위 설명, 직접 묻기, 글자 읽기, 필기를 텍스트로 단추가 있어요.">
+        </figure>
+      </article>
+
+      <article class="moment">
+        <div>
+          <h3>답은 제 모양으로.</h3>
+          <p>제목, 목록, 표, 코드, LaTeX 수식과 화학식, 누르면 열리는 링크, AI가 그린 도표까지 노트 옆에서 읽어요. 코드의 줄바꿈을 바꾸거나 사진과 도표를 확대해 복사할 수 있어요.</p>
+        </div>
+        <figure class="crop" style="max-width: 400px;">
+          <img src="media/real-answer.webp" width="793" height="1118" loading="lazy"
+            alt="AI 창의 답: 굵은 글씨, 목록, 번호, 표, 인용, 수식이 제 모양으로 나오고, 답 아래에 복사, 메모 추가, 다시 만들기 단추가 있는 화면">
+        </figure>
+      </article>
+
+      <article class="moment">
+        <div>
+          <h3>길게 누르면 AI 도구.</h3>
+          <p>AI 버튼을 길게 누르면 도구가 모여 있어요. 범위 골라 묻기, 화면 번역해서 보기, 필기를 텍스트로, 이 쪽 글자 읽기, 노트 도우미. 요약, 쉽게 설명, 핵심 정리, 문제 풀이 같은 빠른 질문은 AI 창 아래 단추로 있어요.</p>
+        </div>
+        <figure class="crop" style="max-width: 300px;">
+          <img src="media/real-tools.webp" width="578" height="632" loading="lazy"
+            alt="AI 도구 메뉴: AI 창 열기, 범위 골라 묻기, 화면 번역해서 보기, 필기를 텍스트로, 이 쪽 글자 읽기, 노트 도우미">
+        </figure>
+      </article>
+
+      <article class="moment">
+        <div>
+          <h3>영어 슬라이드는, 번역을 겹쳐서.</h3>
+          <p>AI 도구에서 화면 번역해서 보기를 켜면 쪽 위에 번역이 줄마다 겹쳐 나와요. 이 기기에서 무료로(Google 번역 기기 모델) 하거나, 문맥이 중요한 원서는 연결한 AI로 번역해요.</p>
+          <p class="where">기기 번역은 처음 한 번 언어 모델(언어마다 약 30MB, 기본은 Wi-Fi에서만)을 받고, 번역 옆에 Google 표시가 붙어요. 고지는 앱의 설정, 기기 번역과 <a href="https://cloud.google.com/translate">Google Cloud Translation</a>에서 볼 수 있어요.</p>
+        </div>
+        <figure>
+          <img src="media/translate.webp" width="2944" height="1896" loading="lazy"
+            alt="영어 슬라이드에 한국어 번역이 줄마다 겹쳐 나오고 Google 번역 표시가 붙은 화면">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="moments" id="lecture">
+    <div class="wrap">
+      <div class="moments-head">
+        <h2 class="section-title">녹음과 수업</h2>
+        <p>수업, 영어 강의, 회의, 세미나에서 필기하다 놓쳐도 다시 따라잡게요.</p>
+      </div>
+
+      <article class="moment">
+        <div>
+          <h3>녹음은 끊기지 않고, 쪽은 알아서.</h3>
+          <p>녹음 시간, 지금 쪽, 메모, 받아쓰기, 놓친 부분, 끝내기가 녹음 막대 하나에 모여 있어요. 앱을 나가거나 화면을 꺼도 녹음은 이어지고, 알림에서 바로 끝낼 수 있어요.</p>
+          <p>말소리로 지금 설명하는 쪽을 찾아, 수업이 다른 쪽으로 넘어가면 알려 줘요. 기기 안에서 무료로 해요.</p>
+          <p class="where">녹음 중에도 빈 쪽을 더할 수 있어요. 마이크가 막히거나 저장에 문제가 생기면 바로 알리고, 그때까지는 저장해 둬요.</p>
+        </div>
+        <figure class="crop">
+          <img src="media/real-rec-bar.webp" width="1010" height="112" loading="lazy"
+            alt="녹음 막대: 00:05, 4쪽 설명 중, 메모, 받아쓰기, 놓친 부분, 끝내기">
+          <img src="media/real-toast.webp" width="653" height="154" loading="lazy" style="margin-top: 20px; max-width: 62%;"
+            alt="알림: 수업이 4쪽으로 넘어간 것 같아요. 4쪽 보기">
+        </figure>
+      </article>
+
+      <article class="moment">
+        <div>
+          <h3>녹음 메모, 시각이 붙어서.</h3>
+          <p>녹음 중에 메모를 누르면 지금 녹음 시각이 붙은 메모를 빈 곳에 넣어요. 시험 중요, 다시 듣기, 질문할 것, 과제 꼬리표를 달 수 있어요. 나중에 그 시각을 다시 들으면 그 쪽이 열려요.</p>
+          <p>녹음하며 쓴 필기도 쓴 시각을 기억해요. 다시 들으면 아직 안 들린 필기는 흐리게 있다가 그 시각에 진해지고, 필기를 누르면 그 필기를 쓸 때부터 들려요. 맥에서도 같아요.</p>
+        </div>
+        <figure class="crop" style="max-width: 420px;">
+          <img src="media/real-memo.webp" width="806" height="606" loading="lazy"
+            alt="녹음 메모 창: 녹음 0:01, 1쪽, 꼬리표와 메모 입력칸, 노트에 넣기 단추">
+        </figure>
+      </article>
+
+      <article class="moment">
+        <div>
+          <h3>놓친 부분, 한 번 누르면.</h3>
+          <p>그때까지의 수업을 글로 바꿔, 지금 다루는 내용, 놓친 내용, 필기와 이어지는 곳을 정리해 줘요. 답 아래 단추로 그 쪽으로 가서 구절을 표시하거나, 노트에 메모로 넣어요.</p>
+          <p class="where">OpenAI API 키가 필요해요. 요금은 내 OpenAI 계정에 나와요. 길게 누르면 녹음하면 쪽 자동으로 찾기, 녹음하는 동안 계속 글로 바꾸기, 지금까지 전사 보기를 고를 수 있어요.</p>
+        </div>
+        <figure>
+          <img src="media/missed.webp" width="2944" height="1896" loading="lazy"
+            alt="녹음 막대에 5쪽 설명 중이 보이고, AI 창이 놓친 부분을 정리해 노트에 메모로 넣은 화면">
+        </figure>
+      </article>
+
+      <article class="moment">
+        <div>
+          <h3>받아쓰기, 말하는 대로.</h3>
+          <p>말하는 대로 화면 아래에 글이 나오고, 노트에 넣으면 PDF 글자를 피해 빈 곳에 글상자로 들어가요. 녹음과 같이 써도 녹음은 끊기지 않아요.</p>
+          <p class="where">기기 음성 인식은 한국어나 영어 중 하나로, 무료예요. OpenAI로 하면 한국어와 영어가 섞여도 받아 적어요.</p>
+        </div>
+        <figure>
+          <img src="media/dictation.webp" width="2944" height="1896" loading="lazy"
+            alt="영어 슬라이드 아래 받아쓰기 띠에 교수님 말이 글로 나오고 노트에 넣기 단추가 있는 화면">
+        </figure>
+      </article>
+
+      <article class="moment wide">
+        <div class="moment-text">
+          <h3>전사, 세 곳 중에서.</h3>
+          <p>끝난 녹음을 글로 바꿀 곳을 골라요. 이 기기에서(무료, 보내는 것 없음), 맥에서(무료), OpenAI로(API 요금). 맥에 맡기면 맥에서 PenLens가 켜져 있을 때 전사해서 그 노트에 넣어 줘요.</p>
+          <p class="where">맥 전사는 macOS 26 이상에서 돼요. OpenAI는 25MB가 넘는 녹음을 받지 않아요.</p>
+        </div>
+        <figure>
+          <img src="media/transcribe.webp" width="3716" height="1464" loading="lazy"
+            alt="태블릿이 맥에 전사를 맡겼고, 맥 창에 이 노트에 전사를 저장했어요, 태블릿에는 그 전사가 열려 있는 화면">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="desk moments" id="sync">
+    <div class="wrap">
+      <div class="moments-head">
+        <h2 class="section-title">태블릿과 맥</h2>
+        <p>서버 없이, 내 Google Drive 안의 PenLens 전용 숨김 폴더(<code>drive.appdata</code>)로 두 기기가 노트를 주고받아요.</p>
+      </div>
+
+      <article class="moment wide">
+        <div class="moment-text">
+          <h3>쓰다 멈추면, 맥에 와 있어요.</h3>
+          <p>인터넷에 연결하면 바뀐 부분을 자동으로 주고받아요. 노트에 붙인 AI 대화와 메모도 함께 옮겨져요. 바뀐 내용이 없으면 동기화 표시는 그대로예요.</p>
+          <ul>
+            <li>맥에서 편집: 펜, 형광펜, 지우개, 올가미, 텍스트 상자, 그림, 페이지 관리, PDF 위 텍스트 모드, 북마크</li>
+            <li>PDF 글자 고르기: 인쇄된 글자를 태블릿은 길게 눌러서, 맥은 끌어서 골라 복사하거나 AI에게 바로 물어요</li>
+            <li>맥 서재: 새 노트, PDF 가져오기, 폴더 정리, 끌어다 놓기, 녹음 재생. PDF는 백그라운드에서 가져오고, 창 크기를 바꿀 때는 이미 그린 표지를 다시 써요.</li>
+            <li>AI 연결 공유: 한 기기에서 넣은 키와 ChatGPT 로그인을 암호화해 두 기기가 같이 써요</li>
+            <li>원하면 백업 암호 문구로 노트를 암호화해 올려요</li>
+            <li>오래 안 연 노트는 Drive에만 두기(1, 3, 6개월)로 기기 공간을 비워요</li>
+          </ul>
+          <p class="where">권한과 지우는 법은 <a href="drive.html">Google Drive 안내</a>에 있어요.</p>
+        </div>
+        <figure>
+          <img src="media/sync.webp" width="3716" height="1128" loading="lazy"
+            alt="태블릿과 맥에 같은 노트가 열려 있고 가운데에 내 Google Drive, PenLens 전용 숨김 폴더가 있는 그림">
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="moments" id="writing">
+    <div class="wrap">
+      <div class="moments-head">
+        <h2 class="section-title">필기 도구</h2>
+        <p>삼성 노트에 익숙한 손이 바로 쓸 수 있게 도구를 놓았어요. 세로 화면이나 좁은 창에서도 도구가 잘리지 않아요.</p>
+      </div>
+
+      <article class="moment">
+        <div>
+          <h3>펜은 한 번 더 누르면 설정.</h3>
+          <p>쓰고 있는 펜을 한 번 더 누르면 펜 카드가 열려요. 볼펜, 만년필, 연필, 붓펜, 캘리그래피 펜 중에서 고르고, 굵기와 필압 따라 굵기, 도형 자동 보정, 색을 바로 바꿔요.</p>
+          <p class="where">지우개는 획, 부분, 영역으로 지우고, 형광펜만 지우기도 돼요.</p>
+        </div>
+        <figure class="crop" style="max-width: 420px;">
+          <img src="media/real-pen.webp" width="790" height="1040" loading="lazy"
+            alt="펜 카드: 펜 다섯 종류, 굵기 38, 고정 굵기와 필압 따라 굵기, 도형 자동 보정, 색">
+        </figure>
+      </article>
+
+      <dl class="needs-list" style="margin-top: 0;">
+        <div>
+          <dt>선택과 넣기</dt>
+          <dd>자유형이나 사각형으로 골라 옮기고 붙여요. 텍스트 상자, 이미지, 카메라, 파일 첨부, 녹음과 받아쓰기를 넣기 메뉴에서 바로 넣어요.</dd>
+        </div>
+        <div>
+          <dt>외부 이미지와 시각화</dt>
+          <dd>ChatGPT 등에서 저장한 사진, HTML, SVG, 웹 페이지가 들어 있는 ZIP을 가져올 수 있어요. 태블릿에서는 노트의 더 보기 → 아티팩트 → 파일 가져와 연결을, 맥에서는 녹음과 첨부 보기 → 이미지·시각화 가져오기를 열어요. 보낼 장면을 띄운 뒤 AI 참고로 고르세요.</dd>
+        </div>
+        <div>
+          <dt>PDF와 페이지</dt>
+          <dd>손글씨 노트에는 이미지나 PDF를 쪽으로 삽입할 수 있고, 여러 쪽을 선택해 지우거나 복제할 수 있어요. PDF 노트에서도 페이지 관리로 빈 쪽을 추가하거나 필기한 쪽을 복제할 수 있어요. 여러 쪽을 골라 함께 옮기면 그 순서로 새 PDF를 내보내요. 원본 PDF는 그대로예요. 태블릿에서는 긴 노트나 PDF를 두 손가락으로 확대할 때 손가락 아래 내용이 밀리는 현상을 줄였어요.</dd>
+        </div>
+        <div>
+          <dt>삼성 노트 가져오기와 복사</dt>
+          <dd>태블릿 서재에서 더보기 → 삼성 노트 가져오기로 .sdocx 파일을 열면 지원하는 펜 획, 글, 사진을 편집할 수 있어요. 두 앱 사이에 복사한 필기는 이미지로 붙어요. PenLens 안에서 복사한 획과 글상자, 사진은 따로 편집할 수 있어요.</dd>
+        </div>
+        <div>
+          <dt>S Pen 에어 액션</dt>
+          <dd>에어 액션의 앱별 액션에서 PenLens를 켜면 블루투스 S펜으로 화면에서 떨어져 즐겨찾는 펜을 바꿀 수 있어요. 두 번 누르면 펜과 지우개를 전환하고, 왼쪽·오른쪽으로 흔들면 실행 취소·다시 실행해요. 화면에 대기 전부터 버튼을 누르면 그 획은 지우개가 되고, 쓰던 도중 누르면 그 획은 계속 필기해요.</dd>
+        </div>
+        <div>
+          <dt>다크 모드</dt>
+          <dd>태블릿과 맥 모두 시스템 따르기, 밝게, 어둡게 중에서 골라요. 어두운 화면에서는 손글씨 노트도 삼성 노트처럼 밝기만 뒤집어 어둡게 보여요. PDF와 넣은 그림은 원래 색 그대로예요.</dd>
+        </div>
+        <div>
+          <dt>업데이트</dt>
+          <dd>두 앱 모두 새 판을 스스로 확인해 받아 두고, 서명을 검사한 뒤 업데이트해요.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="en-block">
+    <div class="wrap">
+      <div class="lang-en" lang="en" id="en">
+        <h2>In English</h2>
+        <p>
+          <strong>AI panel and translation:</strong> Send the current page, a lassoed region, or the whole annotated PDF to your own OpenAI API key, Claude API key, Gemini API key (tablet only for now), or ChatGPT sign-in. Answers render Markdown, tables, code, LaTeX math, and diagrams. Free on-device screen translation uses Google Translate (Google ML Kit on-device translation) with no AI key required; see <a href="https://cloud.google.com/translate">Google Cloud Translation</a>.
+        </p>
+        <p>
+          <strong>Recording and lectures:</strong> Background and screen-off recording, timestamped memos, free on-device page tracking from speech, "what did I miss" summaries (requires your OpenAI API key), live dictation (free on-device for Korean or English, or OpenAI for mixed languages), and transcription on the tablet, on the Mac (macOS 26 or later), or via OpenAI.
+        </p>
+        <p>
+          <strong>Tablet and Mac sync:</strong> Automatic delta sync through your own Google Drive <code>drive.appdata</code> folder with optional encryption and shared encrypted AI credentials. Both apps support pen and text editing, page management, dark mode, and in-app updates.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>PenLens, 안드로이드 태블릿과 맥을 위한 무료 필기 앱</div>
+    <div class="footer-links">
+      <a href="features.html">기능</a>
+      <a href="manual.html">매뉴얼</a>
+      <a href="install.html">설치</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="drive.html">Google Drive 안내</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="https://github.com/JHKS24/penlens-site/issues">문의</a>
+    </div>
+    <div class="footer-note">제목 글꼴은 네이버 마루 부리(SIL Open Font License)를 써요.</div>
+  </div>
+</footer>
+</body>
+</html>

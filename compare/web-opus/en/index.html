@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>PenLens — Keep the thought. Stay on the page.</title>
+  <meta name="description" content="Write on PDFs, ask about the page, and continue the same notebook on your Mac. Free for Android tablets and Apple Silicon Macs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Grounds */
+      --bg-page: #ffffff;
+      --bg-sync: #fafafa;
+      --bg-ai-panel: #fafafa;
+      --bg-capture: #f7f7f7;
+      --bg-import: #f8f6f9;
+      --bg-hero-ring: #f0f0f0;
+
+      /* Ink */
+      --ink-heading: #222222;
+      --ink-dark: #333333;
+      --ink-body: #666666;
+      --ink-fine: #777777;
+      --ink-muted: #888888;
+      --ink-meta: #aaaaaa;
+      --ink-ai-text: #999999;
+      --ink-ai-bar: #bbbbbb;
+
+      /* Lines */
+      --line-btn: #dddddd;
+      --line-ai: #eeeeee;
+      --line-faq: #cccccc;
+
+      /* Tiles & Brand */
+      --tile-bg: #e6e6e6;
+      --tile-bg-hover: #dddddd;
+      --brand-blue: #364D9B;
+      --tile-glyph: #34519b;
+      --beta-bg: #2e529c;
+
+      /* Inside product screens */
+      --scr-ink: #1a1a1a;
+      --scr-pen: #111111;
+      --scr-active: #242424;
+      --scr-pdf: #e4584e;
+      --scr-page-a: #d8dad9;
+      --scr-page-b: #d3d3d3;
+      --scr-sel-bg: #f4f4f4;
+      --scr-sel-ink: #444444;
+      --scr-mac-bar: #454545;
+      --scr-mac-side: #929292;
+      --scr-mac-rule: #e5e5e5;
+      --scr-mac-row: #f3f3f3;
+      --scr-sync-blue: #3b82f6;
+      --scr-stroke: #3a7cd6;
+      --scr-stroke-bg: #dfe6f0;
+      --scr-handle: #4a90e2;
+      --scr-handle-bg: #e3edf8;
+      --scr-cap-tile: #f1f1f1;
+      --scr-thumb: #f5f5f5;
+      --scr-import-copy: #4b5563;
+
+      /* Typography */
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+      /* Shadows */
+      --shadow-hero: 0 22px 44px rgba(17, 17, 17, 0.13);
+      --shadow-device: 0 18px 36px rgba(17, 17, 17, 0.13);
+      --shadow-ai-panel: 0 10px 28px rgba(17, 17, 17, 0.06);
+      --shadow-ai-bubble: 0 8px 20px rgba(17, 17, 17, 0.07);
+      --shadow-import: 0 20px 40px rgba(17, 17, 17, 0.13);
+
+      /* Layout */
+      --col-max: 1060px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 25px;
+      font-weight: 400;
+      overflow-x: hidden;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--brand-blue);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--col-max);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Typography helpers */
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .muted {
+      color: var(--ink-muted);
+    }
+
+    .lead-ink {
+      color: var(--ink-heading);
+    }
+
+    /* Header */
+    .site-header {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-dark);
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-heading);
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-heading);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 4px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: 0;
+      padding: 4px 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .lang-btn.is-active {
+      color: var(--ink-heading);
+    }
+
+    .lang-btn svg {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-body);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 83px;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 60px;
+      line-height: 69px;
+      font-weight: 200;
+      letter-spacing: -1.5px;
+      color: var(--ink-heading);
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .hero-sub {
+      margin: 28px auto 0;
+      max-width: 740px;
+      font-size: 21px;
+      line-height: 29px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    .download-actions {
+      margin-top: 35px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--line-btn);
+      border-radius: 4px;
+      padding: 17px 20px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-body);
+      transition: border-color 160ms ease, transform 120ms ease;
+    }
+
+    .dl-btn:hover {
+      border-color: var(--ink-body);
+    }
+
+    .dl-btn:active {
+      transform: translateY(1px);
+    }
+
+    .dl-btn-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      transition: transform 160ms ease;
+    }
+
+    .dl-btn:hover .dl-btn-icon {
+      transform: translateY(-2px);
+    }
+
+    .hero-fine {
+      margin: 12px auto 0;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-fine);
+    }
+
+    /* Hero Tablet Demo */
+    .hero-demo-wrap {
+      margin-top: 67px;
+    }
+
+    .hero-tablet {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1060 / 734;
+      background-color: var(--bg-hero-ring);
+      border-radius: 17px;
+      padding: 22px 29px;
+      box-shadow: var(--shadow-hero);
+      overflow: hidden;
+    }
+
+    .hero-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-page);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-topbar {
+      height: 36px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--line-ai);
+      flex-shrink: 0;
+      background: #ffffff;
+      z-index: 2;
+    }
+
+    .pdf-topbar-left,
+    .pdf-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pdf-doc-name {
+      color: var(--scr-ink);
+      font-weight: 700;
+    }
+
+    .pdf-stage {
+      position: relative;
+      flex: 1;
+      padding: 16px 45px 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .pdf-scan-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.06);
+      border: 1px solid #eeeeee;
+    }
+
+    .pdf-thumbs {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px;
+      border-radius: 4px;
+    }
+
+    .pdf-thumb {
+      width: 36px;
+      height: 48px;
+      object-fit: cover;
+      background-color: var(--scr-thumb);
+      border: 1px solid #e5e5e5;
+      filter: grayscale(100%);
+    }
+
+    .pdf-thumb.is-current {
+      border: 2px solid var(--ink-muted);
+    }
+
+    /* Contextual AI Panel */
+    .ai-panel {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      width: 290px;
+      min-height: 280px;
+      background-color: var(--bg-ai-panel);
+      border: 1px solid var(--line-btn);
+      border-radius: 5px;
+      padding: 16px;
+      box-shadow: var(--shadow-ai-panel);
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      z-index: 5;
+    }
+
+    .ai-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ai-panel-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 700;
+      color: var(--ink-heading);
+    }
+
+    .ai-panel-title svg {
+      width: 14px;
+      height: 14px;
+      color: var(--brand-blue);
+    }
+
+    .ai-panel-ctrls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .ai-panel-label {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-muted);
+    }
+
+    .ai-bubble {
+      margin-top: 10px;
+      background-color: #ffffff;
+      border: 1px solid var(--line-ai);
+      border-radius: 44px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-ai-bubble);
+      font-size: 22px;
+      line-height: 31px;
+      font-weight: 400;
+      color: var(--ink-ai-text);
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .ai-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-btn);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-ai-bar);
+    }
+
+    .ai-bar-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ai-bar-item svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Section Headings */
+    .sec-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 44px;
+      line-height: 53px;
+      font-weight: 200;
+      letter-spacing: -1.5px;
+      color: var(--ink-heading);
+    }
+
+    .row-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 39px;
+      font-weight: 200;
+      letter-spacing: -1.5px;
+      color: var(--ink-heading);
+    }
+
+    .essay {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 40px;
+      font-weight: 300;
+      color: var(--ink-body);
+    }
+
+    /* Features Section */
+    .features-sec {
+      padding-top: 74px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 540px;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .features-essay {
+      margin-top: 60px;
+    }
+
+    .feature-tiles {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .feature-tile {
+      background-color: var(--tile-bg);
+      border-radius: 6px;
+      padding: 22px;
+      min-height: 141px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background-color 150ms ease;
+    }
+
+    .feature-tile:hover {
+      background-color: var(--tile-bg-hover);
+    }
+
+    .feature-tile svg {
+      width: 26px;
+      height: 26px;
+      color: var(--tile-glyph);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feature-tile-title {
+      font-size: 21px;
+      line-height: 27px;
+      font-weight: 700;
+      color: var(--ink-heading);
+    }
+
+    /* Beta Mac Device */
+    .mac-frame {
+      width: 100%;
+      aspect-ratio: 540 / 366;
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-device);
+      border: 1px solid #ececec;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .mac-toolbar {
+      height: 32px;
+      border-bottom: 1px solid var(--scr-mac-bar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .mac-tb-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .beta-pill {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--beta-bg);
+      color: var(--ink-meta);
+      font-size: 10px;
+      line-height: 14px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 30px;
+    }
+
+    .mac-tb-title {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 700;
+      color: var(--scr-ink);
+    }
+
+    .mac-tb-done {
+      font-size: 12px;
+      color: var(--ink-body);
+    }
+
+    .mac-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .mac-sidebar {
+      width: 135px;
+      border-right: 1px solid var(--scr-mac-rule);
+      padding: 10px 8px 8px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--scr-mac-side);
+      flex-shrink: 0;
+    }
+
+    .mac-side-item {
+      padding: 4px 6px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mac-side-item.is-selected {
+      background-color: var(--scr-mac-row);
+      color: var(--scr-ink);
+      font-weight: 700;
+    }
+
+    .mac-side-book {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      background-color: var(--scr-mac-row);
+      border-radius: 4px;
+      color: var(--scr-ink);
+      font-size: 11px;
+    }
+
+    .mac-side-thumb {
+      width: 22px;
+      height: 30px;
+      object-fit: cover;
+      border: 1px solid #dddddd;
+      flex-shrink: 0;
+    }
+
+    .mac-content {
+      flex: 1;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mac-doc-heading {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 700;
+      color: var(--scr-ink);
+    }
+
+    .mac-canvas-page {
+      flex: 1;
+      background-color: var(--scr-page-a);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .handwritten-chip {
+      background-color: var(--scr-stroke-bg);
+      color: var(--scr-stroke);
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 300;
+      padding: 14px 24px;
+      border-radius: 6px;
+      letter-spacing: -0.5px;
+      transform: rotate(-2deg);
+    }
+
+    .tool-rail {
+      width: 36px;
+      border-left: 1px solid var(--scr-mac-rule);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--scr-pen);
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .tool-rail-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--scr-pen);
+    }
+
+    .tool-rail-btn.is-active {
+      background-color: var(--scr-active);
+      color: #ffffff;
+    }
+
+    .tool-rail-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Walkthrough Rows */
+    .walkthrough-sec {
+      padding-top: 102px;
+    }
+
+    .wt-row {
+      display: grid;
+      grid-template-columns: 540px 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .wt-row--reverse {
+      grid-template-columns: 1fr 540px;
+    }
+
+    .wt-row + .wt-row {
+      margin-top: 116px;
+    }
+
+    .wt-row:nth-child(3) {
+      margin-top: 122px;
+    }
+
+    .wt-copy {
+      margin: 22px 0 0;
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--ink-body);
+    }
+
+    .wt-lead {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 32px;
+      font-weight: 300;
+      color: var(--ink-heading);
+    }
+
+    .wt-caption {
+      margin: 50px 0 0;
+      font-size: 16px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    /* Small Tablet Device (540 x 366) */
+    .small-tablet {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 540 / 366;
+      background-color: var(--scr-page-b);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow-device);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .small-tablet-inner {
+      flex: 1;
+      background-color: #ffffff;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .small-tablet-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .annotate-sheet {
+      flex: 1;
+      padding: 18px 20px;
+      position: relative;
+      color: var(--scr-ink);
+      font-size: 12px;
+      line-height: 19px;
+    }
+
+    .annotate-sheet h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+    }
+
+    .annotate-sheet h5 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+
+    .annotate-sheet p {
+      margin: 0 0 8px;
+      font-size: 11px;
+      line-height: 17px;
+      color: var(--ink-body);
+    }
+
+    .sel-frame {
+      position: relative;
+      background-color: var(--scr-sel-bg);
+      color: var(--scr-sel-ink);
+      padding: 6px 8px;
+      border-radius: 3px;
+      border: 1px solid #e0e0e0;
+      margin: 6px 0 8px;
+      font-size: 11px;
+      line-height: 17px;
+    }
+
+    .sel-handle {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--scr-handle);
+      border: 2px solid var(--scr-handle-bg);
+    }
+
+    .annotate-stroke-svg {
+      position: absolute;
+      right: 18px;
+      top: 78px;
+      width: 96px;
+      height: 86px;
+      pointer-events: none;
+    }
+
+    .annotate-stroke-path {
+      fill: none;
+      stroke: var(--scr-stroke);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 280;
+      stroke-dashoffset: 0;
+    }
+
+    /* Ask Row Tablet */
+    .ask-sheet {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 10.5px;
+      line-height: 16px;
+      color: var(--ink-body);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ask-sheet h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--scr-ink);
+    }
+
+    .ask-ai-panel {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 215px;
+      background-color: var(--bg-ai-panel);
+      border: 1px solid var(--line-btn);
+      border-radius: 5px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-ai-panel);
+      z-index: 4;
+    }
+
+    .ask-ai-panel .ai-bubble {
+      font-size: 13px;
+      line-height: 19px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      margin-top: 6px;
+    }
+
+    /* Lecture Catch-up Tablet */
+    .lecture-bar {
+      height: 32px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--line-ai);
+      background: #ffffff;
+    }
+
+    .pdf-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--scr-pdf);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .lecture-video-wrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .lecture-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lecture-controls {
+      height: 36px;
+      padding: 0 12px;
+      background: #ffffff;
+      border-top: 1px solid var(--line-ai);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-body);
+    }
+
+    .lecture-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lecture-pill {
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--scr-mac-row);
+      color: var(--scr-ink);
+      font-weight: 700;
+    }
+
+    /* Capture Features Section */
+    .capture-sec {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .capture-sub {
+      margin: 24px auto 0;
+      font-size: 18px;
+      line-height: 25px;
+      color: var(--ink-body);
+    }
+
+    .capture-panel {
+      margin-top: 46px;
+      background-color: var(--bg-capture);
+      border-radius: 8px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 44px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .capture-lead {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 32px;
+      font-weight: 300;
+      color: var(--ink-heading);
+    }
+
+    .capture-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .capture-tile {
+      background-color: #ffffff;
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 700;
+      color: var(--ink-heading);
+    }
+
+    .capture-glyph {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      background-color: var(--scr-cap-tile);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--tile-glyph);
+      flex-shrink: 0;
+    }
+
+    .capture-glyph svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Sync Band (Full-Width) */
+    .sync-band {
+      width: 100%;
+      background-color: var(--bg-sync);
+      padding: 100px 0;
+    }
+
+    .sync-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .sync-essay {
+      margin-top: 32px;
+    }
+
+    .sync-tiles {
+      margin-top: 65px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .sync-tile {
+      background-color: var(--tile-bg);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      line-height: 23px;
+      font-weight: 700;
+      color: var(--ink-heading);
+      transition: background-color 150ms ease;
+    }
+
+    .sync-tile:hover {
+      background-color: var(--tile-bg-hover);
+    }
+
+    .sync-tile svg {
+      width: 22px;
+      height: 22px;
+      color: var(--tile-glyph);
+      flex-shrink: 0;
+    }
+
+    .wide-tablet-wrap {
+      margin-top: 96px;
+    }
+
+    .wide-tablet {
+      width: 100%;
+      aspect-ratio: 1060 / 692;
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 32px 38px;
+      box-shadow: var(--shadow-hero);
+      border: 1px solid #ececec;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .wide-tablet-screen {
+      flex: 1;
+      border: 1px solid var(--line-ai);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .wide-tablet-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .wide-book-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wide-book-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+    }
+
+    .wide-selection-overlay {
+      position: absolute;
+      left: 12%;
+      top: 34%;
+      background: rgba(244, 244, 244, 0.9);
+      border: 1px solid #cccccc;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--scr-sel-ink);
+      font-weight: 700;
+    }
+
+    .sync-glyph-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background-color: var(--scr-handle-bg);
+      color: var(--scr-sync-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sync-glyph-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .sync-bottom-copy {
+      margin: 112px auto 0;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .sync-sub-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 42px;
+      line-height: 50px;
+      font-weight: 200;
+      letter-spacing: -1.5px;
+      color: var(--ink-heading);
+    }
+
+    .sync-desc {
+      margin: 28px 0 0;
+      font-size: 17px;
+      line-height: 25px;
+      color: var(--ink-body);
+    }
+
+    .sync-guide-note {
+      margin: 34px 0 0;
+      font-size: 16px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    .sync-guide-link {
+      color: var(--ink-heading);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Import Section */
+    .import-sec {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .import-sub {
+      margin: 24px auto 0;
+      font-size: 18px;
+      line-height: 25px;
+      color: var(--ink-body);
+    }
+
+    .import-window {
+      margin: 48px auto 0;
+      max-width: 832px;
+      min-height: 512px;
+      background-color: var(--bg-import);
+      border-radius: 16px;
+      box-shadow: var(--shadow-import);
+      border: 1px solid #ece9ef;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .import-toolbar {
+      height: 48px;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--scr-mac-rule);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .import-tb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .import-tb-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-body);
+    }
+
+    .win-dots {
+      display: inline-flex;
+      gap: 6px;
+      margin-left: 6px;
+    }
+
+    .win-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #dddddd;
+    }
+
+    .import-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .import-sidebar {
+      width: 160px;
+      background-color: #ffffff;
+      border-right: 1px solid var(--scr-mac-rule);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--scr-mac-side);
+      flex-shrink: 0;
+    }
+
+    .import-side-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .import-side-item.is-active {
+      background-color: var(--scr-mac-row);
+      color: var(--scr-ink);
+      font-weight: 700;
+    }
+
+    .import-side-item svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .import-main {
+      flex: 1;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .import-lead-copy {
+      margin: 0;
+      font-size: 21px;
+      line-height: 32px;
+      color: var(--scr-import-copy);
+    }
+
+    .import-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-dark {
+      background-color: var(--ink-dark);
+      color: #ffffff;
+      border: 1px solid var(--ink-dark);
+      border-radius: 4px;
+      padding: 11px 22px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 400;
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: var(--ink-body);
+      border: 1px solid var(--line-btn);
+      border-radius: 4px;
+      padding: 11px 22px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 400;
+    }
+
+    .import-points {
+      margin: 32px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--scr-import-copy);
+    }
+
+    .import-points li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .import-points li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+
+    .import-footnote {
+      margin: 46px auto 0;
+      max-width: 560px;
+      font-size: 17px;
+      line-height: 24px;
+      color: var(--ink-body);
+    }
+
+    /* Download Section */
+    .download-sec {
+      padding: 80px 0 100px;
+      text-align: center;
+    }
+
+    .big-app-icon {
+      width: 188px;
+      height: 188px;
+      margin: 0 auto;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(17, 17, 17, 0.12);
+    }
+
+    .download-heading {
+      margin-top: 50px;
+      margin-bottom: 50px;
+    }
+
+    .download-reqs {
+      margin: 14px auto 0;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-fine);
+    }
+
+    /* FAQ Section */
+    .faq-sec {
+      padding: 100px 0 156px;
+      text-align: center;
+    }
+
+    .faq-intro {
+      margin: 24px auto 0;
+      font-size: 18px;
+      line-height: 25px;
+      color: var(--ink-body);
+    }
+
+    .faq-list {
+      margin: 44px auto 0;
+      max-width: 830px;
+      text-align: left;
+      border-bottom: 1px solid var(--line-faq);
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--line-faq);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: 0;
+      padding: 27px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      font-size: 18px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-heading);
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--ink-body);
+      flex-shrink: 0;
+      transition: transform 200ms ease;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 4px 26px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-body);
+    }
+
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line-btn);
+      padding: 28px 0 46px;
+      font-size: 15px;
+      line-height: 21px;
+      color: var(--ink-body);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-heading);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Motion states (enabled only when JS adds .js-motion) */
+    .js-motion .hero-line {
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+    }
+
+    .js-motion.is-loaded .hero-line {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .js-motion.is-loaded .hero-line--2 {
+      transition-delay: 120ms;
+    }
+
+    .js-motion .hero-fade {
+      opacity: 0;
+      transition: opacity 500ms ease;
+    }
+
+    .js-motion.is-loaded .hero-fade {
+      opacity: 1;
+      transition-delay: 370ms;
+    }
+
+    .js-motion .hero-tablet {
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 400ms, opacity 900ms ease 400ms;
+    }
+
+    .js-motion.is-loaded .hero-tablet {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .js-motion .hero-ai-panel {
+      transform: translateX(28px);
+      opacity: 0;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 1200ms, opacity 500ms ease 1200ms;
+    }
+
+    .js-motion.is-loaded .hero-ai-panel {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .js-motion .hero-ai-bubble {
+      transform: translateY(10px);
+      opacity: 0;
+      transition: transform 450ms ease 1400ms, opacity 450ms ease 1400ms;
+    }
+
+    .js-motion.is-loaded .hero-ai-bubble {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .js-motion .reveal-mac {
+      transform: scale(1.02);
+      opacity: 0;
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 800ms ease;
+    }
+
+    .js-motion .reveal-mac.is-visible {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .js-motion .reveal-tile {
+      opacity: 0;
+      transition: opacity 500ms ease, background-color 150ms ease;
+    }
+
+    .js-motion .reveal-tile.is-visible {
+      opacity: 1;
+    }
+
+    .js-motion .annotate-stroke-path {
+      stroke-dashoffset: 280;
+      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-motion .is-visible .annotate-stroke-path {
+      stroke-dashoffset: 0;
+    }
+
+    .js-motion .annotate-sel-reveal {
+      opacity: 0;
+      transition: opacity 300ms ease 850ms;
+    }
+
+    .js-motion .is-visible .annotate-sel-reveal {
+      opacity: 1;
+    }
+
+    .js-motion .ask-ai-panel {
+      transform: translateX(20px);
+      opacity: 0;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms, opacity 500ms ease 300ms;
+    }
+
+    .js-motion .is-visible .ask-ai-panel {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .js-motion .import-window {
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+    }
+
+    .js-motion .import-window.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .js-motion .import-points li {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .js-motion .import-window.is-visible .import-points li:nth-child(1) {
+      opacity: 1;
+      transition-delay: 200ms;
+    }
+
+    .js-motion .import-window.is-visible .import-points li:nth-child(2) {
+      opacity: 1;
+      transition-delay: 280ms;
+    }
+
+    .js-motion .import-window.is-visible .import-points li:nth-child(3) {
+      opacity: 1;
+      transition-delay: 360ms;
+    }
+
+    /* Responsive: ~1100px */
+    @media (max-width: 1120px) {
+      .container {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .wt-row,
+      .wt-row--reverse {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* Responsive: <= 760px */
+    @media (max-width: 760px) {
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .site-header {
+        height: auto;
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .header-nav {
+        width: 100%;
+        gap: 16px;
+        font-size: 13px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .lang-switch {
+        margin-left: 0;
+        gap: 8px;
+      }
+
+      .lang-btn {
+        font-size: 13px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-title {
+        font-size: 38px;
+        line-height: 46px;
+        letter-spacing: -1px;
+      }
+
+      .hero-sub {
+        font-size: 17px;
+        line-height: 25px;
+      }
+
+      .download-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .dl-btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 14px;
+        padding: 13px 16px;
+      }
+
+      .dl-btn-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .hero-fine,
+      .download-reqs {
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .hero-tablet,
+      .mac-frame,
+      .small-tablet,
+      .wide-tablet {
+        aspect-ratio: auto;
+        height: 260px;
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .pdf-stage {
+        padding: 8px 12px 44px;
+      }
+
+      .pdf-thumbs {
+        left: 8px;
+        bottom: 8px;
+        gap: 4px;
+      }
+
+      .pdf-thumb {
+        width: 24px;
+        height: 32px;
+      }
+
+      .ai-panel {
+        width: 155px;
+        min-height: 140px;
+        padding: 8px;
+        right: 8px;
+        bottom: 8px;
+      }
+
+      .ai-panel-title {
+        font-size: 11px;
+      }
+
+      .ai-panel-label {
+        margin-top: 4px;
+        font-size: 10px;
+      }
+
+      .ai-bubble {
+        font-size: 11px;
+        line-height: 15px;
+        padding: 8px 10px;
+        border-radius: 14px;
+        margin-top: 6px;
+      }
+
+      .ai-bar {
+        display: none;
+      }
+
+      .features-grid,
+      .wt-row,
+      .wt-row--reverse,
+      .sync-top,
+      .capture-panel {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .wt-row + .wt-row,
+      .wt-row:nth-child(3) {
+        margin-top: 64px;
+      }
+
+      .sec-heading,
+      .sync-sub-heading {
+        font-size: 32px;
+        line-height: 40px;
+      }
+
+      .row-heading {
+        font-size: 28px;
+        line-height: 35px;
+      }
+
+      .essay {
+        font-size: 23px;
+        line-height: 32px;
+      }
+
+      .feature-tiles,
+      .sync-tiles,
+      .capture-tiles {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-tile {
+        min-height: auto;
+      }
+
+      .feature-tile-title {
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      .mac-sidebar {
+        width: 90px;
+        font-size: 10px;
+      }
+
+      .capture-panel {
+        padding: 24px 20px;
+      }
+
+      .wide-tablet-wrap {
+        margin-top: 48px;
+      }
+
+      .sync-bottom-copy {
+        margin-top: 56px;
+      }
+
+      .import-window {
+        min-height: auto;
+      }
+
+      .import-body {
+        flex-direction: column;
+      }
+
+      .import-sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: 0;
+        border-bottom: 1px solid var(--scr-mac-rule);
+        padding: 10px;
+      }
+
+      .import-main {
+        padding: 24px 20px;
+      }
+
+      .import-lead-copy {
+        font-size: 17px;
+        line-height: 25px;
+      }
+
+      .big-app-icon {
+        width: 120px;
+        height: 120px;
+        border-radius: 20px;
+      }
+
+      .faq-sec {
+        padding: 72px 0 96px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js-motion .hero-line,
+      .js-motion .hero-fade,
+      .js-motion .hero-tablet,
+      .js-motion .hero-ai-panel,
+      .js-motion .hero-ai-bubble,
+      .js-motion .reveal-mac,
+      .js-motion .reveal-tile,
+      .js-motion .annotate-stroke-path,
+      .js-motion .annotate-sel-reveal,
+      .js-motion .ask-ai-panel,
+      .js-motion .import-window,
+      .js-motion .import-points li {
+        transform: none !important;
+        opacity: 1 !important;
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+      }
+
+      .faq-chevron,
+      .dl-btn,
+      .feature-tile,
+      .sync-tile {
+        transition-duration: 150ms !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../screens.css">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://jhks24.github.io/penlens-site/en/">
+  <link rel="alternate" hreflang="ko" href="https://jhks24.github.io/penlens-site/">
+  <link rel="alternate" hreflang="en" href="https://jhks24.github.io/penlens-site/en/">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="pi-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="pi-book-open" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="pi-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol><symbol id="pi-bookmark-on" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" fill="currentColor"/></symbol><symbol id="pi-captions" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></symbol><symbol id="pi-check-box" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="3" fill="currentColor" stroke="none"/><path d="m8 12.5 3 3 5-6" stroke="#fff"/></symbol><symbol id="pi-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol><symbol id="pi-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="pi-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol><symbol id="pi-file-input" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M2 15h10"/><path d="m9 18 3-3-3-3"/></symbol><symbol id="pi-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="pi-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="pi-folder-plus" viewBox="0 0 24 24"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="pi-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="pi-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></symbol><symbol id="pi-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol id="pi-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></symbol><symbol id="pi-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol><symbol id="pi-lasso" viewBox="0 0 24 24"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol><symbol id="pi-library" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></symbol><symbol id="pi-list-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="pi-locate" viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="pi-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="pi-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="pi-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol><symbol id="pi-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol><symbol id="pi-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol><symbol id="pi-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol><symbol id="pi-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol><symbol id="pi-pen-star" viewBox="0 0 24 24"><path d="M3 21h5"/><path d="M14.2 3.8a1.6 1.6 0 0 1 2.3 2.3L7.5 15.1 4 16l.9-3.5z"/><path d="m18.5 13 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.3z"/></symbol><symbol id="pi-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="pi-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol><symbol id="pi-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="pi-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="pi-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></symbol><symbol id="pi-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="pi-send" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="pi-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="pi-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol><symbol id="pi-sort" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/></symbol><symbol id="pi-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol><symbol id="pi-square-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol><symbol id="pi-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="pi-sticky" viewBox="0 0 24 24"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/></symbol><symbol id="pi-stop" viewBox="0 0 24 24"><rect width="12" height="12" x="6" y="6" rx="2" fill="currentColor"/></symbol><symbol id="pi-toolbar-edit" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="1.6"/><path d="M17 12.6v1.2M17 20.2v1.2M12.6 17h1.2M20.2 17h1.2"/></symbol><symbol id="pi-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol><symbol id="pi-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="pi-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="pi-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol><symbol id="pi-wifi2" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol><symbol id="pi-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
+
+  <!-- Header -->
+  <header class="container site-header">
+    <a href="./" class="brand-link" aria-label="PenLens">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <line x1="7" y1="17" x2="17" y2="7"></line>
+        <circle cx="15" cy="9" r="2.2"></circle>
+      </svg>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="https://jhks24.github.io/penlens-site/en/features.html" class="nav-link" data-i18n="nav_features">Features</a>
+      <a href="https://jhks24.github.io/penlens-site/en/manual.html" class="nav-link" data-i18n="nav_guide">Guide</a>
+      <a href="https://jhks24.github.io/penlens-site/en/install.html" class="nav-link" data-i18n="nav_install">Install</a>
+      <a href="https://jhks24.github.io/penlens-site/en/faq.html" class="nav-link" data-i18n="nav_faq">FAQ</a>
+
+      <a href="https://jhks24.github.io/penlens-site/classic/" class="nav-link">Previous site</a>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.6A8.5 8.5 0 1 1 21 12z"></path>
+          </svg>
+          <span>EN</span>
+        </button>
+        <button type="button" class="lang-btn is-active" id="btn-lang-ko" data-lang="ko" aria-pressed="true">
+          <span>한국어</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero">
+      <h1 class="hero-title">
+        <span class="hero-line-wrap"><span class="hero-line" data-i18n="hero_l1">Keep the thought.</span></span>
+        <span class="hero-line-wrap"><span class="hero-line hero-line--2" data-i18n="hero_l2">Stay on the page.</span></span>
+      </h1>
+
+      <p class="hero-sub hero-fade" data-i18n="hero_sub">Write on your PDFs, ask about the page in front of you, and pick up the same notebook on your Mac.</p>
+
+      <div class="download-actions hero-fade">
+        <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk" class="dl-btn">
+          <svg class="dl-btn-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect width="42" height="42" rx="9" fill="#262626"></rect>
+            <path d="M12 12H23L30 19V30H12V12Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path>
+            <line x1="15" y1="27" x2="26" y2="16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></line>
+          </svg>
+          <span data-i18n="dl_android">Download PenLens for Android</span>
+        </a>
+
+        <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip" class="dl-btn">
+          <svg class="dl-btn-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect width="42" height="42" rx="9" fill="#262626"></rect>
+            <path d="M12 12H23L30 19V30H12V12Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path>
+            <line x1="15" y1="27" x2="26" y2="16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></line>
+          </svg>
+          <span data-i18n="dl_mac">Download PenLens for Mac</span>
+        </a>
+      </div>
+
+      <p class="hero-fine hero-fade" data-i18n="hero_fine">Free to use with no PenLens subscription. Connected AI providers may charge on your own account.</p>
+
+      <!-- Hero Demo Tablet -->
+<div class="hero-demo-wrap">
+        <div class="hero-tablet" role="img" aria-label="PenLens tablet editor: page list, the range question tray and the AI panel on the right">
+          <div class="ui-screen" lang="ko"><div class="app-ui">
+            <div class="ui-sys"><span>9:41</span><span><svg class="i i14" aria-hidden="true"><use href="#pi-wifi2"/></svg><i class="ui-batt"></i></span></div><div class="ui-hdr"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-arrow-left"/></svg></span><span class="ui-title">신호와 시스템 9장 — 라플라스 변환</span><span class="ui-pill">4 / 6</span><span class="ui-ib on"><svg class="i" aria-hidden="true"><use href="#pi-bookmark-on"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-mic"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-book-open"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-plus"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-more"/></svg></span></div><div class="ui-tb"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-keyboard"/></svg></span><span class="ui-ib on"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-highlighter"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-eraser"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-lasso"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-sparkles"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-undo"/></svg></span><span class="ui-ib dim"><svg class="i" aria-hidden="true"><use href="#pi-redo"/></svg></span><i class="ui-rule"></i><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-pen-star"/></svg></span><span class="ui-fav on"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#252525"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#1447ff"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#ff3636"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-highlighter"/></svg><i style="background:#ffd43b"></i></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-plus"/></svg></span><i class="ui-rule"></i><span class="ui-dot on" style="background:#252525"></span><span class="ui-dot" style="background:#ff3636"></span><span class="ui-dot" style="background:#1447ff"></span><span class="ui-dot" style="background:#37d366"></span><span class="ui-dot" style="background:#ffc000"></span><i class="ui-rule"></i><span class="ui-size"><i style="width:calc(6*var(--u));height:calc(6*var(--u))"></i></span><span class="ui-size on"><i style="width:calc(9*var(--u));height:calc(9*var(--u))"></i></span><span class="ui-size"><i style="width:calc(13*var(--u));height:calc(13*var(--u))"></i></span><i class="ui-rule"></i><span class="ui-ib on"><svg class="i" aria-hidden="true"><use href="#pi-shapes"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-lock"/></svg></span><i class="ui-rule"></i><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-toolbar-edit"/></svg></span></div>
+            <div class="ui-body"><div class="ui-rail"><div class="ui-th"><img src="../media/sig-1.svg" alt=""><b>1</b></div><div class="ui-th"><img src="../media/sig-2.svg" alt=""><b>2</b></div><div class="ui-th"><img src="../media/sig-3.svg" alt=""><b>3</b></div><div class="ui-th cur"><img src="../media/sig-4.svg" alt=""><b>4</b></div><div class="ui-th"><img src="../media/sig-5.svg" alt=""><b>5</b></div><div class="ui-th"><img src="../media/sig-6.svg" alt=""><b>6</b></div></div><div class="ui-canvas"><div class="ui-page"><img src="../media/sig-4.svg" alt="">
+      <div class="ui-range" style="left:54.6%;top:43.2%;width:38.6%;height:44%"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div></div>
+    <div class="ui-page"><img src="../media/sig-5.svg" alt=""></div>
+    <div class="ui-tray"><svg class="i i20 muted" aria-hidden="true"><use href="#pi-scan-text"/></svg><span class="ui-btn primary"><svg class="i i16" aria-hidden="true"><use href="#pi-sparkles"/></svg>이 범위 설명</span><span class="ui-btn"><svg class="i i16" aria-hidden="true"><use href="#pi-message"/></svg>직접 묻기</span><span class="ui-btn"><svg class="i i16" aria-hidden="true"><use href="#pi-scan-line"/></svg>글자 읽기</span><span class="ui-btn"><svg class="i i16" aria-hidden="true"><use href="#pi-type"/></svg>필기를 텍스트로</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-x"/></svg></span></div></div><div class="ui-ai ui-anim-panel">
+  <div class="ui-ai-h1"><span class="ui-badge"><svg class="i i18" aria-hidden="true"><use href="#pi-sparkles"/></svg></span><span class="ui-prov">OpenAI ▾</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-wand"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-x"/></svg></span></div>
+  <div class="ui-ai-h2"><span class="ui-sess"><svg class="i i16" aria-hidden="true"><use href="#pi-message"/></svg><span>대화 · 4쪽 극점 그림</span></span><span class="ui-newchat"><svg class="i i14" aria-hidden="true"><use href="#pi-plus"/></svg>새 대화</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-panel-left"/></svg></span></div>
+  <div class="ui-ai-body"><div class="ui-q">선택한 범위를 설명해 줘.</div>
+    <div class="ui-ans ui-anim-bubble"><h5>극점-영점 그림 읽기</h5><ul><li>✕ 두 개가 극점 <span class="ui-math">s = −1 ± 2j</span>, ○가 영점 <span class="ui-math">s = −3</span>이에요.</li><li>극점이 모두 왼쪽 반평면에 있어서 이 시스템은 <b>안정</b>해요.</li></ul>
+    <table><tr><th>극점 위치</th><th>임펄스 응답</th><th>판정</th></tr><tr><td>왼쪽 반평면</td><td>감쇠</td><td>안정</td></tr><tr><td>허수축</td><td>지속 진동</td><td>불안정</td></tr><tr><td>오른쪽 반평면</td><td>발산</td><td>불안정</td></tr></table><div class="ui-acts"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-file-text"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-copy"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-sticky"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-refresh"/></svg></span><em>OpenAI</em></div></div></div>
+  <div class="ui-ai-foot"><div class="ui-chips"><span class="ui-chip">요약</span><span class="ui-chip">번역</span><span class="ui-chip">쉽게 설명</span><span class="ui-chip">핵심 정리</span><span class="ui-chip">문제 풀이</span><span class="ui-chip">교정</span><span class="ui-chip">퀴즈</span></div>
+    <div class="ui-chips"><span class="ui-cchip"><svg class="i i14" aria-hidden="true"><use href="#pi-scan-text"/></svg>선택 범위</span><span class="ui-cchip"><svg class="i i14" aria-hidden="true"><use href="#pi-list-text"/></svg>이 노트(4쪽)</span><span class="ui-cchip off"><svg class="i i14" aria-hidden="true"><use href="#pi-file-text"/></svg>노트 전체 PDF</span></div>
+    <div class="ui-compose"><span>보고 있는 내용에 대해 묻기</span><b class="ui-send"><svg class="i i18" aria-hidden="true"><use href="#pi-send"/></svg></b></div></div>
+</div></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="container hero-fine" data-i18n="screen_note">Screens are redrawn from PenLens 0.9.29 and Mac build 192 with a sample notebook. The app interface is currently in Korean.</p>
+    <!-- Features Section -->
+    <section id="features" class="container features-sec">
+      <div class="features-grid">
+        <div>
+          <h2 class="sec-heading">
+            <span data-i18n="feat_h1">PDF handwriting,</span><br>
+            <span data-i18n="feat_h2">notes, and an AI panel</span><br>
+            <span class="muted" data-i18n="feat_h3">in one place</span>
+          </h2>
+
+          <p class="essay features-essay" data-i18n="feat_essay">Handwriting on PDFs, asking AI right beside the page, and continuing the same notebook across devices — all inside one calm note app.</p>
+
+          <div class="feature-tiles">
+            <div class="feature-tile reveal-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+              <span class="feature-tile-title" data-i18n="tile_write">Handwriting</span>
+            </div>
+
+            <div class="feature-tile reveal-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"></path>
+              </svg>
+              <span class="feature-tile-title" data-i18n="tile_ai">AI Tools</span>
+            </div>
+
+            <div class="feature-tile reveal-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <span class="feature-tile-title" data-i18n="tile_notes">Notebooks</span>
+            </div>
+
+            <div class="feature-tile reveal-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="14" height="10" rx="2"></rect>
+                <rect x="14" y="10" width="8" height="10" rx="1.5"></rect>
+              </svg>
+              <span class="feature-tile-title" data-i18n="tile_multi">Multi-device</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mac-frame reveal-mac" role="img" aria-label="PenLens Mac library: all notes, folders and sync status">
+          <div class="ui-screen ui-mac" lang="ko"><div class="app-ui b640">
+            <div class="ui-mtitle"><span class="ui-lights"><i></i><i></i><i></i></span>PenLens</div>
+            <div class="ui-lib">
+              <div class="ui-lrail"><span class="ui-brand"><img src="../icon.svg" alt=""><b>PenLens</b><svg class="i" aria-hidden="true"><use href="#pi-settings"/></svg></span>
+                <span class="ui-re on"><svg class="i" aria-hidden="true"><use href="#pi-library"/></svg><span>모든 노트</span><em>5</em></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-folder"/></svg><span>폴더</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-history"/></svg><span>최근 문서</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-star"/></svg><span>즐겨찾기</span><em>1</em></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-trash"/></svg><span>휴지통</span><em>1</em></span>
+                <span class="ui-rh"><span>폴더</span><svg class="i i18" aria-hidden="true"><use href="#pi-folder-plus"/></svg></span>
+                <span class="ui-re"><i class="ui-fdot"></i><span>2학기 전공</span><em>2</em></span><span class="ui-re"><i class="ui-fdot y"></i><span>경제학원론</span><em>1</em></span>
+                <span class="ui-sync"><svg class="i i16" aria-hidden="true"><use href="#pi-refresh"/></svg><span>자동 동기화 12월 5일 21:40</span><i></i></span></div>
+              <div class="ui-lmain"><div class="ui-lbar"><span class="ui-txtbtn"><svg class="i i18" aria-hidden="true"><use href="#pi-file-input"/></svg>PDF 가져오기</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-sort"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-grid"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-search"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-more"/></svg></span></div>
+                <div class="ui-lhead"><h1>모든 노트</h1><p>노트 5개</p></div><div class="ui-sec">오늘</div>
+                <div class="ui-grid"><span class="ui-card"><span class="ui-cover"><img src="../media/sig-1.svg" alt=""><i class="ui-pdf">PDF</i></span><b>신호와 시스템 9장 — 라플라스 변환</b><small>오후 9:02</small></span><span class="ui-card"><span class="ui-cover"><img src="../media/econ-1.svg" alt=""><i class="ui-pdf">PDF</i></span><b>04 수요와 공급</b><small>오후 6:15</small></span><span class="ui-card"><span class="ui-cover"><img src="../media/heat-1.svg" alt=""><i class="ui-pdf">PDF</i></span><b>열전달 4주차 — 전도</b><small>오후 2:40</small></span></div>
+                <span class="ui-fab"><svg class="i i22" aria-hidden="true"><use href="#pi-square-pen"/></svg></span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Walkthrough Rows -->
+    <section id="guide" class="container walkthrough-sec">
+      <!-- Row 1: Annotate -->
+      <div class="wt-row">
+        <div class="small-tablet reveal-annotate" role="img" aria-label="Ink and a text box picked with the lasso, with the selection bar above">
+          <div class="ui-screen" lang="ko"><div class="app-ui b640">
+            <div class="ui-hdr tight"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-arrow-left"/></svg></span><span class="ui-title">신호와 시스템 9장 — 라플라스 변환</span><span class="ui-pill">3 / 6</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-bookmark"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-mic"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-book-open"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-plus"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-more"/></svg></span></div><div class="ui-tb"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-keyboard"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-highlighter"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-eraser"/></svg></span><span class="ui-ib on"><svg class="i" aria-hidden="true"><use href="#pi-lasso"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-sparkles"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-undo"/></svg></span><span class="ui-ib dim"><svg class="i" aria-hidden="true"><use href="#pi-redo"/></svg></span><i class="ui-rule"></i><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-pen-star"/></svg></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#252525"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#1447ff"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#ff3636"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-highlighter"/></svg><i style="background:#ffd43b"></i></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-plus"/></svg></span><i class="ui-rule"></i><span class="ui-dot on" style="background:#252525"></span><span class="ui-dot" style="background:#ff3636"></span><span class="ui-dot" style="background:#1447ff"></span><span class="ui-dot" style="background:#37d366"></span><span class="ui-dot" style="background:#ffc000"></span><i class="ui-rule"></i></div>
+            <div class="ui-body"><div class="ui-canvas top"><div class="ui-page"><img src="../media/sig-3-base.svg" alt="">
+              <svg class="ui-ink" viewBox="0 0 1000 750" preserveAspectRatio="none" aria-hidden="true"><path class="annotate-stroke-path" pathLength="280" d="M242.9 256.1 L257.6 250.7 L277.2 245.9 L301.6 242.0 L328.6 238.9 L356.0 236.1 L383.2 233.3 L411.1 230.6 L440.7 228.4 L471.9 227.4 L503.5 227.6 L534.3 228.8 L564.4 230.2 L594.3 231.6 L624.5 233.2 L654.0 235.4 L680.7 238.7 L703.5 242.9 L722.6 247.7 L740.1 252.7 L757.6 257.6 L774.8 262.6 L789.1 268.1 L797.9 273.9 L800.1 280.0 L797.8 286.1 L793.9 292.0 L790.2 297.9 L785.6 303.9 L777.6 309.8 L763.8 315.3 L744.4 320.2 L721.9 324.4 L698.6 328.3 L675.4 332.3 L651.5 336.1 L625.1 339.5 L595.8 341.8 L564.7 342.9 L533.3 343.2 L502.4 343.1 L471.6 343.1 L440.3 342.9 L409.1 342.0 L379.3 340.0 L352.2 336.8 L328.0 333.0 L305.1 328.9 L282.1 325.0 L259.4 320.8 L239.1 316.1 L224.0 310.7 L214.9 304.9 L210.0 298.9 L206.7 293.0 L203.2 287.0 L200.5 281.0 L201.6 274.9 L208.9 268.9 L222.2 263.4 L239.3 258.3 L257.2 253.4 L274.9 248.6 L293.7 243.7 L315.5 239.3"/></svg>
+              <div class="ui-lasso ui-anim-sel" style="left:19%;top:19.2%;width:79.6%;height:45.1%"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+              <div class="ui-selbar ui-anim-sel" style="top:calc(19.2% - calc(52*var(--u)))"><span>잘라내기</span><span>복사</span><span>붙여넣기</span><span>삭제</span><span>스타일 변경</span><span>텍스트로 변환</span><span>검색</span><svg class="i i18" aria-hidden="true"><use href="#pi-more"/></svg></div>
+            </div></div></div>
+          </div></div>
+        </div>
+        <div>
+          <h3 class="row-heading" data-i18n="wt1_h">Annotate PDFs</h3>
+          <p class="wt-copy">
+            <span class="wt-lead" data-i18n="wt1_lead">Add markings, text, shapes, and notes freely.</span>
+            <span data-i18n="wt1_body"> Arrange pages and capture key points without breaking your reading flow.</span>
+          </p>
+          <p class="wt-caption" data-i18n="wt1_cap">Write directly on PDFs</p>
+        </div>
+      </div>
+
+      <!-- Row 2: Ask -->
+      <div class="wt-row wt-row--reverse">
+        <div>
+          <h3 class="row-heading" data-i18n="wt2_h">Ask about the page in front of you</h3>
+          <p class="wt-copy">
+            <span class="wt-lead" data-i18n="wt2_lead">Ask from the current page</span>
+            <span data-i18n="wt2_body"> and switch freely between new and previous conversations. Keep a conversation across notebooks or choose one per notebook, then export it as Markdown, TXT, or JSON.</span>
+          </p>
+          <p class="wt-caption" data-i18n="wt2_cap">Move the AI panel to either side of your page</p>
+        </div>
+
+        <div class="small-tablet reveal-ask" role="img" aria-label="AI panel on the left and the conversation list: new chat, search and export">
+          <div class="ui-screen" lang="ko"><div class="app-ui b640">
+            <div class="ui-hdr tight"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-arrow-left"/></svg></span><span class="ui-title">04 수요와 공급</span><span class="ui-pill">1 / 5</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-bookmark"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-mic"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-book-open"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-plus"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-more"/></svg></span></div>
+            <div class="ui-body"><div class="ui-ai left ui-anim-side" style="width:calc(250*var(--u))">
+  <div class="ui-ai-h1"><span class="ui-badge"><svg class="i i18" aria-hidden="true"><use href="#pi-sparkles"/></svg></span><span class="ui-prov">OpenAI ▾</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-wand"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-x"/></svg></span></div>
+  <div class="ui-ai-h2"><span class="ui-sess"><svg class="i i16" aria-hidden="true"><use href="#pi-message"/></svg><span>대화 · 수요와 공급 요약</span></span><span class="ui-newchat"><svg class="i i14" aria-hidden="true"><use href="#pi-plus"/></svg>새 대화</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-panel-left"/></svg></span></div>
+  <div class="ui-ai-body"><div class="ui-q">핵심 정리해 줘.</div><div class="ui-ans"><h5>수요와 공급</h5><ul><li>값이 오르면 수요량은 줄고 공급량은 늘어요.</li><li>두 곡선이 만나는 <b>E</b>가 균형점이에요.</li></ul></div></div>
+  <div class="ui-ai-foot"><div class="ui-chips"><span class="ui-chip">요약</span><span class="ui-chip">번역</span><span class="ui-chip">쉽게 설명</span><span class="ui-chip">핵심 정리</span><span class="ui-chip">문제 풀이</span><span class="ui-chip">교정</span><span class="ui-chip">퀴즈</span></div>
+    <div class="ui-chips"><span class="ui-cchip"><svg class="i i14" aria-hidden="true"><use href="#pi-monitor"/></svg>현재 화면</span><span class="ui-cchip"><svg class="i i14" aria-hidden="true"><use href="#pi-list-text"/></svg>이 노트(1쪽)</span></div>
+    <div class="ui-compose"><span>보고 있는 내용에 대해 묻기</span><b class="ui-send"><svg class="i i18" aria-hidden="true"><use href="#pi-send"/></svg></b></div></div>
+</div><div class="ui-canvas"><div class="ui-page"><img src="../media/econ-1.svg" alt=""></div></div></div>
+            <div class="ui-scrim ui-anim-dlg"></div>
+            <div class="ui-dlg wide ui-anim-dlg"><h6>대화</h6><div class="ui-dlg-ctl"><span class="ui-btn primary">새 대화</span><span class="ui-btn">대화 검색</span></div>
+              <div class="ui-srow"><span><b>수요와 공급 요약</b><small>04 수요와 공급 · 값이 오르면 수요량은 줄고 공급량은 늘어요…</small></span><svg class="i i18" aria-hidden="true"><use href="#pi-more"/></svg></div>
+              <div class="ui-srow"><span><b>4쪽 극점 그림</b><small>신호와 시스템 9장 · 극점이 모두 왼쪽 반평면에 있어서…</small></span><svg class="i i18" aria-hidden="true"><use href="#pi-more"/></svg></div>
+              <div class="ui-srow"><span><b>전도 퀴즈</b><small>열전달 4주차 · 중단됨</small></span><svg class="i i18" aria-hidden="true"><use href="#pi-more"/></svg></div>
+              <div class="ui-acts-dlg"><span>닫기</span></div>
+              <div class="ui-menu" style="right:calc(30*var(--u));top:calc(104*var(--u))"><span class="ui-mi">이름 변경</span><span class="ui-mi hl">대화 내보내기</span><span class="ui-mi">문맥과 메모</span><span class="ui-mi">대화 삭제</span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Row 3: Catch-up -->
+      <div class="wt-row">
+        <div class="small-tablet reveal-catch" role="img" aria-label="The lecture recording bar and the recording memo dialog with time, page and tags">
+          <div class="ui-screen" lang="ko"><div class="app-ui b640">
+            <div class="ui-hdr tight"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-arrow-left"/></svg></span><span class="ui-title">신호와 시스템 9장</span><span class="ui-pill">4 / 6</span><span class="ui-ib on"><svg class="i" aria-hidden="true"><use href="#pi-bookmark-on"/></svg></span><span class="ui-rec"><span class="t">12:31</span><span class="place"><svg class="i i14" aria-hidden="true"><use href="#pi-locate"/></svg>4쪽 설명 중</span><span class="ui-btn"><svg class="i i14" aria-hidden="true"><use href="#pi-sticky"/></svg>메모</span><span class="ui-btn"><svg class="i i14" aria-hidden="true"><use href="#pi-captions"/></svg>받아쓰기</span><span class="ui-btn soft"><svg class="i i14" aria-hidden="true"><use href="#pi-sparkles"/></svg>놓친 부분</span><span class="stop"><svg class="i i14" aria-hidden="true"><use href="#pi-stop"/></svg></span></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-book-open"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-plus"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-more"/></svg></span></div><div class="ui-tb"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-keyboard"/></svg></span><span class="ui-ib on"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-highlighter"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-eraser"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-lasso"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-sparkles"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-undo"/></svg></span><span class="ui-ib dim"><svg class="i" aria-hidden="true"><use href="#pi-redo"/></svg></span><i class="ui-rule"></i><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-pen-star"/></svg></span><span class="ui-fav on"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#252525"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#1447ff"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-pen"/></svg><i style="background:#ff3636"></i></span><span class="ui-fav"><svg class="i" aria-hidden="true"><use href="#pi-highlighter"/></svg><i style="background:#ffd43b"></i></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-plus"/></svg></span><i class="ui-rule"></i><span class="ui-dot on" style="background:#252525"></span><span class="ui-dot" style="background:#ff3636"></span><span class="ui-dot" style="background:#1447ff"></span><span class="ui-dot" style="background:#37d366"></span><span class="ui-dot" style="background:#ffc000"></span><i class="ui-rule"></i></div>
+            <div class="ui-body"><div class="ui-canvas top"><div class="ui-page"><img src="../media/sig-4.svg" alt=""></div></div></div>
+            <div class="ui-scrim ui-anim-dlg"></div>
+            <div class="ui-dlg memo ui-anim-dlg"><h6>녹음 메모</h6><p class="when">녹음 12:31, 4쪽</p>
+              <div class="ui-tags"><span class="on">시험 중요</span><span>다시 듣기</span><span>질문할 것</span><span>과제</span></div>
+              <div class="ui-field">극점 위치로 안정성 판별 — 서술형으로 나옴</div>
+              <div class="ui-acts-dlg two"><span>취소</span><span>노트에 넣기</span></div></div>
+          </div></div>
+        </div>
+        <div>
+          <h3 class="row-heading" data-i18n="wt3_h">Catch up on what you missed</h3>
+          <p class="wt-copy">
+            <span data-i18n="wt3_body1">Record a class, leave </span>
+            <span class="wt-lead" data-i18n="wt3_lead">recording memos</span>
+            <span data-i18n="wt3_body2"> that keep the recording time and page, and ask about the part you missed.</span>
+          </p>
+          <p class="wt-caption" data-i18n="wt3_cap">Lecture recording and recording memos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capture Features -->
+    <section class="container capture-sec">
+      <h2 class="sec-heading">
+        <span data-i18n="cap_h1">Handwriting, images, text,</span><br>
+        <span class="muted" data-i18n="cap_h2">and pages arranged freely</span>
+      </h2>
+      <p class="capture-sub" data-i18n="cap_sub">Capture ideas in whichever form fits the page.</p>
+
+      <div class="capture-panel">
+        <p class="capture-lead" data-i18n="cap_lead">Capture quickly, then organize from the parts that matter.</p>
+
+        <div class="capture-tiles">
+          <div class="capture-tile">
+            <span class="capture-glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </span>
+            <span data-i18n="cap_t1">Handwriting</span>
+          </div>
+
+          <div class="capture-tile">
+            <span class="capture-glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 19"></polyline>
+              </svg>
+            </span>
+            <span data-i18n="cap_t2">Images</span>
+          </div>
+
+          <div class="capture-tile">
+            <span class="capture-glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+            </span>
+            <span data-i18n="cap_t3">Add Page</span>
+          </div>
+
+          <div class="capture-tile">
+            <span class="capture-glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                <line x1="9" y1="20" x2="15" y2="20"></line>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+              </svg>
+            </span>
+            <span data-i18n="cap_t4">Text</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sync Band (Full-Width) -->
+    <section id="sync" class="sync-band">
+      <div class="container">
+        <div class="sync-top">
+          <div>
+            <h2 class="sec-heading">
+              <span data-i18n="sync_h1">Start writing on your tablet,</span><br>
+              <span class="muted" data-i18n="sync_h2">continue on your Mac</span>
+            </h2>
+            <p class="essay sync-essay" data-i18n="sync_essay">Connect the same Google account to continue notebooks on your tablet and Mac. Only changes are exchanged, and you can keep editing offline.</p>
+          </div>
+
+          <div class="sync-tiles">
+            <div class="sync-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 3 4 17 8 21 16 21 20 17 12 3"></polygon>
+              </svg>
+              <span data-i18n="sync_t1">Google Drive Sync</span>
+            </div>
+            <div class="sync-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+              </svg>
+              <span data-i18n="sync_t2">Mac App</span>
+            </div>
+            <div class="sync-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+              <span data-i18n="sync_t3">Offline Editing</span>
+            </div>
+            <div class="sync-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.5 9a9 9 0 0 1 14.8-3.3L23 10M1 14l4.7 4.3A9 9 0 0 0 20.5 15"></path>
+              </svg>
+              <span data-i18n="sync_t4">Delta Changes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wide Sync Tablet: settings > 백업 및 동기화 as in 0.9.29 -->
+        <div class="wide-tablet-wrap">
+          <div class="wide-tablet" id="sync-parallax-tablet" role="img" aria-label="Tablet settings, Backup & sync: Google Drive account, encryption and automatic sync status">
+            <div class="ui-screen" lang="ko"><div class="app-ui">
+              <div class="ui-sys"><span>9:41</span><span><svg class="i i14" aria-hidden="true"><use href="#pi-wifi2"/></svg><i class="ui-batt"></i></span></div><div class="ui-setbar"><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-arrow-left"/></svg></span><b>설정</b></div>
+              <div class="ui-split"><div class="ui-nav"><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-sparkles"/></svg><span>AI 연결</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-monitor"/></svg><span>화면</span></span><span class="ui-re on"><svg class="i" aria-hidden="true"><use href="#pi-cloud"/></svg><span>백업 및 동기화</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-refresh"/></svg><span>앱 업데이트</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-scan-text"/></svg><span>글자 읽기</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-languages"/></svg><span>기기 번역</span></span></div>
+                <div class="ui-pane"><div class="ui-cardset"><h6>백업 및 동기화</h6><p class="d">Google Drive의 앱 전용 공간과 맞춰요. 다른 앱은 이 공간을 열 수 없어요.</p>
+                  <div class="ui-check"><svg class="i i20 accent" aria-hidden="true"><use href="#pi-check-box"/></svg><span>자동 동기화</span></div>
+                  <p class="d small">노트를 열어 둔 채여도 쓰다가 잠시 멈추면 바뀐 노트를 올리고, 앱을 나가거나 화면이 꺼질 때 남은 것을 마저 올려요. 다른 기기에서 바뀐 노트는 앱을 열 때와 15분마다 받고, 지금 열어 둔 노트는 닫은 뒤에 바꿔요.</p>
+                  <div class="ui-place"><span><b>Google Drive</b><small>student@example.com</small></span><span class="ui-btn">연결 해제</span></div><div class="ui-place"><span><b>암호화</b><small>꺼짐. 켜면 노트를 이 기기에서 암호화해 올려요.</small></span><span class="ui-btn">켜기</span></div><i class="ui-hr"></i><div class="ui-place"><span><b>WebDAV 서버</b><small>사용 안 함</small></span><span class="ui-btn">열기</span></div>
+                  <p class="d status">자동 동기화 12월 5일 21:40</p><span class="ui-btn primary block"><svg class="i i18" aria-hidden="true"><use href="#pi-cloud"/></svg>지금 동기화</span>
+                  <p class="d">두 기기에서 따로 고친 노트는 다른 쪽 버전을 사본으로 남겨요.</p></div></div></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="sync-bottom-copy">
+          <h3 class="sync-sub-heading" data-i18n="sync_sub_h">Google Drive Sync</h3>
+          <p class="sync-desc" data-i18n="sync_desc">PenLens exchanges notebook changes through the app-specific space in your Google Drive. There is no PenLens-hosted note server. Offline edits sync when you reconnect.</p>
+          <p class="sync-guide-note">
+            <span data-i18n="sync_note_pre">See </span>
+            <a href="https://jhks24.github.io/penlens-site/en/drive.html" class="sync-guide-link" data-i18n="sync_note_link">Sync Setup</a>
+            <span data-i18n="sync_note_post"> in the guide for full details.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Import Section -->
+    <section class="container import-sec">
+      <h2 class="sec-heading">
+        <span data-i18n="imp_h1">Bring existing notes</span><br>
+        <span class="muted" data-i18n="imp_h2">into PenLens</span>
+      </h2>
+      <p class="import-sub" data-i18n="imp_sub">Open Samsung Notes .sdocx files and keep editing your handwriting in PenLens.</p>
+
+      <div class="import-window reveal-import ui-import-frame">
+        <div class="ui-import">
+          <div class="ui-device" role="img" aria-label="Samsung Notes import result: pages and strokes imported, format notes, original kept as an attachment">
+            <div class="ui-screen" lang="ko"><div class="app-ui b640">
+              <div class="ui-lib"><div class="ui-lrail"><span class="ui-brand"><img src="../icon.svg" alt=""><b>PenLens</b><svg class="i" aria-hidden="true"><use href="#pi-settings"/></svg></span><span class="ui-re on"><svg class="i" aria-hidden="true"><use href="#pi-library"/></svg><span>모든 노트</span><em>6</em></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-folder"/></svg><span>폴더</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-history"/></svg><span>최근 문서</span></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-star"/></svg><span>즐겨찾기</span><em>1</em></span><span class="ui-re"><svg class="i" aria-hidden="true"><use href="#pi-trash"/></svg><span>휴지통</span><em>0</em></span>
+                <span class="ui-sync"><svg class="i i16" aria-hidden="true"><use href="#pi-refresh"/></svg><span>자동 동기화 12월 5일 21:41</span><i></i></span></div>
+                <div class="ui-lmain"><div class="ui-lbar"><span class="ui-txtbtn"><svg class="i i18" aria-hidden="true"><use href="#pi-file-input"/></svg>PDF 가져오기</span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-sort"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-grid"/></svg></span><span class="ui-ib"><svg class="i" aria-hidden="true"><use href="#pi-search"/></svg></span><span class="ui-ib on"><svg class="i" aria-hidden="true"><use href="#pi-more"/></svg></span></div>
+                  <div class="ui-lhead"><h1>모든 노트</h1><p>노트 6개</p></div><div class="ui-sec">오늘</div>
+                  <div class="ui-grid"><span class="ui-card"><span class="ui-cover lined"></span><b>세미나 회의 메모</b><small>오후 9:41</small></span><span class="ui-card"><span class="ui-cover"><img src="../media/sig-1.svg" alt=""><i class="ui-pdf">PDF</i></span><b>신호와 시스템 9장</b><small>오후 9:02</small></span></div>
+                  <span class="ui-fab"><svg class="i i22" aria-hidden="true"><use href="#pi-square-pen"/></svg></span></div></div>
+              <div class="ui-scrim ui-anim-dlg"></div>
+              <div class="ui-dlg ui-anim-dlg"><h6>삼성 노트 가져오기</h6><p>3쪽 · 필기 214개를 가져왔어요.<br>삼성 글꼴·문단 서식은 기본 서식으로 가져옴<br>원본 파일은 노트의 첨부에 보관했어요.</p><div class="ui-acts-dlg two"><span>닫기</span><span>노트 열기</span></div></div>
+            </div></div>
+          </div>
+          <ul class="import-points">
+            <li data-i18n="imp_p1">Handwriting remains editable as individual strokes in PenLens.</li>
+            <li data-i18n="imp_p2">Text and images can be imported together.</li>
+            <li data-i18n="imp_p3">Embedded PDFs are converted into image backgrounds.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="import-footnote" data-i18n="imp_foot">Standard cross-app handwriting clipboard content is pasted as an image. PenLens-to-PenLens mixed selections preserve editable content.</p>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="container download-sec"><span id="install"></span>
+      <div class="big-app-icon" aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 188 188" fill="none">
+          <rect width="188" height="188" rx="26" fill="#262626"></rect>
+          <path d="M52 52H102L136 86V136H52V52Z" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"></path>
+          <line x1="68" y1="120" x2="118" y2="70" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></line>
+        </svg>
+      </div>
+
+      <h2 class="sec-heading download-heading">
+        <span data-i18n="dl_h1">Start free,</span><br>
+        <span class="muted" data-i18n="dl_h2">keep what you need</span>
+      </h2>
+
+      <div class="download-actions">
+        <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk" class="dl-btn">
+          <svg class="dl-btn-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect width="42" height="42" rx="9" fill="#262626"></rect>
+            <path d="M12 12H23L30 19V30H12V12Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path>
+            <line x1="15" y1="27" x2="26" y2="16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></line>
+          </svg>
+          <span data-i18n="dl_android">Download PenLens for Android</span>
+        </a>
+
+        <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip" class="dl-btn">
+          <svg class="dl-btn-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect width="42" height="42" rx="9" fill="#262626"></rect>
+            <path d="M12 12H23L30 19V30H12V12Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path>
+            <line x1="15" y1="27" x2="26" y2="16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></line>
+          </svg>
+          <span data-i18n="dl_mac">Download PenLens for Mac</span>
+        </a>
+      </div>
+
+      <p class="hero-fine" data-i18n="hero_fine">Free to use with no PenLens subscription. Connected AI providers may charge on your own account.</p>
+      <p class="download-reqs" data-i18n="release">Android 0.9.29 · Mac build 192</p>
+      <p class="download-reqs" data-i18n="dl_reqs">Requirements: Android 13+ (ARM64 tablet) · macOS 14+ (Apple Silicon Mac; Mac transcription requires macOS 26+)</p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="container faq-sec">
+      <h2 class="sec-heading" data-i18n="faq_h">Frequently Asked Questions</h2>
+      <p class="faq-intro" data-i18n="faq_intro">Basic details on installation, syncing, AI providers, and app language.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span data-i18n="faq_q1">Is PenLens free?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer" data-i18n="faq_a1">Yes. PenLens is free with no PenLens subscription. If you connect an external AI provider, that provider may charge on your own account.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span data-i18n="faq_q2">Does note-taking work offline?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer" data-i18n="faq_a2">Yes. Local editing works offline on both tablet and Mac. Changes sync through the app-specific space in your Google Drive when you reconnect.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span data-i18n="faq_q3">How do the AI features work?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer" data-i18n="faq_a3">Ask about the current page or a selected area right beside your PDF. AI features run through the AI provider account you connect.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span data-i18n="faq_q4">How do notes sync, and is an English app UI available?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer" data-i18n="faq_a4">Changes sync through the app-specific space in your Google Drive. The app interface is currently in Korean. English localization is in preparation. Website guides are available in both languages.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <circle cx="15" cy="9" r="2.2"></circle>
+        </svg>
+        <span>© 2026 PenLens</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://jhks24.github.io/penlens-site/en/manual.html" data-i18n="foot_manual">Manual</a>
+        <a href="https://jhks24.github.io/penlens-site/classic/" data-i18n="foot_classic">Previous site</a>
+        <a href="https://jhks24.github.io/penlens-site/en/drive.html">Google Drive</a>
+        <a href="https://jhks24.github.io/penlens-site/en/privacy.html" data-i18n="foot_privacy">Privacy</a>
+        <a href="https://github.com/JHKS24/penlens-site" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion) {
+          document.documentElement.classList.add('js-motion');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.documentElement.classList.add('is-loaded');
+            });
+          });
+        }
+
+        // Scroll reveals
+        if (!reducedMotion && 'IntersectionObserver' in window) {
+          var revealTargets = document.querySelectorAll('.reveal-mac, .reveal-tile, .reveal-annotate, .reveal-ask, .reveal-catch, .reveal-import');
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var el = entry.target;
+                if (el.classList.contains('reveal-tile')) {
+                  var tiles = Array.prototype.slice.call(document.querySelectorAll('.reveal-tile'));
+                  var idx = tiles.indexOf(el);
+                  el.style.transitionDelay = (idx * 60) + 'ms';
+                }
+                el.classList.add('is-visible');
+                observer.unobserve(el);
+              }
+            });
+          }, { threshold: 0.25 });
+
+          revealTargets.forEach(function (el) { observer.observe(el); });
+        }
+
+        // Sync band wide tablet 0.9x scroll parallax drift
+        var syncBand = document.getElementById('sync');
+        var syncTablet = document.getElementById('sync-parallax-tablet');
+        if (!reducedMotion && syncBand && syncTablet) {
+          var ticking = false;
+          var updateDrift = function () {
+            ticking = false;
+            var rect = syncBand.getBoundingClientRect();
+            var vh = window.innerHeight || 800;
+            if (rect.bottom > 0 && rect.top < vh) {
+              var progress = (vh - rect.top) / (vh + rect.height);
+              var offset = (progress - 0.5) * 32;
+              syncTablet.style.transform = 'translate3d(0, ' + offset.toFixed(1) + 'px, 0)';
+            }
+          };
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateDrift);
+            }
+          }, { passive: true });
+        }
+
+        // FAQ Accordion
+        var faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = btn.closest('.faq-item');
+            var isOpen = item.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+        });
+
+        // Bilingual Korean / English dictionary
+        var copy = {
+  "ko": {
+    "nav_features": "기능",
+    "nav_guide": "사용 가이드",
+    "nav_install": "설치",
+    "nav_faq": "자주 묻는 질문",
+    "hero_l1": "생각은 이어지고,",
+    "hero_l2": "필기는 한곳에서.",
+    "hero_sub": "PDF에 직접 쓰고, 보고 있는 내용을 바로 물어보세요. 같은 노트를 맥에서도 이어갑니다.",
+    "dl_android": "Android용 PenLens 다운로드",
+    "dl_mac": "Mac용 PenLens 다운로드",
+    "hero_fine": "무료로 사용하세요. AI 기능은 연결한 서비스 요금이 발생할 수 있습니다.",
+    "feat_h1": "PenLens는 PDF 필기,",
+    "feat_h2": "노트, AI 패널을",
+    "feat_h3": "한 곳에서",
+    "feat_essay": "손으로 쓰는 필기, PDF 위에서 바로 질문하는 AI, 그리고 같은 노트를 이어가는 멀티 디바이스 경험을 하나의 앱에서 사용할 수 있습니다.",
+    "tile_write": "필기",
+    "tile_ai": "AI 도구",
+    "tile_notes": "노트",
+    "tile_multi": "멀티 디바이스",
+    "wt1_h": "주석 달기",
+    "wt1_lead": "마킹, 텍스트, 모양, 메모를 자유롭게 얹어 보세요.",
+    "wt1_body": " 읽는 흐름을 끊지 않고 핵심만 정리할 수 있습니다.",
+    "wt1_cap": "PDF 위에 바로 필기",
+    "wt2_h": "보고 있는 내용을 물어보세요",
+    "wt2_lead": "현재 문서에서",
+    "wt2_body": " 바로 질문하고, 새 대화나 이전 대화를 자유롭게 오가세요. 대화를 여러 노트에서 이어 쓰거나 노트별로 나누고, Markdown·TXT·JSON으로 저장할 수 있습니다.",
+    "wt2_cap": "AI 패널은 왼쪽·오른쪽으로 이동할 수 있어요",
+    "wt3_h": "미수강분 복습하기",
+    "wt3_body1": "강의를 녹음하며 ",
+    "wt3_lead": "녹음 메모",
+    "wt3_body2": "를 남겨 보세요. 메모에는 녹음 시각과 쪽이 함께 남고, ‘놓친 부분’으로 지나간 설명을 다시 물을 수 있습니다.",
+    "wt3_cap": "강의 녹음과 녹음 메모",
+    "cap_h1": "필기, 이미지, 텍스트,",
+    "cap_h2": "페이지를 자유롭게",
+    "cap_sub": "내용을 원하는 방식대로 담을 수 있습니다.",
+    "cap_lead": "빠르게 캡처하고, 필요한 부분부터 다시 정리해 보세요.",
+    "cap_t1": "필기",
+    "cap_t2": "이미지",
+    "cap_t3": "페이지 추가",
+    "cap_t4": "텍스트",
+    "sync_h1": "태블릿에서 시작한 필기를",
+    "sync_h2": "맥에서도",
+    "sync_essay": "같은 Google 계정을 연결하면 태블릿과 Mac에서 노트를 이어 사용할 수 있습니다. 변경된 부분만 주고받고, 오프라인에서도 편집할 수 있습니다.",
+    "sync_t1": "Google Drive 연동",
+    "sync_t2": "Mac 앱",
+    "sync_t3": "오프라인 편집",
+    "sync_t4": "변경분 동기화",
+    "sync_sub_h": "Google Drive 연동",
+    "sync_desc": "PenLens는 사용자가 연결한 Google Drive의 앱 전용 공간으로 태블릿과 Mac 사이에서 노트를 주고받습니다. 별도의 PenLens 노트 서버가 없으며, 오프라인 편집은 다시 연결되면 동기화합니다.",
+    "sync_note_pre": "자세한 내용은 사용 가이드의 ",
+    "sync_note_link": "'동기화 설정'",
+    "sync_note_post": "을 참고하세요.",
+    "imp_h1": "기존 노트도 가져와서",
+    "imp_h2": "PenLens로 이어가세요",
+    "imp_sub": "Samsung Notes .sdocx 파일을 열어 기존 필기를 PenLens에서 계속 편집해 보세요.",
+    "imp_p1": "손그림은 개별 스트로크로 유지되어 PenLens에서 다시 편집할 수 있습니다.",
+    "imp_p2": "텍스트와 이미지도 함께 가져올 수 있습니다.",
+    "imp_p3": "내장 PDF는 이미지 배경으로 변환됩니다.",
+    "imp_foot": "앱 간 일반 필기 클립보드 복사는 이미지로 전달되며, PenLens 간 혼합 선택 복사는 편집 가능한 요소를 유지합니다.",
+    "dl_h1": "무료로 시작하고,",
+    "dl_h2": "필요한 기능을",
+    "dl_reqs": "요구 사양: Android 13+ (ARM64 태블릿) · macOS 14+ (Apple Silicon Mac, Mac 받아쓰기는 macOS 26+ 필요)",
+    "faq_h": "자주 묻는 질문",
+    "faq_intro": "설치, 동기화, AI 사용과 관련된 기본 정보를 확인하세요.",
+    "faq_q1": "PenLens는 무료인가요?",
+    "faq_a1": "네. PenLens는 별도의 구독료 없이 무료로 사용할 수 있습니다. 다만 AI 기능을 사용하기 위해 직접 연결한 외부 AI 서비스 계정에 따라 해당 제공자의 사용 요금이 발생할 수 있습니다.",
+    "faq_q2": "필기는 오프라인에서도 되나요?",
+    "faq_a2": "네. 모든 로컬 필기와 PDF 주석 편집은 인터넷 연결 없이도 동작합니다. 오프라인에서 수정한 변경분은 네트워크가 다시 연결된 뒤 Google Drive를 통해 동기화됩니다.",
+    "faq_q3": "AI 기능은 어떻게 사용하나요?",
+    "faq_a3": "AI 패널에서 보고 있는 쪽을 바로 묻거나, 펜으로 범위를 골라 그 부분만 물을 수 있습니다. AI 기능은 사용자가 직접 연결한 AI 제공자 계정을 통해 동작합니다.",
+    "faq_q4": "노트 동기화와 영어 앱은 어떻게 되나요?",
+    "faq_a4": "Google Drive의 앱 전용 공간으로 변경분을 주고받습니다. 앱 UI는 현재 한국어이며 영어 현지화는 준비 중입니다. 이 사이트의 가이드는 한국어와 영어로 제공합니다.",
+    "foot_privacy": "개인정보처리방침",
+    "screen_note": "화면은 PenLens 0.9.29와 Mac build 192의 실제 화면 구성을 예제 노트로 다시 그렸습니다. 앱 UI는 현재 한국어입니다.",
+    "foot_classic": "기존 사이트",
+    "foot_manual": "매뉴얼",
+    "release": "Android 0.9.29 · Mac build 192"
+  },
+  "en": {
+    "nav_features": "Features",
+    "nav_guide": "Guide",
+    "nav_install": "Install",
+    "nav_faq": "FAQ",
+    "hero_l1": "Keep the thought.",
+    "hero_l2": "Stay on the page.",
+    "hero_sub": "Write on your PDFs, ask about the page in front of you, and pick up the same notebook on your Mac.",
+    "dl_android": "Download PenLens for Android",
+    "dl_mac": "Download PenLens for Mac",
+    "hero_fine": "Free to use with no PenLens subscription. Connected AI providers may charge on your own account.",
+    "feat_h1": "PDF handwriting,",
+    "feat_h2": "notes, and an AI panel",
+    "feat_h3": "in one place",
+    "feat_essay": "Handwriting on PDFs, asking AI right beside the page, and continuing the same notebook across devices — all inside one calm note app.",
+    "tile_write": "Handwriting",
+    "tile_ai": "AI Tools",
+    "tile_notes": "Notebooks",
+    "tile_multi": "Multi-device",
+    "wt1_h": "Annotate PDFs",
+    "wt1_lead": "Add markings, text, shapes, and notes freely.",
+    "wt1_body": " Arrange pages and capture key points without breaking your reading flow.",
+    "wt1_cap": "Write directly on PDFs",
+    "wt2_h": "Ask about the page in front of you",
+    "wt2_lead": "Ask from the current page",
+    "wt2_body": " and switch freely between new and previous conversations. Keep a conversation across notebooks or choose one per notebook, then export it as Markdown, TXT, or JSON.",
+    "wt2_cap": "Move the AI panel to either side of your page",
+    "wt3_h": "Catch up on what you missed",
+    "wt3_body1": "Record a class, leave ",
+    "wt3_lead": "recording memos",
+    "wt3_body2": " that keep the recording time and page, and ask about the part you missed.",
+    "wt3_cap": "Lecture recording and recording memos",
+    "cap_h1": "Handwriting, images, text,",
+    "cap_h2": "and pages arranged freely",
+    "cap_sub": "Capture ideas in whichever form fits the page.",
+    "cap_lead": "Capture quickly, then organize from the parts that matter.",
+    "cap_t1": "Handwriting",
+    "cap_t2": "Images",
+    "cap_t3": "Add Page",
+    "cap_t4": "Text",
+    "sync_h1": "Start writing on your tablet,",
+    "sync_h2": "continue on your Mac",
+    "sync_essay": "Connect the same Google account to continue notebooks on your tablet and Mac. Only changes are exchanged, and you can keep editing offline.",
+    "sync_t1": "Google Drive Sync",
+    "sync_t2": "Mac App",
+    "sync_t3": "Offline Editing",
+    "sync_t4": "Delta Changes",
+    "sync_sub_h": "Google Drive Sync",
+    "sync_desc": "PenLens exchanges notebook changes through the app-specific space in your Google Drive. There is no PenLens-hosted note server. Offline edits sync when you reconnect.",
+    "sync_note_pre": "See ",
+    "sync_note_link": "Sync Setup",
+    "sync_note_post": " in the guide for full details.",
+    "imp_h1": "Bring existing notes",
+    "imp_h2": "into PenLens",
+    "imp_sub": "Open Samsung Notes .sdocx files and keep editing your handwriting in PenLens.",
+    "imp_p1": "Handwriting remains editable as individual strokes in PenLens.",
+    "imp_p2": "Text and images can be imported together.",
+    "imp_p3": "Embedded PDFs are converted into image backgrounds.",
+    "imp_foot": "Standard cross-app handwriting clipboard content is pasted as an image. PenLens-to-PenLens mixed selections preserve editable content.",
+    "dl_h1": "Start free,",
+    "dl_h2": "keep what you need",
+    "dl_reqs": "Requirements: Android 13+ (ARM64 tablet) · macOS 14+ (Apple Silicon Mac; Mac transcription requires macOS 26+)",
+    "faq_h": "Frequently Asked Questions",
+    "faq_intro": "Basic details on installation, syncing, AI providers, and app language.",
+    "faq_q1": "Is PenLens free?",
+    "faq_a1": "Yes. PenLens is free with no PenLens subscription. If you connect an external AI provider, that provider may charge on your own account.",
+    "faq_q2": "Does note-taking work offline?",
+    "faq_a2": "Yes. Local editing works offline on both tablet and Mac. Changes sync through the app-specific space in your Google Drive when you reconnect.",
+    "faq_q3": "How do the AI features work?",
+    "faq_a3": "Ask about the current page or a selected area right beside your PDF. AI features run through the AI provider account you connect.",
+    "faq_q4": "How do notes sync, and is an English app UI available?",
+    "faq_a4": "Changes sync through the app-specific space in your Google Drive. The app interface is currently in Korean. English localization is in preparation. Website guides are available in both languages.",
+    "foot_privacy": "Privacy",
+    "screen_note": "Screens are redrawn from PenLens 0.9.29 and Mac build 192 with a sample notebook. The app interface is currently in Korean.",
+    "foot_classic": "Previous site",
+    "foot_manual": "Manual",
+    "release": "Android 0.9.29 · Mac build 192"
+  }
+};
+
+        var btnKo = document.getElementById('btn-lang-ko');
+        var btnEn = document.getElementById('btn-lang-en');
+
+        var setLanguage = function (lang) {
+          var dict = copy[lang] || copy.ko;
+          document.documentElement.lang = lang;
+          document.title = lang === 'en'
+            ? 'PenLens — Keep the thought. Stay on the page.'
+            : 'PenLens — 생각은 이어지고, 필기는 한곳에서.';
+
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (dict[key] !== undefined) {
+              el.textContent = dict[key];
+            }
+          });
+
+          if (btnKo && btnEn) {
+            btnKo.classList.toggle('is-active', lang === 'ko');
+            btnKo.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
+            btnEn.classList.toggle('is-active', lang === 'en');
+            btnEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+          }
+        };
+
+        if (btnKo) btnKo.addEventListener('click', function () { window.location.href = "../"; });
+        if (btnEn) btnEn.addEventListener('click', function () { window.location.href = "./"; });
+        setLanguage("en");
+      } catch (e) {
+        // Ensure content remains visible if any script feature fails
+        document.documentElement.classList.remove('js-motion');
+      }
+    })();
+  </script>
+</body>
+</html>

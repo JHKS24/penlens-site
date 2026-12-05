@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PenLens — Tablet & Mac Note-Taking Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-outer: #f9f9fb;
+    --bg-surface: #ffffff;
+    --bg-sheet: #fbfbfd;
+    --bg-card-sheet: #fcfcfd;
+    --bg-rail: #fafafa;
+    --bg-ai: #f8f8fa;
+    --ink-primary: #262626;
+    --ink-strong: #111111;
+    --ink-muted: #777777;
+    --ink-subtle: #888888;
+    --ink-faint: #999999;
+    --border-light: #eeeeee;
+    --border-med: #dddddd;
+    --border-input: #e5e5e5;
+    --border-rule: #e4e4e4;
+    --accent: #364D9B;
+    --accent-soft: #e8edfb;
+    --accent-border: #c7d2ec;
+    --accent-ink: #4d88cd;
+    --accent-beta: #4289cc;
+    --record-red: #e94d52;
+    --record-soft: #fdecec;
+    --math-highlight: rgba(199, 212, 255, 0.45);
+    --math-stroke: #3f6df0;
+    --shadow-win: 0 2px 10px rgba(0, 0, 0, 0.06);
+    --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --radius-win: 12px;
+    --radius-panel: 10px;
+    --radius-btn: 6px;
+    --font-ui: 'Roboto', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-serif: 'Libre Baskerville', Georgia, serif;
+    --font-hand: 'Caveat', cursive;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg-outer);
+    color: var(--ink-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: var(--radius-btn);
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  svg.icon {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* Outer Preview Bar (subtle, non-intrusive) */
+  .preview-bar {
+    height: 36px;
+    background: #f1f2f5;
+    border-bottom: 1px solid var(--border-med);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    user-select: none;
+  }
+  .preview-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .seg-control {
+    display: inline-flex;
+    background: #e5e6eb;
+    padding: 2px;
+    border-radius: 6px;
+    gap: 2px;
+  }
+  .seg-control button {
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    border-radius: 4px;
+    height: 22px;
+  }
+  .seg-control button.active {
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .demo-pill {
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+  .sync-pill:hover { background: rgba(0,0,0,0.04); color: var(--ink-primary); }
+  .sync-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #3a9a5b;
+  }
+  .sync-dot.syncing { background: var(--accent); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+  /* App Shell */
+  .app-stage {
+    height: calc(100vh - 36px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: padding 200ms ease;
+  }
+  .app-stage.mac-mode {
+    padding: 14px 20px;
+    background: #eceef2;
+  }
+
+  .app-window {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .app-stage.mac-mode .app-window {
+    max-width: 1440px;
+    max-height: 900px;
+    border-radius: 12px;
+    border: 1px solid #d5d7dc;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+  }
+
+  /* Mac Titlebar (only visible in Mac layout) */
+  .mac-titlebar {
+    display: none;
+    height: 32px;
+    background: var(--bg-rail);
+    border-bottom: 1px solid var(--border-light);
+    align-items: center;
+    padding: 0 12px;
+    gap: 12px;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .app-stage.mac-mode .mac-titlebar { display: flex; }
+  .traffic-lights { display: flex; gap: 7px; }
+  .tl { width: 11px; height: 11px; border-radius: 50%; }
+  .tl.red { background: #ff5f56; border: 1px solid #e0443e; }
+  .tl.yel { background: #ffbd2e; border: 1px solid #dea123; }
+  .tl.grn { background: #27c93f; border: 1px solid #1aab29; }
+  .mac-title-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin: 0 auto;
+    padding-right: 48px;
+  }
+
+  /* Views */
+  .view-screen {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+  }
+  .view-screen.active { display: flex; }
+
+  /* ==================== EDITOR TOP BAR ==================== */
+  .editor-nav {
+    height: 46px;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    color: var(--ink-subtle);
+    border-radius: 6px;
+  }
+  .icon-btn:hover { background: #f2f3f5; color: var(--ink-primary); }
+  .icon-btn.active { background: var(--accent-soft); color: var(--accent); }
+  .doc-title-btn {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-primary);
+    padding: 4px 8px;
+    max-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .doc-title-btn:hover { background: #f5f5f7; }
+  .doc-badge {
+    font-size: 10px;
+    color: var(--ink-muted);
+    background: #f2f2f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* ==================== EDITOR TOOL STRIP ==================== */
+  .tool-strip {
+    height: 46px;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    gap: 4px;
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .tool-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--border-light);
+    margin: 0 6px;
+    flex-shrink: 0;
+  }
+  .tool-btn {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 7px;
+    color: var(--ink-subtle);
+    font-size: 12px;
+    position: relative;
+  }
+  .tool-btn:hover { background: #f3f4f6; color: var(--ink-primary); }
+  .tool-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 120ms;
+  }
+  .color-dot.active {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--accent);
+  }
+  .beta-tag {
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--accent-beta);
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 2px;
+  }
+
+  /* ==================== EDITOR WORKSPACE ==================== */
+  .editor-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    background: var(--bg-outer);
+    position: relative;
+  }
+
+  /* Page Sidebar */
+  .page-sidebar {
+    width: 196px;
+    background: var(--bg-rail);
+    border-right: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: width 180ms ease;
+  }
+  .page-sidebar.collapsed { display: none; }
+  .sidebar-header {
+    height: 38px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+  .page-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .page-thumb {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-med);
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 120ms, box-shadow 120ms;
+  }
+  .page-thumb:hover { border-color: #bbbbbb; }
+  .page-thumb.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .thumb-preview {
+    height: 112px;
+    background: var(--bg-sheet);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 8px;
+    overflow: hidden;
+    font-family: var(--font-serif);
+    font-size: 6px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .thumb-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .thumb-actions {
+    display: flex;
+    gap: 2px;
+  }
+  .thumb-actions button {
+    width: 22px; height: 22px; color: var(--ink-subtle);
+  }
+  .thumb-actions button:hover { background: #eee; color: var(--ink-primary); }
+  .sidebar-footer {
+    padding: 8px 12px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    gap: 6px;
+  }
+  .btn-outline {
+    border: 1px solid var(--border-med);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .btn-outline:hover { background: #f5f5f7; border-color: #cccccc; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #2c3f82; }
+
+  /* Document Viewport */
+  .doc-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 28px 90px;
+    position: relative;
+  }
+  .doc-viewport.dark-paper {
+    background: #1d1e22;
+  }
+  .doc-viewport.dark-paper .paper-sheet {
+    background: #25262b;
+    color: #e2e3e8;
+    border-color: #363840;
+  }
+  .doc-viewport.dark-paper .pdf-heading,
+  .doc-viewport.dark-paper .pdf-row {
+    color: #e2e3e8;
+    border-color: #3a3c44;
+  }
+
+  .paper-sheet {
+    width: 720px;
+    min-height: 940px;
+    background: var(--bg-sheet);
+    border: 1px solid var(--border-med);
+    border-radius: 6px;
+    box-shadow: var(--shadow-win);
+    position: relative;
+    flex-shrink: 0;
+    transform-origin: top center;
+    transition: transform 150ms ease;
+    overflow: hidden;
+  }
+  .paper-sheet.grid-bg {
+    background-image: radial-gradient(#d8dae0 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .paper-sheet.lined-bg {
+    background-image: linear-gradient(transparent 31px, #eaecef 31px);
+    background-size: 100% 32px;
+  }
+
+  /* Real Selectable PDF Content Layer */
+  .pdf-content {
+    padding: 44px 52px 56px;
+    font-family: var(--font-serif);
+    color: var(--ink-primary);
+    position: relative;
+    z-index: 1;
+    user-select: text;
+  }
+  .pdf-chapter {
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-med);
+    margin-bottom: 16px;
+  }
+  .pdf-row {
+    padding: 11px 6px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+    line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .pdf-row.highlighted-region {
+    background: rgba(232, 237, 251, 0.55);
+    border: 1px solid var(--accent-border);
+    border-radius: 4px;
+    padding: 10px 10px;
+    margin: 4px -4px;
+  }
+  .pdf-formula-box {
+    margin: 22px 0;
+    padding: 16px 20px;
+    background: #f5f6fa;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 15px;
+  }
+  .pdf-graph-box {
+    margin: 18px 0;
+    padding: 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    background: #fff;
+  }
+  .pdf-footer {
+    position: absolute;
+    bottom: 16px;
+    left: 52px;
+    right: 52px;
+    border-top: 1px solid var(--border-light);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    color: var(--ink-muted);
+    z-index: 1;
+  }
+
+  /* Translation Overlay Layer */
+  .translation-overlay {
+    display: none;
+    position: absolute;
+    inset: 44px 52px 56px;
+    background: rgba(251, 251, 253, 0.94);
+    z-index: 4;
+    padding: 16px 20px;
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    font-family: var(--font-ui);
+  }
+  .translation-overlay.visible { display: block; }
+  .trans-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Interactive Canvas Layer */
+  #inkCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    touch-action: none;
+  }
+  #inkCanvas.passthrough {
+    pointer-events: none;
+  }
+
+  /* Text Boxes Layer */
+  .textbox-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .note-textbox {
+    position: absolute;
+    min-width: 140px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px dashed var(--accent-border);
+    border-radius: 5px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--ink-primary);
+    pointer-events: auto;
+    cursor: move;
+  }
+  .note-textbox:focus-within {
+    border-style: solid;
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px rgba(54, 77, 155, 0.12);
+  }
+  .note-textbox[contenteditable="true"] { outline: none; }
+
+  /* Math Concept Floating Widget */
+  .math-bar {
+    display: none;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-med);
+    border-radius: 10px;
+    box-shadow: var(--shadow-float);
+    padding: 8px 14px;
+    z-index: 15;
+    align-items: center;
+    gap: 10px;
+  }
+  .math-bar.visible { display: flex; }
+  .math-expr-input {
+    border: 1px solid var(--border-input);
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-family: var(--font-hand);
+    font-size: 18px;
+    width: 110px;
+    color: var(--math-stroke);
+  }
+
+  /* Recording Floating Bar */
+  .recording-bar {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-med);
+    border-radius: 10px;
+    box-shadow: var(--shadow-float);
+    padding: 7px 12px;
+    z-index: 20;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .recording-bar.visible { display: flex; }
+  .rec-stop-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--record-red);
+    color: #fff;
+  }
+  .rec-stop-btn:hover { background: #d63d42; }
+  .rec-timer {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--ink-primary);
+    min-width: 42px;
+  }
+  .dictation-strip {
+    display: none;
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: var(--shadow-float);
+    z-index: 20;
+    font-size: 12px;
+    max-width: 420px;
+    align-items: center;
+    gap: 10px;
+  }
+  .dictation-strip.visible { display: flex; }
+
+  /* ==================== AI SIDE PANEL ==================== */
+  .ai-panel {
+    width: 310px;
+    background: var(--bg-ai);
+    border-left: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .ai-panel.collapsed { display: none; }
+  .ai-header {
+    height: 40px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ai-header-title {
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ai-controls {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--bg-surface);
+  }
+  .ai-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .ai-select {
+    flex: 1;
+    height: 28px;
+    border: 1px solid var(--border-input);
+    border-radius: 5px;
+    padding: 0 8px;
+    font-size: 11px;
+    background: var(--bg-surface);
+  }
+  .ai-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .chip-btn {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border-med);
+    background: var(--bg-surface);
+    color: var(--ink-muted);
+  }
+  .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .chip-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ai-msg {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .ai-msg.user {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    align-self: flex-end;
+    max-width: 90%;
+  }
+  .ai-msg-meta {
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+  }
+  .ai-msg-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-light);
+  }
+  .ai-msg-actions button {
+    font-size: 11px;
+    color: var(--ink-muted);
+    padding: 2px 6px;
+  }
+  .ai-msg-actions button:hover { color: var(--accent); background: var(--accent-soft); }
+  .ai-input-area {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border-light);
+    background: var(--bg-surface);
+  }
+  .ai-input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    padding: 4px 6px 4px 10px;
+    gap: 6px;
+  }
+  .ai-input-wrap:focus-within { border-color: var(--accent); }
+  .ai-input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    background: transparent;
+  }
+  .ai-send-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* ==================== LIBRARY VIEW ==================== */
+  .library-layout {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+  .lib-rail {
+    width: 210px;
+    background: var(--bg-rail);
+    border-right: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    padding: 12px 10px;
+    flex-shrink: 0;
+  }
+  .lib-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 8px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+  .rail-item {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    border-radius: 6px;
+    margin-bottom: 2px;
+  }
+  .rail-item:hover { background: #efefef; color: var(--ink-primary); }
+  .rail-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .rail-section {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink-faint);
+    padding: 12px 10px 4px;
+    font-weight: 600;
+  }
+  .lib-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+  }
+  .lib-topbar {
+    height: 52px;
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lib-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f4f5f7;
+    border-radius: 6px;
+    padding: 5px 10px;
+    width: 240px;
+  }
+  .lib-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 12px;
+    width: 100%;
+  }
+  .lib-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+  .note-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 20px;
+  }
+  .note-grid.small {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+  .note-grid.list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .note-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .note-cover {
+    height: 220px;
+    background: var(--bg-card-sheet);
+    border: 1px solid var(--border-med);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 150ms, border-color 150ms, box-shadow 150ms;
+    position: relative;
+    overflow: hidden;
+  }
+  .note-grid.small .note-cover { height: 165px; padding: 12px; }
+  .note-card:hover .note-cover {
+    transform: translateY(-2px);
+    border-color: #bbbbbb;
+    box-shadow: var(--shadow-win);
+  }
+  .cover-serif {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: var(--ink-primary);
+    line-height: 1.5;
+  }
+  .cover-type-tag {
+    font-size: 10px;
+    color: var(--ink-muted);
+    background: #f0f1f4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    align-self: flex-start;
+  }
+  .note-meta-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .note-meta-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .note-grid.list .note-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+  }
+  .note-grid.list .note-cover { display: none; }
+  .note-grid.list .note-meta-title { flex: 1; }
+  .cloud-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border-med);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ==================== MODAL ==================== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.32);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--bg-surface);
+    border-radius: 12px;
+    border: 1px solid var(--border-med);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+    width: 100%;
+    max-width: 560px;
+    max-height: 84vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .modal-body {
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-light);
+    gap: 16px;
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-label { font-weight: 500; font-size: 13px; }
+  .setting-desc { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink-primary);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 180ms, transform 180ms;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .page-sidebar { width: 150px; }
+    .ai-panel { width: 260px; }
+    .paper-sheet { width: 96%; }
+    .lib-rail { width: 170px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Subtle Prototype Preview Controls -->
+<div class="preview-bar">
+  <div class="preview-group">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <line x1="7" y1="17" x2="17" y2="7"/>
+      <circle cx="15" cy="9" r="2.2"/>
+    </svg>
+    <strong style="color:#262626;font-weight:600;">PenLens</strong>
+    <span class="demo-pill" data-i18n="demoBadge">Interactive Prototype</span>
+  </div>
+  <div class="preview-group">
+    <div class="seg-control" role="group" aria-label="Device layout">
+      <button id="btnLayoutTablet" class="active" onclick="setLayout('tablet')" data-i18n="tablet">Tablet</button>
+      <button id="btnLayoutMac" onclick="setLayout('mac')" data-i18n="mac">Mac</button>
+    </div>
+    <div class="seg-control" role="group" aria-label="Language">
+      <button id="btnLangKo" class="active" onclick="setLang('ko')">한국어</button>
+      <button id="btnLangEn" onclick="setLang('en')">English</button>
+    </div>
+    <button class="sync-pill" onclick="triggerSyncCheck()" title="Sync status">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncText" data-i18n="syncSettled">Saved · Drive up to date</span>
+    </button>
+  </div>
+</div>
+
+<!-- Main App Stage -->
+<div class="app-stage" id="appStage">
+  <div class="app-window">
+
+    <!-- Mac Window Titlebar (visible in Mac layout) -->
+    <div class="mac-titlebar">
+      <div class="traffic-lights">
+        <span class="tl red"></span>
+        <span class="tl yel"></span>
+        <span class="tl grn"></span>
+      </div>
+      <div class="mac-title-text" id="macTitle">PenLens — 신호와 시스템 / Signals & Systems</div>
+    </div>
+
+    <!-- ==================== EDITOR SCREEN ==================== -->
+    <div class="view-screen active" id="viewEditor">
+      <!-- Top Navigation Row -->
+      <header class="editor-nav">
+        <div class="nav-left">
+          <button class="icon-btn" onclick="openLibrary()" aria-label="Library" title="Library">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <svg width="22" height="22" viewBox="0 0 188 188" fill="none" aria-hidden="true">
+            <rect width="188" height="188" rx="26" fill="#262626"/>
+            <path d="M52 52H102L136 86V136H52V52Z" stroke="#FFF" stroke-width="8" stroke-linejoin="round"/>
+            <line x1="68" y1="120" x2="118" y2="70" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <button class="doc-title-btn" id="editorDocTitle" onclick="openLibrary()">신호와 시스템 / Signals & Systems</button>
+          <span class="doc-badge" id="editorDocType">PDF</span>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn active" id="btnTogglePages" onclick="togglePages()" title="Pages">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <button class="icon-btn" id="btnToggleTranslate" onclick="toggleTranslation()" title="Translate overlay">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </button>
+          <button class="icon-btn" id="btnToggleDarkPaper" onclick="toggleDarkPaper()" title="Light / Dark paper">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          </button>
+          <button class="icon-btn" id="btnToggleRecord" onclick="toggleRecording()" title="Record lecture">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+          </button>
+          <button class="icon-btn active" id="btnToggleAI" onclick="toggleAI()" title="AI Assistant">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </button>
+          <button class="icon-btn" onclick="openSettings()" title="Settings">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Configurable Tool Strip -->
+      <div class="tool-strip" role="toolbar" aria-label="Writing tools">
+        <button class="tool-btn active" id="toolPen" onclick="setTool('pen')" title="Pen">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+        </button>
+        <button class="tool-btn" id="toolHighlighter" onclick="setTool('highlighter')" title="Highlighter">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+        </button>
+        <button class="tool-btn" id="toolEraser" onclick="setTool('eraser')" title="Stroke Eraser">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.6-.6-.6-1.5 0-2.1l9.9-9.9c.6-.6 1.5-.6 2.1 0l6 6c.6.6.6 1.5 0 2.1L13.1 20"/></svg>
+        </button>
+        <button class="tool-btn" id="toolLasso" onclick="setTool('lasso')" title="Lasso / Region Select">
+          <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="8" ry="6" stroke-dasharray="3 3"/><circle cx="8" cy="17" r="2"/></svg>
+        </button>
+        <button class="tool-btn" id="toolText" onclick="setTool('text')" title="Add Text Box">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        </button>
+        <button class="tool-btn" id="toolRead" onclick="setTool('read')" title="Select PDF Text / Pan">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
+        </button>
+
+        <div class="tool-sep"></div>
+
+        <!-- Pen Colors -->
+        <button class="color-dot active" style="background:#364D9B" onclick="setColor('#364D9B', this)" aria-label="Deep Blue"></button>
+        <button class="color-dot" style="background:#262626" onclick="setColor('#262626', this)" aria-label="Charcoal"></button>
+        <button class="color-dot" style="background:#d64545" onclick="setColor('#d64545', this)" aria-label="Crimson"></button>
+        <button class="color-dot" style="background:#2f855a" onclick="setColor('#2f855a', this)" aria-label="Green"></button>
+
+        <div class="tool-sep"></div>
+
+        <button class="tool-btn" onclick="undoStroke()" title="Undo (Ctrl+Z)">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button class="tool-btn" onclick="redoStroke()" title="Redo (Ctrl+Y)">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
+
+        <div class="tool-sep"></div>
+
+        <button class="tool-btn" onclick="adjustZoom(-0.1)" title="Zoom out">−</button>
+        <span id="zoomLabel" style="font-size:11px;color:var(--ink-muted);min-width:36px;text-align:center;">100%</span>
+        <button class="tool-btn" onclick="adjustZoom(0.1)" title="Zoom in">+</button>
+
+        <div class="tool-sep"></div>
+
+        <button class="tool-btn" id="btnMathMode" onclick="toggleMathMode()" title="Math Mode Concept">
+          <span data-i18n="mathMode">계산</span>
+          <span class="beta-tag" data-i18n="conceptTag">Concept</span>
+        </button>
+      </div>
+
+      <!-- Editor Body -->
+      <div class="editor-body">
+        <!-- Page Manager Sidebar -->
+        <aside class="page-sidebar" id="pageSidebar">
+          <div class="sidebar-header">
+            <span data-i18n="pagesTitle">페이지</span>
+            <span id="pageCountLabel">1 / 3</span>
+          </div>
+          <div class="page-list" id="pageList"></div>
+          <div class="sidebar-footer">
+            <button class="btn-outline" style="flex:1" onclick="addBlankPage()" data-i18n="addPage">+ 빈 페이지</button>
+            <button class="btn-outline" onclick="duplicateCurrentPage()" title="Duplicate current page">
+              <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Document Canvas Viewport -->
+        <main class="doc-viewport" id="docViewport">
+          <!-- Optional Math-Mode Concept Bar -->
+          <div class="math-bar" id="mathBar">
+            <span style="font-size:11px;font-weight:600;color:var(--accent);" data-i18n="mathConceptTitle">Math / 계산 (Concept)</span>
+            <input class="math-expr-input" id="mathExprInput" value="12 + 8" aria-label="Recognized equation">
+            <span style="font-family:var(--font-hand);font-size:19px;color:var(--math-stroke);" id="mathResultOut">= 20</span>
+            <button class="btn-primary" style="padding:4px 9px;font-size:11px;" onclick="insertMathAnswer()" data-i18n="insertAnswer">삽입</button>
+            <button class="icon-btn" style="width:24px;height:24px;" onclick="toggleMathMode()">✕</button>
+          </div>
+
+          <div class="paper-sheet" id="paperSheet">
+            <!-- Real HTML Selectable PDF Layer -->
+            <div class="pdf-content" id="pdfContent"></div>
+
+            <!-- Translation Overlay -->
+            <div class="translation-overlay" id="translationOverlay">
+              <div class="trans-header">
+                <span data-i18n="transHeader">번역 오버레이 · On-device (Google)</span>
+                <button class="btn-outline" style="padding:2px 8px;font-size:11px;" onclick="toggleTranslation()" data-i18n="revealOriginal">원문 보기</button>
+              </div>
+              <div style="font-size:14px;font-weight:600;margin-bottom:10px;">9장. 푸리에 변환과 라플라스 변환</div>
+              <p style="font-size:13px;line-height:1.7;color:var(--ink-primary);">
+                • 서론 (Introduction)<br>
+                • 푸리에 변환 (The Fourier Transform)<br>
+                • 푸리에 변환의 성질 (Properties of the Fourier Transform)<br>
+                • 합성곱과 상관관계 (Convolution and Correlation)<br>
+                • 라플라스 변환 — 시스템 안정성 분석에 활용됨<br>
+                • 시스템 해석 및 공학적 응용
+              </p>
+            </div>
+
+            <!-- Drawing Canvas -->
+            <canvas id="inkCanvas" width="720" height="940"></canvas>
+
+            <!-- Text Boxes -->
+            <div class="textbox-layer" id="textboxLayer"></div>
+
+            <!-- Page Footer -->
+            <div class="pdf-footer">
+              <span id="footerDocKind">PDF Document</span>
+              <span id="footerPageNum">1 / 3</span>
+              <span id="footerZoom">100%</span>
+            </div>
+          </div>
+
+          <!-- Live Dictation Strip -->
+          <div class="dictation-strip" id="dictationStrip">
+            <span style="color:var(--accent);font-weight:500;">●</span>
+            <span id="dictationText" data-i18n="dictationSample">라플라스 변환은 전달 함수의 극점 위치를 통해 시스템 안정성을 판별합니다.</span>
+            <button class="btn-outline" style="padding:3px 8px;font-size:11px;" onclick="insertDictationBox()" data-i18n="insertText">삽입</button>
+          </div>
+
+          <!-- Compact Recording Bar -->
+          <div class="recording-bar" id="recordingBar">
+            <button class="rec-stop-btn" onclick="stopRecording()" title="Stop recording">
+              <svg width="10" height="10" viewBox="0 0 10 10"><rect width="10" height="10" rx="1.5" fill="#fff"/></svg>
+            </button>
+            <span class="rec-timer" id="recTimer">00:00</span>
+            <span style="color:var(--ink-muted);" id="recPageBadge">p.1</span>
+            <div class="tool-sep" style="height:16px;margin:0 2px;"></div>
+            <button class="btn-outline" style="padding:3px 8px;font-size:11px;" onclick="addTimedMemo()" data-i18n="timedMemo">+ 타임 메모</button>
+            <button class="btn-outline" style="padding:3px 8px;font-size:11px;" onclick="toggleDictation()" data-i18n="dictationBtn">받아쓰기</button>
+            <button class="btn-outline" style="padding:3px 8px;font-size:11px;color:var(--accent);border-color:var(--accent-border);" onclick="runCatchUp()" data-i18n="catchUpBtn">놓친 부분</button>
+          </div>
+        </main>
+
+        <!-- Contextual AI Side Panel -->
+        <aside class="ai-panel" id="aiPanel">
+          <div class="ai-header">
+            <div class="ai-header-title">
+              <span>AI</span>
+              <span class="demo-pill" style="font-size:10px;padding:1px 5px;">Demo</span>
+            </div>
+            <button class="icon-btn" style="width:26px;height:26px;" onclick="toggleAI()" title="Close AI">✕</button>
+          </div>
+
+          <div class="ai-controls">
+            <div class="ai-row">
+              <select class="ai-select" id="aiProviderSelect" aria-label="AI Model">
+                <option value="OpenAI · GPT-5.4">OpenAI · GPT-5.4 (Demo)</option>
+                <option value="Claude · Sonnet 4">Claude · Sonnet 4 (Demo)</option>
+                <option value="Gemini · 2.5 Pro">Gemini · 2.5 Pro (Tablet)</option>
+              </select>
+              <select class="ai-select" style="max-width:110px;" id="aiContextSelect" aria-label="Context">
+                <option value="region" data-i18n="ctxRegion">선택 영역</option>
+                <option value="page" data-i18n="ctxPage">현재 페이지</option>
+                <option value="note" data-i18n="ctxNote">전체 노트</option>
+              </select>
+            </div>
+            <div class="ai-chips">
+              <button class="chip-btn" onclick="askAIQuick('explain')" data-i18n="qaExplain">영역 설명</button>
+              <button class="chip-btn" onclick="askAIQuick('ocr')" data-i18n="qaOCR">필기→텍스트</button>
+              <button class="chip-btn" onclick="askAIQuick('summary')" data-i18n="qaSummary">핵심 요약</button>
+            </div>
+          </div>
+
+          <div class="ai-messages" id="aiMessages">
+            <div class="ai-msg user" data-i18n="sampleUserQ">선택한 라플라스 변환 부분을 쉽게 설명해줘.</div>
+            <div class="ai-msg">
+              <div class="ai-msg-meta">
+                <span>GPT-5.4 · Demo</span>
+                <span>09:41</span>
+              </div>
+              <div data-i18n="sampleAIAns">
+                <strong>라플라스 변환(Laplace Transform)</strong>은 시간 영역의 미분방정식을 복소 주파수 영역(s-domain)의 대수방정식으로 변환하는 도구입니다.<br><br>
+                • <strong>안정성 분석:</strong> 전달 함수의 극점(pole)이 좌반평면(Re(s) &lt; 0)에 있으면 시스템은 안정합니다.
+              </div>
+              <div class="ai-msg-actions">
+                <button onclick="copyLastAI()" data-i18n="copyBtn">복사</button>
+                <button onclick="saveAIAsMemo()" data-i18n="saveMemoBtn">페이지에 메모 추가</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-input-area">
+            <form class="ai-input-wrap" onsubmit="handleAISubmit(event)">
+              <input type="text" id="aiInput" placeholder="선택한 영역에 대해 질문하세요..." data-i18n-ph="aiPlaceholder">
+              <button type="submit" class="ai-send-btn" aria-label="Send">
+                <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              </button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ==================== LIBRARY SCREEN ==================== -->
+    <div class="view-screen" id="viewLibrary">
+      <div class="library-layout">
+        <aside class="lib-rail">
+          <div class="lib-brand">
+            <svg width="24" height="24" viewBox="0 0 188 188" fill="none">
+              <rect width="188" height="188" rx="26" fill="#262626"/>
+              <path d="M52 52H102L136 86V136H52V52Z" stroke="#FFF" stroke-width="8" stroke-linejoin="round"/>
+              <line x1="68" y1="120" x2="118" y2="70" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <span>PenLens</span>
+          </div>
+
+          <button class="rail-item active" onclick="filterLibrary('all', this)">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span data-i18n="navAll">모든 노트</span>
+          </button>
+          <button class="rail-item" onclick="filterLibrary('recent', this)">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span data-i18n="navRecent">최근 항목</span>
+          </button>
+          <button class="rail-item" onclick="filterLibrary('favorites', this)">
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+            <span data-i18n="navFav">즐겨찾기</span>
+          </button>
+          <button class="rail-item" onclick="filterLibrary('trash', this)">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            <span data-i18n="navTrash">휴지통</span>
+          </button>
+
+          <div class="rail-section" data-i18n="workspaces">워크스페이스</div>
+          <button class="rail-item" onclick="filterLibrary('artifacts', this)">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-i18n="navArtifacts">로컬 아티팩트</span>
+          </button>
+          <button class="rail-item" onclick="filterLibrary('video', this)">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+            <span data-i18n="navVideo">비디오 학습</span>
+          </button>
+
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border-light);">
+            <button class="rail-item" onclick="openSettings()">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-i18n="settingsTitle">설정</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="lib-main">
+          <div class="lib-topbar">
+            <div class="lib-search">
+              <svg class="icon" style="width:14px;height:14px;color:var(--ink-subtle)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="libSearchInput" oninput="renderLibrary()" placeholder="노트 검색..." data-i18n-ph="searchPlaceholder">
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="seg-control">
+                <button id="btnGridLarge" class="active" onclick="setLibView('large')" title="Large Grid">Grid</button>
+                <button id="btnGridSmall" onclick="setLibView('small')" title="Small Grid">Small</button>
+                <button id="btnGridList" onclick="setLibView('list')" title="List">List</button>
+              </div>
+              <button class="btn-outline" onclick="openImportModal()" data-i18n="importSdocx">삼성 노트 가져오기 (.sdocx)</button>
+              <button class="btn-primary" onclick="createNewNote()" data-i18n="newNote">+ 새 노트</button>
+            </div>
+          </div>
+
+          <div class="lib-content" id="libContent"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== SAMSUNG NOTES IMPORT MODAL ==================== -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span data-i18n="importTitle">삼성 노트 가져오기 (.sdocx)</span>
+      <button class="icon-btn" onclick="closeModal('importModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--ink-muted);" data-i18n="importDesc">
+        .sdocx 파일의 개별 필기 스트로크, 텍스트 상자 및 이미지를 편집 가능한 PenLens 노트로 가져옵니다. 원본 파일은 첨부로 보존됩니다.
+      </p>
+      <div style="border:1px solid var(--border-med);border-radius:8px;padding:12px;background:var(--bg-rail);display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-weight:500;">열전달_강의_필기.sdocx</div>
+          <div style="font-size:11px;color:var(--ink-muted);">12 pages · 420 ink strokes · 3 images</div>
+        </div>
+        <span class="demo-pill">Sample</span>
+      </div>
+      <div style="font-size:11px;color:#9a5b13;background:#fff8eb;border:1px solid #f5dfb8;padding:8px 10px;border-radius:6px;" data-i18n="importLegacyNote">
+        구형 .sdoc / .spd 파일은 삼성 노트 앱에서 먼저 .sdocx로 변환한 뒤 가져와야 합니다.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('importModal')" data-i18n="cancel">취소</button>
+      <button class="btn-primary" onclick="completeSdocxImport()" data-i18n="importBtn">가져오기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SETTINGS MODAL ==================== -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span data-i18n="settingsTitle">설정</span>
+      <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-row">
+        <div>
+          <div class="setting-label" data-i18n="setLang">언어 / Language</div>
+          <div class="setting-desc" data-i18n="setLangDesc">인터페이스 언어를 전환합니다. 노트 제목과 내용은 유지됩니다.</div>
+        </div>
+        <div class="seg-control">
+          <button onclick="setLang('ko')" id="setLangKo" class="active">한국어</button>
+          <button onclick="setLang('en')" id="setLangEn">English</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label" data-i18n="setSPen">S Pen 에어 액션 (원격 버튼)</div>
+          <div class="setting-desc" data-i18n="setSPenDesc">블루투스 지원 S Pen 및 Android 앱별 설정 필요 · 현재 브라우저 데모에서는 미지원</div>
+        </div>
+        <span class="doc-badge" data-i18n="unsupported">미지원</span>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label" data-i18n="setSync">Google Drive 동기화 (appDataFolder)</div>
+          <div class="setting-desc" data-i18n="setSyncDesc">비공개 앱 폴더만 사용 · 변경된 항목만 동기화 · 선택적 암호화 지원</div>
+        </div>
+        <span class="demo-pill">Demo</span>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label" data-i18n="setOffload">Drive에만 보관 (오프로드)</div>
+          <div class="setting-desc" data-i18n="setOffloadDesc">3개월 이상 미사용 백업 노트의 로컬 사본 정리 (즐겨찾기 제외)</div>
+        </div>
+        <select class="ai-select" style="max-width:110px;">
+          <option>3개월</option>
+          <option>1개월</option>
+          <option>6개월</option>
+          <option>사용 안 함</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label" data-i18n="setAbout">PenLens v1.4.2 (Prototype)</div>
+          <div class="setting-desc" data-i18n="setAboutDesc">무료 독립 앱 · 구독 없음 · GitHub 서명된 직접 배포</div>
+        </div>
+        <button class="btn-outline" onclick="showToast('최신 버전입니다 (GitHub Releases)')">확인</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="closeModal('settingsModal')" data-i18n="done">완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== I18N DICTIONARY ====================
+const I18N = {
+  ko: {
+    demoBadge: '인터랙티브 프로토타입',
+    tablet: '태블릿',
+    mac: 'Mac',
+    syncSettled: '기기 저장됨 · Drive 최신',
+    mathMode: '계산',
+    conceptTag: 'Concept',
+    pagesTitle: '페이지',
+    addPage: '+ 빈 페이지',
+    mathConceptTitle: 'Math / 계산 (Concept)',
+    insertAnswer: '삽입',
+    transHeader: '번역 오버레이 · On-device (Google)',
+    revealOriginal: '원문 보기',
+    dictationSample: '라플라스 변환은 전달 함수의 극점 위치를 통해 시스템 안정성을 판별합니다.',
+    insertText: '삽입',
+    timedMemo: '+ 타임 메모',
+    dictationBtn: '받아쓰기',
+    catchUpBtn: '놓친 부분',
+    ctxRegion: '선택 영역',
+    ctxPage: '현재 페이지',
+    ctxNote: '전체 노트',
+    qaExplain: '영역 설명',
+    qaOCR: '필기→텍스트',
+    qaSummary: '핵심 요약',
+    sampleUserQ: '선택한 라플라스 변환 부분을 쉽게 설명해줘.',
+    sampleAIAns: '<strong>라플라스 변환(Laplace Transform)</strong>은 시간 영역의 미분방정식을 복소 주파수 영역(s-domain)의 대수방정식으로 변환하는 도구입니다.<br><br>• <strong>안정성 분석:</strong> 전달 함수의 극점(pole)이 좌반평면(Re(s) &lt; 0)에 있으면 시스템은 안정합니다.',
+    copyBtn: '복사',
+    saveMemoBtn: '페이지에 메모 추가',
+    aiPlaceholder: '선택한 영역에 대해 질문하세요...',
+    navAll: '모든 노트',
+    navRecent: '최근 항목',
+    navFav: '즐겨찾기',
+    navTrash: '휴지통',
+    workspaces: '워크스페이스',
+    navArtifacts: '로컬 아티팩트',
+    navVideo: '비디오 학습',
+    settingsTitle: '설정',
+    searchPlaceholder: '노트 검색...',
+    importSdocx: '삼성 노트 가져오기 (.sdocx)',
+    newNote: '+ 새 노트',
+    importTitle: '삼성 노트 가져오기 (.sdocx)',
+    importDesc: '.sdocx 파일의 개별 필기 스트로크, 텍스트 상자 및 이미지를 편집 가능한 PenLens 노트로 가져옵니다. 원본 파일은 첨부로 보존됩니다.',
+    importLegacyNote: '구형 .sdoc / .spd 파일은 삼성 노트 앱에서 먼저 .sdocx로 변환한 뒤 가져와야 합니다.',
+    cancel: '취소',
+    importBtn: '가져오기',
+    setLang: '언어 / Language',
+    setLangDesc: '인터페이스 언어를 전환합니다. 노트 제목과 내용은 유지됩니다.',
+    setSPen: 'S Pen 에어 액션 (원격 버튼)',
+    setSPenDesc: '블루투스 지원 S Pen 및 Android 앱별 설정 필요 · 현재 브라우저 데모에서는 미지원',
+    unsupported: '미지원',
+    setSync: 'Google Drive 동기화 (appDataFolder)',
+    setSyncDesc: '비공개 앱 폴더만 사용 · 변경된 항목만 동기화 · 선택적 암호화 지원',
+    setOffload: 'Drive에만 보관 (오프로드)',
+    setOffloadDesc: '3개월 이상 미사용 백업 노트의 로컬 사본 정리 (즐겨찾기 제외)',
+    setAbout: 'PenLens v1.4.2 (Prototype)',
+    setAboutDesc: '무료 독립 앱 · 구독 없음 · GitHub 서명된 직접 배포',
+    done: '완료'
+  },
+  en: {
+    demoBadge: 'Interactive Prototype',
+    tablet: 'Tablet',
+    mac: 'Mac',
+    syncSettled: 'Saved · Drive up to date',
+    mathMode: 'Math',
+    conceptTag: 'Concept',
+    pagesTitle: 'Pages',
+    addPage: '+ Blank Page',
+    mathConceptTitle: 'Math Mode (Concept)',
+    insertAnswer: 'Insert',
+    transHeader: 'Translation Overlay · On-device (Google)',
+    revealOriginal: 'Show Original',
+    dictationSample: 'The Laplace transform determines system stability from the pole locations of the transfer function.',
+    insertText: 'Insert',
+    timedMemo: '+ Timed Memo',
+    dictationBtn: 'Dictation',
+    catchUpBtn: 'Catch Up',
+    ctxRegion: 'Selected Area',
+    ctxPage: 'Current Page',
+    ctxNote: 'Whole Note',
+    qaExplain: 'Explain Area',
+    qaOCR: 'Ink to Text',
+    qaSummary: 'Key Points',
+    sampleUserQ: 'Explain the selected Laplace Transform section simply.',
+    sampleAIAns: '<strong>The Laplace Transform</strong> converts time-domain differential equations into algebraic equations in the complex frequency domain (s-domain).<br><br>• <strong>Stability Analysis:</strong> A system is stable when all poles of its transfer function lie in the left half-plane (Re(s) &lt; 0).',
+    copyBtn: 'Copy',
+    saveMemoBtn: 'Add as Page Memo',
+    aiPlaceholder: 'Ask about the selected area...',
+    navAll: 'All Notes',
+    navRecent: 'Recent',
+    navFav: 'Favorites',
+    navTrash: 'Trash',
+    workspaces: 'Workspaces',
+    navArtifacts: 'Local Artifacts',
+    navVideo: 'Video Study',
+    settingsTitle: 'Settings',
+    searchPlaceholder: 'Search notes...',
+    importSdocx: 'Import Samsung Notes (.sdocx)',
+    newNote: '+ New Note',
+    importTitle: 'Import Samsung Notes (.sdocx)',
+    importDesc: 'Imports editable individual ink strokes, text boxes, and images into a new PenLens notebook. Original source is preserved as an attachment.',
+    importLegacyNote: 'Legacy .sdoc / .spd files must first be converted to .sdocx inside Samsung Notes.',
+    cancel: 'Cancel',
+    importBtn: 'Import',
+    setLang: 'Language / 언어',
+    setLangDesc: 'Switch interface language. Notebook titles and user content stay unchanged.',
+    setSPen: 'S Pen Air Actions (Remote)',
+    setSPenDesc: 'Requires Bluetooth S Pen and Android app-specific setting · Unavailable in browser demo',
+    unsupported: 'Unavailable',
+    setSync: 'Google Drive Sync (appDataFolder)',
+    setSyncDesc: 'Private appDataFolder only · Changed-content sync · Optional passphrase encryption',
+    setOffload: 'Keep Only on Drive (Offload)',
+    setOffloadDesc: 'Offload inactive backed-up notes after chosen period (favorites stay on device)',
+    setAbout: 'PenLens v1.4.2 (Prototype)',
+    setAboutDesc: 'Free independent app · No subscription · Signed direct GitHub downloads',
+    done: 'Done'
+  }
+};
+
+// ==================== STATE ====================
+let state = {
+  lang: 'ko',
+  layout: 'tablet',
+  activeNoteId: 'signals',
+  activePageIdx: 0,
+  tool: 'pen',
+  color: '#364D9B',
+  zoom: 1,
+  libFilter: 'all',
+  libView: 'large',
+  recording: false,
+  recSeconds: 0,
+  recTimerId: null,
+  notes: [
+    {
+      id: 'signals',
+      title: '신호와 시스템 / Signals & Systems',
+      type: 'PDF',
+      favorite: true,
+      trash: false,
+      cloudOnly: false,
+      updated: 'Today 09:41',
+      pages: [
+        {
+          id: 'p1',
+          kind: 'pdf',
+          title: 'CHAPTER 9',
+          strokes: [
+            // Pre-seeded calm blue handwritten underline & note
+            { tool: 'pen', color: '#4d88cd', width: 2.4, points: [{x:135,y:348},{x:210,y:346},{x:290,y:349},{x:365,y:347}] }
+          ],
+          textboxes: [
+            { id: 'tb1', x: 390, y: 318, text: 'Laplace → s-domain stability' }
+          ]
+        },
+        {
+          id: 'p2',
+          kind: 'pdf',
+          title: 'CHAPTER 9 · Properties',
+          strokes: [],
+          textboxes: []
+        },
+        {
+          id: 'p3',
+          kind: 'blank',
+          title: 'Blank Note Page',
+          strokes: [],
+          textboxes: []
+        }
+      ]
+    },
+    {
+      id: 'heat',
+      title: '열전달 / Heat Transfer',
+      type: 'PDF',
+      favorite: true,
+      trash: false,
+      cloudOnly: false,
+      updated: 'Yesterday',
+      pages: [{ id: 'h1', kind: 'pdf', title: 'CHAPTER 4 · Conduction', strokes: [], textboxes: [] }]
+    },
+    {
+      id: 'meeting',
+      title: '회의 노트 / Meeting Notes',
+      type: 'Note',
+      favorite: false,
+      trash: false,
+      cloudOnly: false,
+      updated: '2 days ago',
+      pages: [{ id: 'm1', kind: 'blank', title: 'Seminar Notes', strokes: [], textboxes: [{ id:'mt1', x:60, y:80, text: '• Review Fourier convergence proof\n• Next lab session: Thursday 14:00' }] }]
+    },
+    {
+      id: 'archived_pdf',
+      title: '선형대수 / Linear Algebra (Drive)',
+      type: 'PDF',
+      favorite: false,
+      trash: false,
+      cloudOnly: true,
+      updated: '4 months ago',
+      pages: [{ id: 'a1', kind: 'pdf', title: 'CHAPTER 2 · Eigenvalues', strokes: [], textboxes: [] }]
+    }
+  ]
+};
+
+// ==================== CANVAS DRAWING ====================
+const canvas = document.getElementById('inkCanvas');
+const ctx = canvas.getContext('2d');
+let isDrawing = false;
+let currentStroke = null;
+let redoStack = [];
+
+function getActiveNote() {
+  return state.notes.find(n => n.id === state.activeNoteId) || state.notes[0];
+}
+function getActivePage() {
+  const note = getActiveNote();
+  return note.pages[state.activePageIdx] || note.pages[0];
+}
+
+function renderCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const page = getActivePage();
+  for (const s of page.strokes) {
+    if (!s.points || s.points.length < 2) continue;
+    ctx.save();
+    ctx.beginPath();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (s.tool === 'highlighter') {
+      ctx.strokeStyle = s.color;
+      ctx.globalAlpha = 0.25;
+      ctx.lineWidth = 16;
+    } else {
+      ctx.strokeStyle = s.color;
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = s.width || 2.4;
+    }
+    ctx.moveTo(s.points[0].x, s.points[0].y);
+    for (let i = 1; i < s.points.length; i++) {
+      ctx.lineTo(s.points[i].x, s.points[i].y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function getCanvasPoint(e) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top) * scaleY,
+    p: e.pressure || 0.5
+  };
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (state.tool === 'read') return;
+  const pt = getCanvasPoint(e);
+
+  if (state.tool === 'text') {
+    const page = getActivePage();
+    page.textboxes.push({ id: 'tb_' + Date.now(), x: Math.round(pt.x), y: Math.round(pt.y), text: '새 텍스트 메모' });
+    renderTextboxes();
+    setTool('read');
+    return;
+  }
+
+  if (state.tool === 'eraser') {
+    const page = getActivePage();
+    const before = page.strokes.length;
+    page.strokes = page.strokes.filter(s => !s.points.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) < 16));
+    if (page.strokes.length !== before) renderCanvas();
+    return;
+  }
+
+  if (state.tool === 'lasso') {
+    showToast(state.lang === 'ko' ? '영역이 선택되었습니다 · AI 패널에서 질문할 수 있습니다' : 'Region selected · Ask in the AI panel');
+    return;
+  }
+
+  isDrawing = true;
+  canvas.setPointerCapture(e.pointerId);
+  redoStack = [];
+  currentStroke = {
+    tool: state.tool,
+    color: state.color,
+    width: state.tool === 'pen' ? (1.8 + pt.p * 1.8) : 16,
+    points: [pt]
+  };
+  getActivePage().strokes.push(currentStroke);
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!isDrawing || !currentStroke) return;
+  const pt = getCanvasPoint(e);
+  currentStroke.points.push(pt);
+  renderCanvas();
+});
+
+canvas.addEventListener('pointerup', () => {
+  isDrawing = false;
+  currentStroke = null;
+});
+
+function undoStroke() {
+  const page = getActivePage();
+  if (page.strokes.length > 0) {
+    redoStack.push(page.strokes.pop());
+    renderCanvas();
+  }
+}
+function redoStroke() {
+  if (redoStack.length > 0) {
+    getActivePage().strokes.push(redoStack.pop());
+    renderCanvas();
+  }
+}
+
+// ==================== EDITOR RENDERING ====================
+function renderEditor() {
+  const note = getActiveNote();
+  const page = getActivePage();
+  document.getElementById('editorDocTitle').textContent = note.title;
+  document.getElementById('editorDocType').textContent = note.type;
+  document.getElementById('macTitle').textContent = `PenLens — ${note.title}`;
+  document.getElementById('pageCountLabel').textContent = `${state.activePageIdx + 1} / ${note.pages.length}`;
+  document.getElementById('footerPageNum').textContent = `${state.activePageIdx + 1} / ${note.pages.length}`;
+  document.getElementById('footerDocKind').textContent = note.type === 'PDF' ? 'PDF Document' : 'PenLens Notebook';
+  document.getElementById('recPageBadge').textContent = `p.${state.activePageIdx + 1}`;
+
+  const pdfEl = document.getElementById('pdfContent');
+  const sheet = document.getElementById('paperSheet');
+  sheet.classList.remove('grid-bg', 'lined-bg');
+
+  if (page.kind === 'pdf') {
+    pdfEl.innerHTML = `
+      <div class="pdf-chapter">${page.title}</div>
+      <div class="pdf-row"><span>1. Introduction</span><span style="color:var(--ink-muted)">9.1</span></div>
+      <div class="pdf-row"><span>2. The Fourier Transform</span><span style="color:var(--ink-muted)">9.2</span></div>
+      <div class="pdf-row"><span>3. Properties of the Fourier Transform</span><span style="color:var(--ink-muted)">9.3</span></div>
+      <div class="pdf-row"><span>4. Convolution and Correlation</span><span style="color:var(--ink-muted)">9.4</span></div>
+      <div class="pdf-row highlighted-region"><span>5. The Laplace Transform — Stability & s-Domain</span><span style="color:var(--accent)">9.5</span></div>
+      <div class="pdf-row"><span>6. System Analysis</span><span style="color:var(--ink-muted)">9.6</span></div>
+      <div class="pdf-row"><span>7. Applications in Engineering</span><span style="color:var(--ink-muted)">9.7</span></div>
+
+      <div class="pdf-formula-box">
+        <em>X</em>(<em>s</em>) = ∫<sub>−∞</sub><sup>∞</sup> <em>x</em>(<em>t</em>) <em>e</em><sup>−<em>st</em></sup> <em>dt</em> , &nbsp;&nbsp; <em>s</em> = σ + <em>j</em>ω
+      </div>
+
+      <div class="pdf-graph-box">
+        <div style="font-family:var(--font-ui);font-size:11px;color:var(--ink-muted);margin-bottom:6px;">Fig 9.2 — Frequency Magnitude Response |H(jω)|</div>
+        <svg viewBox="0 0 540 110" width="100%" height="110" style="display:block;">
+          <line x1="30" y1="90" x2="510" y2="90" stroke="#cccccc" stroke-width="1"/>
+          <line x1="270" y1="12" x2="270" y2="95" stroke="#cccccc" stroke-width="1"/>
+          <path d="M 40 88 Q 140 88 180 65 T 270 22 T 360 65 Q 400 88 500 88" fill="none" stroke="#364D9B" stroke-width="2"/>
+          <text x="278" y="22" font-size="10" fill="#777" font-family="Roboto">|H(0)|</text>
+          <text x="495" y="104" font-size="10" fill="#777" font-family="Roboto">ω</text>
+        </svg>
+      </div>
+    `;
+  } else {
+    sheet.classList.add('grid-bg');
+    pdfEl.innerHTML = `<div style="font-family:var(--font-ui);font-size:12px;color:var(--ink-faint);margin-bottom:12px;">${page.title}</div>`;
+  }
+
+  renderTextboxes();
+  renderCanvas();
+  renderPageSidebar();
+}
+
+function renderTextboxes() {
+  const layer = document.getElementById('textboxLayer');
+  const page = getActivePage();
+  layer.innerHTML = '';
+  page.textboxes.forEach(tb => {
+    const el = document.createElement('div');
+    el.className = 'note-textbox';
+    el.contentEditable = 'true';
+    el.style.left = tb.x + 'px';
+    el.style.top = tb.y + 'px';
+    el.textContent = tb.text;
+    el.addEventListener('input', () => { tb.text = el.textContent; });
+    layer.appendChild(el);
+  });
+}
+
+function renderPageSidebar() {
+  const note = getActiveNote();
+  const list = document.getElementById('pageList');
+  list.innerHTML = '';
+  note.pages.forEach((p, idx) => {
+    const div = document.createElement('div');
+    div.className = 'page-thumb' + (idx === state.activePageIdx ? ' active' : '');
+    div.onclick = () => { state.activePageIdx = idx; renderEditor(); };
+    div.innerHTML = `
+      <div class="thumb-preview">
+        <div style="font-weight:700;margin-bottom:4px;">${p.title}</div>
+        <div>${p.kind === 'pdf' ? 'Fourier Transform · Laplace Transform · System Analysis' : 'Handwritten / Grid Page'}</div>
+      </div>
+      <div class="thumb-meta">
+        <span>${idx + 1}</span>
+        <div class="thumb-actions">
+          <button onclick="event.stopPropagation();duplicatePage(${idx})" title="Duplicate">⧉</button>
+          ${note.pages.length > 1 ? `<button onclick="event.stopPropagation();deletePage(${idx})" title="Delete">✕</button>` : ''}
+        </div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function addBlankPage() {
+  const note = getActiveNote();
+  note.pages.splice(state.activePageIdx + 1, 0, {
+    id: 'p_' + Date.now(),
+    kind: 'blank',
+    title: `Page ${note.pages.length + 1}`,
+    strokes: [],
+    textboxes: []
+  });
+  state.activePageIdx += 1;
+  renderEditor();
+  showToast(state.lang === 'ko' ? '빈 페이지가 추가되었습니다' : 'Blank page added');
+}
+
+function duplicatePage(idx) {
+  const note = getActiveNote();
+  const src = note.pages[idx];
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = 'p_' + Date.now();
+  note.pages.splice(idx + 1, 0, copy);
+  state.activePageIdx = idx + 1;
+  renderEditor();
+  showToast(state.lang === 'ko' ? '페이지가 복제되었습니다 (독립 편집 가능)' : 'Page duplicated (edits independently)');
+}
+function duplicateCurrentPage() { duplicatePage(state.activePageIdx); }
+
+function deletePage(idx) {
+  const note = getActiveNote();
+  if (note.pages.length <= 1) return;
+  note.pages.splice(idx, 1);
+  state.activePageIdx = Math.max(0, state.activePageIdx - 1);
+  renderEditor();
+}
+
+// ==================== TOOLS & VIEW CONTROLS ====================
+function setTool(t) {
+  state.tool = t;
+  ['Pen','Highlighter','Eraser','Lasso','Text','Read'].forEach(name => {
+    const el = document.getElementById('tool' + name);
+    if (el) el.classList.toggle('active', name.toLowerCase() === t);
+  });
+  canvas.classList.toggle('passthrough', t === 'read');
+}
+
+function setColor(hex, btn) {
+  state.color = hex;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function adjustZoom(delta) {
+  state.zoom = Math.min(1.5, Math.max(0.6, +(state.zoom + delta).toFixed(2)));
+  const pct = Math.round(state.zoom * 100) + '%';
+  document.getElementById('paperSheet').style.transform = `scale(${state.zoom})`;
+  document.getElementById('zoomLabel').textContent = pct;
+  document.getElementById('footerZoom').textContent = pct;
+}
+
+function togglePages() {
+  const sb = document.getElementById('pageSidebar');
+  sb.classList.toggle('collapsed');
+  document.getElementById('btnTogglePages').classList.toggle('active', !sb.classList.contains('collapsed'));
+}
+function toggleAI() {
+  const ap = document.getElementById('aiPanel');
+  ap.classList.toggle('collapsed');
+  document.getElementById('btnToggleAI').classList.toggle('active', !ap.classList.contains('collapsed'));
+}
+function toggleDarkPaper() {
+  document.getElementById('docViewport').classList.toggle('dark-paper');
+  document.getElementById('btnToggleDarkPaper').classList.toggle('active');
+}
+function toggleTranslation() {
+  document.getElementById('translationOverlay').classList.toggle('visible');
+  document.getElementById('btnToggleTranslate').classList.toggle('active');
+}
+
+// ==================== MATH CONCEPT ====================
+function toggleMathMode() {
+  const bar = document.getElementById('mathBar');
+  bar.classList.toggle('visible');
+  document.getElementById('btnMathMode').classList.toggle('active', bar.classList.contains('visible'));
+}
+document.getElementById('mathExprInput').addEventListener('input', (e) => {
+  const val = e.target.value.replace(/[^0-9+\-*/().\s]/g, '');
+  try {
+    const res = Function('"use strict";return (' + val + ')')();
+    document.getElementById('mathResultOut').textContent = Number.isFinite(res) ? '= ' + res : '= ?';
+  } catch {
+    document.getElementById('mathResultOut').textContent = '= ?';
+  }
+});
+function insertMathAnswer() {
+  const expr = document.getElementById('mathExprInput').value;
+  const res = document.getElementById('mathResultOut').textContent;
+  getActivePage().textboxes.push({ id: 'math_' + Date.now(), x: 140, y: 420, text: `${expr} ${res}` });
+  renderTextboxes();
+  showToast(state.lang === 'ko' ? '계산 결과가 페이지에 삽입되었습니다 (Concept)' : 'Math result inserted (Concept)');
+}
+
+// ==================== RECORDING ====================
+function toggleRecording() {
+  const bar = document.getElementById('recordingBar');
+  if (!state.recording) {
+    state.recording = true;
+    state.recSeconds = 0;
+    bar.classList.add('visible');
+    document.getElementById('btnToggleRecord').classList.add('active');
+    state.recTimerId = setInterval(() => {
+      state.recSeconds++;
+      const m = String(Math.floor(state.recSeconds / 60)).padStart(2, '0');
+      const s = String(state.recSeconds % 60).padStart(2, '0');
+      document.getElementById('recTimer').textContent = `${m}:${s}`;
+    }, 1000);
+  } else {
+    stopRecording();
+  }
+}
+function stopRecording() {
+  state.recording = false;
+  clearInterval(state.recTimerId);
+  document.getElementById('recordingBar').classList.remove('visible');
+  document.getElementById('dictationStrip').classList.remove('visible');
+  document.getElementById('btnToggleRecord').classList.remove('active');
+  showToast(state.lang === 'ko' ? '녹음이 저장되었습니다 (전사 대기: Mac / On-device)' : 'Recording saved (Transcription queued)');
+}
+function addTimedMemo() {
+  const t = document.getElementById('recTimer').textContent;
+  getActivePage().textboxes.push({
+    id: 'rec_' + Date.now(),
+    x: 80,
+    y: 470,
+    text: `[${t} · 시험중요] 라플라스 극점 위치 확인`
+  });
+  renderTextboxes();
+  showToast(state.lang === 'ko' ? `타임 메모 추가됨 (${t})` : `Timed memo added (${t})`);
+}
+function toggleDictation() {
+  document.getElementById('dictationStrip').classList.toggle('visible');
+}
+function insertDictationBox() {
+  const txt = document.getElementById('dictationText').textContent;
+  getActivePage().textboxes.push({ id: 'dict_' + Date.now(), x: 90, y: 520, text: txt });
+  renderTextboxes();
+  document.getElementById('dictationStrip').classList.remove('visible');
+}
+function runCatchUp() {
+  const ap = document.getElementById('aiPanel');
+  if (ap.classList.contains('collapsed')) toggleAI();
+  appendAIMessage(
+    state.lang === 'ko' ? '놓친 부분 요약 (최근 3분)' : 'Catch-up Summary (Last 3 min)',
+    state.lang === 'ko'
+      ? '● 현재 <strong>9.5 라플라스 변환</strong>을 설명 중입니다.<br>전달 함수의 극점이 좌반평면에 위치할 때 시스템이 안정하다는 내용을 다루었습니다.'
+      : '● Currently covering <strong>9.5 The Laplace Transform</strong>.<br>The lecture explained how left half-plane poles guarantee BIBO stability.'
+  );
+}
+
+// ==================== CONTEXTUAL AI ====================
+function appendAIMessage(userText, aiHtml) {
+  const box = document.getElementById('aiMessages');
+  const u = document.createElement('div');
+  u.className = 'ai-msg user';
+  u.textContent = userText;
+  box.appendChild(u);
+
+  const a = document.createElement('div');
+  a.className = 'ai-msg';
+  const model = document.getElementById('aiProviderSelect').value;
+  a.innerHTML = `
+    <div class="ai-msg-meta"><span>${model}</span><span>Now</span></div>
+    <div>${aiHtml}</div>
+    <div class="ai-msg-actions">
+      <button onclick="copyLastAI()">${I18N[state.lang].copyBtn}</button>
+      <button onclick="saveAIAsMemo()">${I18N[state.lang].saveMemoBtn}</button>
+    </div>
+  `;
+  box.appendChild(a);
+  box.scrollTop = box.scrollHeight;
+}
+
+function handleAISubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('aiInput');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  const ctxName = document.getElementById('aiContextSelect').selectedOptions[0].textContent;
+  appendAIMessage(q, state.lang === 'ko'
+    ? `<em>(${ctxName} 기준 · 데모 응답)</em><br>선택된 수식 X(s) = ∫ x(t)e<sup>−st</sup> dt에서 복소 변수 s = σ + jω는 감쇠(σ)와 주파수(ω) 성분을 함께 표현합니다.`
+    : `<em>(Based on ${ctxName} · Demo)</em><br>In X(s) = ∫ x(t)e<sup>−st</sup> dt, the complex variable s = σ + jω captures both exponential decay (σ) and oscillation frequency (ω).`
+  );
+}
+
+function askAIQuick(kind) {
+  const map = {
+    explain: [
+      state.lang === 'ko' ? '선택한 영역 설명해줘' : 'Explain selected area',
+      state.lang === 'ko' ? '선택된 9.5절은 라플라스 변환을 이용해 시스템의 과도 응답과 안정성을 해석하는 핵심 단원입니다.' : 'Section 9.5 introduces the Laplace Transform for analyzing transient response and system stability.'
+    ],
+    ocr: [
+      state.lang === 'ko' ? '필기를 텍스트로 변환해줘' : 'Convert handwriting to text',
+      '<code>Laplace → s-domain stability</code>'
+    ],
+    summary: [
+      state.lang === 'ko' ? '현재 페이지 핵심 요약' : 'Summarize current page',
+      state.lang === 'ko' ? '1. 푸리에 변환의 정의와 성질<br>2. 합성곱(Convolution)<br>3. 라플라스 변환 및 주파수 응답 |H(jω)|' : '1. Fourier Transform & properties<br>2. Convolution & correlation<br>3. Laplace Transform & frequency response |H(jω)|'
+    ]
+  };
+  appendAIMessage(map[kind][0], map[kind][1]);
+}
+function copyLastAI() { showToast(state.lang === 'ko' ? '답변이 복사되었습니다' : 'Answer copied'); }
+function saveAIAsMemo() {
+  getActivePage().textboxes.push({ id: 'ai_' + Date.now(), x: 70, y: 560, text: '[AI Memo] s = σ + jω · 좌반평면 극점 = 안정' });
+  renderTextboxes();
+  showToast(state.lang === 'ko' ? '페이지에 AI 메모를 추가했습니다' : 'Added AI memo to page');
+}
+
+// ==================== LIBRARY & WORKSPACES ====================
+function openLibrary() {
+  document.getElementById('viewEditor').classList.remove('active');
+  document.getElementById('viewLibrary').classList.add('active');
+  renderLibrary();
+}
+function openNote(id) {
+  const note = state.notes.find(n => n.id === id);
+  if (!note) return;
+  if (note.cloudOnly) {
+    note.cloudOnly = false;
+    showToast(state.lang === 'ko' ? 'Google Drive에서 노트를 다운로드했습니다' : 'Downloaded note from Google Drive');
+  }
+  state.activeNoteId = id;
+  state.activePageIdx = 0;
+  document.getElementById('viewLibrary').classList.remove('active');
+  document.getElementById('viewEditor').classList.add('active');
+  renderEditor();
+}
+
+function filterLibrary(f, btn) {
+  state.libFilter = f;
+  document.querySelectorAll('.lib-rail .rail-item').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderLibrary();
+}
+function setLibView(v) {
+  state.libView = v;
+  ['Large','Small','List'].forEach(n => {
+    document.getElementById('btnGrid' + n).classList.toggle('active', n.toLowerCase() === v);
+  });
+  renderLibrary();
+}
+
+function renderLibrary() {
+  const container = document.getElementById('libContent');
+  if (state.libFilter === 'artifacts') {
+    container.innerHTML = `
+      <div style="max-width:620px;border:1px solid var(--border-med);border-radius:10px;padding:18px;background:var(--bg-card-sheet);">
+        <div style="font-weight:600;margin-bottom:6px;">Fourier_Visualizer_Local.html</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:12px;">Local offline artifact · Scripts disabled by default for safety</div>
+        <button class="btn-outline" onclick="showToast('로컬 아티팩트 뷰어 열림 (스크립트 차단됨)')">오프라인 열기</button>
+      </div>`;
+    return;
+  }
+  if (state.libFilter === 'video') {
+    container.innerHTML = `
+      <div style="max-width:620px;border:1px solid var(--border-med);border-radius:10px;padding:18px;background:var(--bg-card-sheet);">
+        <div style="font-weight:600;margin-bottom:6px;">MIT 6.003 — Signals & Systems Lecture 9</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:12px;">Official YouTube player · Timestamped Q&A · No protected frame extraction</div>
+        <button class="btn-outline" onclick="showToast('비디오 학습 메모 열림 (00:14:22)')">타임스탬프 노트 열기</button>
+      </div>`;
+    return;
+  }
+
+  const q = (document.getElementById('libSearchInput').value || '').toLowerCase();
+  let items = state.notes.filter(n => {
+    if (state.libFilter === 'trash') return n.trash;
+    if (n.trash) return false;
+    if (state.libFilter === 'favorites') return n.favorite;
+    return true;
+  }).filter(n => n.title.toLowerCase().includes(q));
+
+  if (items.length === 0) {
+    container.innerHTML = `<div style="padding:48px;text-align:center;color:var(--ink-muted);">${state.lang === 'ko' ? '표시할 노트가 없습니다.' : 'No notes found.'}</div>`;
+    return;
+  }
+
+  const gridClass = state.libView === 'large' ? 'note-grid' : state.libView === 'small' ? 'note-grid small' : 'note-grid list';
+  container.innerHTML = `<div class="${gridClass}">` + items.map(n => `
+    <div class="note-card" onclick="openNote('${n.id}')">
+      <div class="note-cover">
+        ${n.cloudOnly ? `<span class="cloud-badge">☁ Drive</span>` : ''}
+        <div class="cover-serif">
+          <div style="font-weight:700;margin-bottom:6px;">${n.pages[0].title}</div>
+          <div style="color:var(--ink-muted);font-size:10px;">${n.type === 'PDF' ? 'The Fourier Transform · Properties · Laplace Transform' : 'Handwritten notes & memos'}</div>
+        </div>
+        <span class="cover-type-tag">${n.type}</span>
+      </div>
+      <div class="note-meta-title">${n.title}</div>
+      <div class="note-meta-sub">
+        <span>${n.pages.length} ${n.pages.length === 1 ? 'page' : 'pages'}</span>
+        <span>${n.updated}</span>
+      </div>
+    </div>
+  `).join('') + `</div>`;
+}
+
+function createNewNote() {
+  const id = 'note_' + Date.now();
+  state.notes.unshift({
+    id,
+    title: state.lang === 'ko' ? '새 노트 / New Note' : 'New Note',
+    type: 'Note',
+    favorite: false,
+    trash: false,
+    cloudOnly: false,
+    updated: 'Just now',
+    pages: [{ id: 'np1', kind: 'blank', title: 'Page 1', strokes: [], textboxes: [] }]
+  });
+  openNote(id);
+}
+
+// ==================== SAMSUNG NOTES IMPORT ====================
+function openImportModal() { document.getElementById('importModal').classList.add('open'); }
+function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function completeSdocxImport() {
+  closeModal('importModal');
+  const id = 'sdocx_' + Date.now();
+  state.notes.unshift({
+    id,
+    title: '열전달_강의_필기 (Imported)',
+    type: 'Samsung Note',
+    favorite: false,
+    trash: false,
+    cloudOnly: false,
+    updated: 'Just now',
+    pages: [{
+      id: 'sp1',
+      kind: 'blank',
+      title: 'Imported from .sdocx (Editable Ink)',
+      strokes: [{ tool: 'pen', color: '#364D9B', width: 2.4, points: [{x:90,y:140},{x:180,y:135},{x:260,y:145}] }],
+      textboxes: [{ id: 'stb1', x: 90, y: 170, text: '열전달 전도 방정식: q = -k · dT/dx (원본 .sdocx 첨부됨)' }]
+    }]
+  });
+  openNote(id);
+  showToast(state.lang === 'ko' ? '가져오기 완료: 12페이지 · 편집 가능한 필기' : 'Import complete: editable ink strokes ready');
+}
+
+// ==================== LAYOUT, LANG & SYNC ====================
+function setLayout(mode) {
+  state.layout = mode;
+  document.getElementById('appStage').classList.toggle('mac-mode', mode === 'mac');
+  document.getElementById('btnLayoutTablet').classList.toggle('active', mode === 'tablet');
+  document.getElementById('btnLayoutMac').classList.toggle('active', mode === 'mac');
+}
+
+function setLang(l) {
+  state.lang = l;
+  document.documentElement.lang = l;
+  document.getElementById('btnLangKo').classList.toggle('active', l === 'ko');
+  document.getElementById('btnLangEn').classList.toggle('active', l === 'en');
+  document.getElementById('setLangKo').classList.toggle('active', l === 'ko');
+  document.getElementById('setLangEn').classList.toggle('active', l === 'en');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[l][key]) el.innerHTML = I18N[l][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (I18N[l][key]) el.placeholder = I18N[l][key];
+  });
+}
+
+function triggerSyncCheck() {
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncText');
+  dot.classList.add('syncing');
+  txt.textContent = state.lang === 'ko' ? '변경 사항 확인 중...' : 'Checking changes...';
+  setTimeout(() => {
+    dot.classList.remove('syncing');
+    txt.textContent = I18N[state.lang].syncSettled;
+  }, 850);
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault();
+    undoStroke();
+  }
+});
+
+// Initialize
+setLang('ko');
+renderEditor();
+</script>
+</body>
+</html>

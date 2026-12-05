@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Drive guide | PenLens</title>
+<meta name="description" content="How PenLens uses the Google Drive API, what it stores, how to disconnect or delete a backup, and how to configure your own Google Cloud project.">
+<link rel="icon" href="../icon.svg">
+<link rel="preload" href="../fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://jhks24.github.io/penlens-site/en/drive.html">
+<link rel="alternate" hreflang="ko" href="https://jhks24.github.io/penlens-site/drive.html">
+<link rel="alternate" hreflang="en" href="https://jhks24.github.io/penlens-site/en/drive.html">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="../icon.svg" alt="">
+      <span>PenLens</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="features.html">Features</a>
+      <a href="manual.html">Manual</a>
+      <a href="install.html">Install</a>
+      <a href="faq.html">Frequently asked questions</a>
+      <a class="nav-cta" href="index.html#download">Download</a>
+          <a href="../drive.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" id="en">
+    <div class="container-narrow">
+      <h1>Google Drive guide</h1>
+      <p class="lead">Learn what PenLens stores in Google Drive, how to connect your devices, and how to remove a backup.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container-narrow">
+      <article class="manual-article doc">
+  <p>PenLens backs up and syncs notes through your own Google Drive. The tablet and Mac apps communicate directly with the Google Drive API v3. Backups travel between your devices and Google. The developer runs no backup server. The apps also use the same folder to share encrypted AI connection settings.</p>
+  <p>The first part of this guide covers everyday use. The <a href="#own-project">developer instructions</a> explain how to configure your own Google Cloud project.</p>
+
+  <h2 id="scope">The Drive permission PenLens requests</h2>
+  <p>PenLens requests a single Google Drive scope, <code>https://www.googleapis.com/auth/drive.appdata</code>.</p>
+  <ul>
+    <li>This scope grants access only to the <strong>hidden app data folder</strong> (appDataFolder). PenLens cannot read or change your other Drive files.</li>
+    <li>The folder is hidden from the file list on the Drive website. Other apps cannot open it.</li>
+    <li>Google classifies this as a non-sensitive scope. See the <a href="https://developers.google.com/workspace/drive/api/guides/api-specific-auth">list of Google Drive API scopes</a>.</li>
+  </ul>
+  <div class="callout">
+    <p>PenLens has not completed Google’s brand verification. The sign-in screen may show the app’s domain in place of its name. Before you approve access, check that the only Drive permission is for the app’s own configuration data. See <a href="https://support.google.com/cloud/answer/15549049">Google’s brand verification guide</a>.</p>
+  </div>
+
+  <h2 id="connect">Connect your devices</h2>
+  <h3>Android tablet</h3>
+  <p>Tap <strong>Settings → Backup and sync → Connect Google account (설정 → 백업 및 동기화 → Google 계정 연결)</strong> and choose an account. Google Play services handles sign-in. PenLens does not see your password. Google identifies the app by its package name (<code>kr.penlens.next</code>) and signing certificate, so the app does not need an embedded Google client secret.</p>
+  <h3>Mac</h3>
+  <p>Choose <strong>Connect in browser (브라우저에서 연결)</strong>. After you sign in to Google and approve access, the browser returns to a local address on your Mac (<code>127.0.0.1</code>). PenLens completes sign-in using PKCE. It stores the refresh token in a file locked by this Mac’s Secure Enclave. Another Mac cannot open that file. Your Mac downloads tablet notes and uploads its edits to the same Drive folder.</p>
+  <p>Use the same Google account on both devices to access the same backup.</p>
+
+  <h2 id="files">Files stored in Drive</h2>
+  <p>When backup and sync are on, the tablet and Mac store these files in the app data folder.</p>
+  <div class="table-wrap"><table>
+    <tr><th>File</th><th>Contents</th></tr>
+    <tr><td><code>penlens-catalog-v1.json</code></td><td>Catalog of the latest backup of each notebook from each device</td></tr>
+    <tr><td><code>penlens-deletions-v1.json</code></td><td>Record of permanently deleted notes</td></tr>
+    <tr><td><code>penlens-v1-&lt;hash&gt;.zip</code></td><td>One notebook, including its PDF, pen strokes, text boxes, pictures, recordings, attachments, and any AI conversations and memos linked to it</td></tr>
+    <tr><td><code>penlens-keyring-v1.json</code></td><td>A wrapped key that requires your passphrase to unlock. Present only when backup encryption is on</td></tr>
+    <tr><td>Changed data and device records</td><td>Files that let the newer sync format transfer just the changes. Devices switch to this format when all devices on the account support it</td></tr>
+    <tr><td><code>penlens-ai-connections.json</code>, <code>penlens-ai-secret.json</code></td><td>Shared AI connections, including OpenAI and Claude keys, ChatGPT sign-in, and model settings. The first device creates a random 16-character secret. PenLens derives an AES-256-GCM encryption key from it, and stores the secret file in the same folder as the encrypted connections file. With backup encryption on, your passphrase-derived key encrypts both files again. This design relies on access to your Drive account. The connections file contains no conversations or memos. Conversations outside a note stay on the device</td></tr>
+    <tr><td>Mac transcription requests and results</td><td>A request from the tablet to transcribe on the Mac, and the transcript returned by the Mac</td></tr>
+  </table></div>
+  <p>The hash in a notebook archive’s filename is the SHA-256 digest of the file contents.</p>
+
+  <h3 id="encryption">Optional encryption</h3>
+  <p>Enable encryption in the tablet’s backup settings to encrypt notebook archives, the catalog, and the deletion log before upload using a key derived from your passphrase. Filenames also become unreadable (<code>penlens-e1-&lt;name hash&gt;</code>). PenLens neither stores the passphrase nor sends it to Google. Enter it once on your Mac, which retains only the derived key. Without the passphrase, the encrypted backup cannot be recovered.</p>
+
+  <h3 id="sync">How sync works</h3>
+  <ul>
+    <li>Devices on the same account receive each other’s notes. If you edit a note independently on two devices, PenLens keeps both edits and creates a copy when necessary.</li>
+    <li>Changes sync automatically when you have an internet connection. The sync indicator stays quiet when nothing has changed. Incoming edits to a note you have open are applied after you close it.</li>
+    <li>Google Cloud gives each project a separate app data folder. Only clients that belong to the same project can use the same folder.</li>
+  </ul>
+
+  <!-- ad-slot -->
+
+  <h2 id="disconnect">Disconnect or delete backups</h2>
+  <ul>
+    <li><strong>Disconnect one device.</strong> Choose <strong>Disconnect (연결 해제)</strong> in PenLens settings. Downloaded notes and Drive backups remain, and your other devices can continue syncing.</li>
+    <li><strong>Revoke PenLens access.</strong> Remove PenLens from your Google account’s <a href="https://myaccount.google.com/connections">third-party connections</a>.</li>
+    <li><strong>Delete your Drive backup.</strong> In Drive on the web, open Settings → Manage apps, find PenLens, and delete its hidden app data.</li>
+  </ul>
+  <p>The developer cannot view your backups and does not collect user data. See the <a href="privacy.html">privacy policy</a> for details.</p>
+
+  <h2 id="own-project">Configure your own Google Cloud project</h2>
+  <p>The app distributed on this site already uses the PenLens Google Cloud project. You only need the following setup if you rebuild it with your own signing key or build an app with the same server-free backup approach. This setup does not require a billing account.</p>
+
+  <h3>1. Create a project and enable the API</h3>
+  <ol class="steps">
+    <li>Create a <a href="https://console.cloud.google.com/projectcreate">new project</a> and give it a name.</li>
+    <li>Open the <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com">Google Drive API</a> page, select your project, and click <strong>Enable</strong>.</li>
+  </ol>
+
+  <h3>2. Configure the consent screen in Google Auth Platform</h3>
+  <ol class="steps">
+    <li>In <a href="https://console.cloud.google.com/auth/overview">Overview</a>, click <strong>Get started</strong>. Enter the app name and support email, then choose <strong>External</strong> as the audience.</li>
+    <li>Under <a href="https://console.cloud.google.com/auth/branding">Branding</a>, enter your homepage, privacy policy URL, and authorized domain. Your privacy policy should describe the Drive data your app accesses and how it uses that data.</li>
+    <li>In <a href="https://console.cloud.google.com/auth/scopes">Data Access</a>, choose <strong>Add or remove scopes</strong>, select <code>https://www.googleapis.com/auth/drive.appdata</code>, and save.</li>
+    <li>Under <a href="https://console.cloud.google.com/auth/audience">Audience</a>, choose <strong>Publish app</strong> to move it into production.</li>
+  </ol>
+  <div class="callout">
+    <p>In testing, only accounts listed as <strong>test users</strong> can connect. For an external app using this Drive scope in testing, refresh tokens expire after seven days. Users then need to reconnect. See <a href="https://developers.google.com/identity/protocols/oauth2#expiration">Google’s token expiration documentation</a>.</p>
+  </div>
+
+  <h3>3. Create the OAuth clients</h3>
+  <p>Create a separate entry under <a href="https://console.cloud.google.com/auth/clients">Clients</a> for each app. Put them in the <strong>same project</strong> so they can use the same app data folder.</p>
+  <div class="table-wrap"><table>
+    <tr><th>App</th><th>Client type</th><th>Configuration</th></tr>
+    <tr><td>Android app</td><td>Android</td><td>Enter your package name and the signing certificate’s SHA-1 fingerprint. Create a client for each signing key, including release and debug keys as needed. Each package name and SHA-1 combination can be registered in only one project, so use your own package name.</td></tr>
+    <tr><td>Mac app</td><td>Desktop app</td><td>Download the JSON after creating the client and include it in the app. Google does not treat desktop client secrets as confidential. Keep the file out of the public repository.</td></tr>
+  </table></div>
+  <p>To see the signing certificate’s SHA-1 fingerprint, run this command.</p>
+  <pre><code>apksigner verify --print-certs MyApp.apk | grep SHA-1</code></pre>
+  <p>It may take a few minutes for changes to take effect.</p>
+
+  <h3>4. Connect from your app</h3>
+  <ul>
+    <li><strong>Android.</strong> Use the Google Play services <a href="https://developer.android.com/identity/authorization">Authorization API</a> to request <code>drive.appdata</code> and obtain an access token. The Android app does not need an embedded client ID.</li>
+    <li><strong>Mac.</strong> Use a loopback redirect and PKCE to obtain an OAuth 2.0 authorization code, then exchange it for tokens. Keep the refresh token on the device. PenLens protects it with the Mac’s Secure Enclave.</li>
+    <li><strong>Drive files.</strong> In Drive API v3, use <code>appDataFolder</code> as the parent when creating a file and <code>spaces=appDataFolder</code> when listing files. See <a href="https://developers.google.com/workspace/drive/api/guides/appdata">Store application-specific data</a>.</li>
+  </ul>
+
+  <h3>References</h3>
+  <ul>
+    <li><a href="https://developers.google.com/workspace/drive/api/guides/api-specific-auth">Choose Google Drive API scopes</a></li>
+    <li><a href="https://developers.google.com/workspace/drive/api/guides/appdata">Store application-specific data</a></li>
+    <li><a href="https://developer.android.com/identity/authorization">Authorize access to Google user data (Android)</a></li>
+    <li><a href="https://developers.google.com/identity/protocols/oauth2/native-app">OAuth 2.0 for iOS &amp; Desktop Apps</a></li>
+    <li><a href="https://support.google.com/cloud/answer/15549049">Brand verification</a></li>
+  </ul>
+
+
+      </article>
+
+      </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>PenLens, a free note-taking app for Android tablets and Mac</div>
+    <div class="footer-links">
+      <a href="features.html">Features</a>
+      <a href="manual.html">Manual</a>
+      <a href="install.html">Install</a>
+      <a href="faq.html">Frequently asked questions</a>
+      <a href="drive.html">Google Drive guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://github.com/JHKS24/penlens-site/issues">Contact</a>
+    </div>
+    <div class="footer-note">Headings use Naver’s MaruBuri typeface, licensed under the SIL Open Font License.</div>
+  </div>
+</footer>
+</body>
+</html>

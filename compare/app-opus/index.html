@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PenLens 앱 UI 초안</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  PenLens app UI draft (0.9.29 base). Everything outside #device is the review frame, not product UI.
+  Product strings live in i18n.js (PL_STRINGS ko/en); behaviour in app.js. No network calls.
+-->
+<div class="review">
+  <header class="rv-bar">
+    <span class="rv-brand"><img src="icon.svg" alt=""><span id="rv-title">PenLens 앱 UI 초안</span></span>
+    <span class="rv-tag" id="rv-base">0.9.29 기준</span>
+    <span class="rv-note" id="rv-note"></span>
+    <nav class="rv-links" id="rv-links" aria-label="Versions"></nav>
+    <div class="rv-seg" role="group" aria-label="Device">
+      <button id="rv-tablet" aria-pressed="true">태블릿</button><button id="rv-mac" aria-pressed="false">Mac</button>
+    </div>
+    <div class="rv-seg" role="group" aria-label="Language">
+      <button id="rv-ko" aria-pressed="true" lang="ko">한국어</button><button id="rv-en" aria-pressed="false" lang="en">English</button>
+    </div>
+    <button class="rv-btn" id="rv-cmp" aria-pressed="false">변경점</button>
+    <button class="rv-btn" id="rv-reset">초기화</button>
+  </header>
+  <div class="rv-main">
+    <main class="stage" id="stage">
+      <div class="device-wrap" id="device-wrap">
+        <div class="device tablet" id="device">
+          <div id="chrome-top"></div>
+          <div id="app"></div>
+          <div id="chrome-bottom"></div>
+        </div>
+      </div>
+    </main>
+    <aside class="rv-drawer" id="drawer" hidden></aside>
+  </div>
+</div>
+<div class="rv-toast" id="rv-toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">This draft needs JavaScript. / 이 초안은 JavaScript가 필요합니다.</p></noscript>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
