@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation guide | PenLens</title>
+<meta name="description" content="Install PenLens Next on an Android tablet or PenLens for Mac, then connect Google Drive and your AI provider.">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="../icon.png" alt="">
+      <span>PenLens</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="features.html">Features</a>
+      <a href="manual.html">Manual</a>
+      <a href="install.html" aria-current="page">Install</a>
+      <a href="faq.html">Frequently asked questions</a>
+      <a class="nav-cta" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" id="en">
+    <div class="container-narrow">
+      <h1>Install PenLens</h1>
+      <p class="lead">Download PenLens directly from <a href="https://github.com/JHKS24/penlens-site/releases">GitHub Releases</a>. The current apps use Korean menus. English interfaces are in development. This guide includes the Korean labels you’ll see during setup.</p>
+      <div class="anchor-bar" aria-label="Installation guide sections">
+        <a href="#requirements">Requirements</a>
+        <a href="#tablet">Android tablet</a>
+        <a href="#mac">Mac</a>
+        <a href="#connect">First-time setup</a>
+        <a href="#trouble">Troubleshooting</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="requirements">
+    <div class="container-narrow">
+      <h2>Requirements and downloads</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>Requirements</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Android tablet</strong><br><span class="small muted">PenLens Next</span></td>
+              <td>Android 13 or later. Google Play services are required to connect a Google account.</td>
+              <td><a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk"><code>PenLens-Next.apk</code></a></td>
+            </tr>
+            <tr>
+              <td><strong>Mac</strong><br><span class="small muted">PenLens for Mac</span></td>
+              <td>Apple silicon (M1 or later), macOS 14 or later. Local Mac transcription requires macOS 26 or later.</td>
+              <td><a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip"><code>PenLens-Mac.zip</code></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="tablet">
+    <div class="container-narrow">
+      <h2>Install on an Android tablet</h2>
+      <ol class="steps">
+        <li>Open your tablet’s browser and download <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Next.apk">PenLens-Next.apk</a>.</li>
+        <li>Open the downloaded file. The first time, Android may ask whether to allow installs from this source. Allow the browser or file manager you used, then return to the installer.</li>
+        <li>Tap <strong>Install</strong>. If Google Play Protect offers to scan the app, follow the prompt before continuing.</li>
+        <li>Open <strong>PenLens Next</strong> from your home screen.</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">If a Galaxy tablet blocks installation</div>
+        <p>Check <strong>Auto Blocker</strong> in Settings → Security and privacy. While it is on, Galaxy devices can block app installs and updates from outside authorized stores. Review <a href="https://www.samsung.com/uk/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/">Samsung’s Auto Blocker guide</a> before changing the setting.</p>
+      </div>
+
+      <h3 id="tablet-update" style="margin-top: 28px;">Automatic updates on the tablet</h3>
+      <p>Starting with version 0.9.9, PenLens checks GitHub Releases for updates. When a new version is available, it downloads over an unmetered connection, verifies the signing certificate, then asks you to install. On the first update, Android may ask you to allow PenLens Next to install apps.</p>
+      <ul class="feature-points">
+        <li>Under Settings → App updates (설정 → 앱 업데이트), turn off automatic checks or tap <strong>Check for updates (업데이트 확인)</strong> to check now.</li>
+        <li>PenLens waits until you finish editing or recording before installing.</li>
+      </ul>
+
+      <h3 id="verify" style="margin-top: 28px;">Verify the Android signature (optional)</h3>
+      <p>Each release of PenLens Next uses the same signing key. Android requires this signature for updates. If you have the Android SDK, run the following command and compare its output with this table.</p>
+      <pre><code>apksigner verify --print-certs PenLens-Next.apk</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Package name</td>
+              <td><code>kr.penlens.next</code></td>
+            </tr>
+            <tr>
+              <td>Signing certificate SHA-256</td>
+              <td><code>cfbdb0239a29b07c8cbda1a8aece0dd7520895acbfb53d21c3a4f48d48e6d83e</code></td>
+            </tr>
+            <tr>
+              <td>Signing certificate SHA-1</td>
+              <td><code>44:F7:F6:F6:EB:82:EE:6D:F9:78:6B:6C:97:0C:5F:CC:31:16:32:61</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">The SHA-256 hash of the APK itself is listed in the <code>penlens-update.json</code> file for each release.</p>
+    </div>
+  </section>
+
+  <section class="section-tight" id="mac">
+    <div class="container-narrow">
+      <h2>Install on a Mac</h2>
+      <ol class="steps">
+        <li>Download and unzip <a href="https://github.com/JHKS24/penlens-site/releases/latest/download/PenLens-Mac.zip">PenLens-Mac.zip</a>. Move <strong>PenLens.app</strong> into Applications.</li>
+        <li>Open PenLens. If macOS says Apple could not verify that PenLens is free of malware, click <strong>Done</strong>.</li>
+        <li>Go to System Settings → Privacy &amp; Security. Scroll to the PenLens message and click <strong>Open Anyway</strong>. This option is available for about an hour after you try to open the app.</li>
+        <li>Enter your Mac login password and click <strong>Open</strong> when prompted. Future launches use the usual procedure.</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">Why macOS asks</div>
+        <p>PenLens for Mac is signed with the developer’s own certificate, <code>PenLens Local Code Signing</code>. It has not been notarized by Apple, so macOS asks for confirmation on the first launch. See Apple’s guide to <a href="https://support.apple.com/en-us/102445">safely opening apps on your Mac</a>.</p>
+      </div>
+
+      <h3 style="margin-top: 24px;">Automatic updates on the Mac</h3>
+      <p>From build 101 onward, the app checks for updates when opened and after receiving notes. Apply a downloaded update under Settings → Updates by choosing <strong>Install and Reopen (설치하고 다시 열기)</strong>. Starting with build 104, Google sign-in and AI connections are stored in a file protected by this Mac’s Secure Enclave so updates can reuse them without asking for your login password again.</p>
+    </div>
+  </section>
+
+  <section class="section-tight" id="connect">
+    <div class="container-narrow">
+      <h2>Connect Google Drive and an AI provider</h2>
+      <ol class="steps">
+        <li>On the tablet, go to <strong>Settings → Backup and sync → Connect Google account (설정 → 백업 및 동기화 → Google 계정 연결)</strong> and choose an account. The first backup uploads after you connect.</li>
+        <li>For extra protection, turn on <strong>Encryption (암호화)</strong> on the same screen and set a backup passphrase.</li>
+        <li>On your Mac, select <strong>Connect in browser (브라우저에서 연결)</strong> and approve access with the same Google account. If you enabled encryption, enter the same passphrase on the Mac.</li>
+        <li>To use AI, open <strong>Settings (설정)</strong> on either device and connect an OpenAI or Claude API key, or sign in with ChatGPT. The tablet also accepts a Gemini API key. If both devices use the same Google Drive account, they share encrypted connection details.</li>
+      </ol>
+      <p class="small muted">Read about the <code>drive.appdata</code> permission shown during sign-in and how to delete a backup in the <a href="drive.html">Google Drive guide</a>.</p>
+    </div>
+  </section>
+
+  <section class="section-tight" id="trouble">
+    <div class="container-narrow">
+      <h2>Troubleshooting</h2>
+      <div class="card-grid-2">
+        <div class="card">
+          <h3>“App not installed”</h3>
+          <p>An existing app with the same package name may have a different signing certificate. If that applies, export the notes you want to keep before removing the old app and trying the installation again.</p>
+        </div>
+        <div class="card">
+          <h3>Google account won’t connect</h3>
+          <p>Check the device clock and internet connection, then try again. If it still fails, include the exact error message in a report on the <a href="https://github.com/JHKS24/penlens-site/issues">issue tracker</a>.</p>
+        </div>
+        <div class="card">
+          <h3>My notes aren’t visible on the Mac</h3>
+          <p>Check that both devices use the same Google account and that the tablet has finished its first backup. Changes sync automatically while both devices have an internet connection.</p>
+        </div>
+        <div class="card">
+          <h3>Android developer verification</h3>
+          <p>If your device displays a developer-verification message, follow its instructions. Google’s <a href="https://developer.android.com/developer-verification">Android developer verification guide</a> explains which regions and installation methods are affected.</p>
+        </div>
+      </div>
+
+      <!-- ad-slot -->
+
+      </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>PenLens, a free note-taking app for Android tablets and Mac</div>
+    <div class="footer-links">
+      <a href="features.html">Features</a>
+      <a href="manual.html">Manual</a>
+      <a href="install.html">Install</a>
+      <a href="faq.html">Frequently asked questions</a>
+      <a href="drive.html">Google Drive guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://github.com/JHKS24/penlens-site/issues">Contact</a>
+    </div>
+    <div class="footer-note">Headings use Naver’s MaruBuri typeface, licensed under the SIL Open Font License.</div>
+  </div>
+</footer>
+</body>
+</html>

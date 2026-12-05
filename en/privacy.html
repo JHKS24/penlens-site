@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | PenLens</title>
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="../icon.png" alt="">
+      <span>PenLens</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="features.html">Features</a>
+      <a href="manual.html">Manual</a>
+      <a href="install.html">Install</a>
+      <a href="faq.html">Frequently asked questions</a>
+      <a class="nav-cta" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" id="en">
+    <div class="container-narrow">
+      <h1>Privacy policy</h1>
+      <p class="lead">PenLens Next for Android and PenLens for Mac. Effective December 5, 2026.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container-narrow">
+      <article class="manual-article doc">
+  <p>This policy explains how PenLens uses information it receives from your Google account and Drive. PenLens is independently developed and has no server that collects user data.</p>
+
+  <h2>Permission requested</h2>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/drive.appdata</code> lets PenLens read, create, and delete data in its own hidden folder (appDataFolder) in your Google Drive. PenLens cannot access your other Drive files.</li>
+  </ul>
+
+  <h2>What data the apps use and why</h2>
+  <ul>
+    <li><strong>Note backups.</strong> When you enable backup and sync, the tablet and Mac apps upload your notes to the hidden Drive folder. Backups include PDFs, pen strokes, text boxes, photos, recordings, attachments, and AI conversations and memos linked to the note. Your other devices signed in to the same account can download these notes.</li>
+    <li><strong>Shared AI connections.</strong> A tablet and Mac connected to the same account can share API keys, ChatGPT sign-in, and model settings. PenLens stores an encrypted connections file and the secret used for its encryption in the hidden folder. Conversations and memos are separate from the connections file.</li>
+    <li><strong>Mac transcription.</strong> When you choose to transcribe a recording on your Mac, the request and the resulting transcript pass through the hidden folder.</li>
+    <li><strong>Account email address.</strong> PenLens reads the email address returned by Drive to show which account is connected. It stores that address only on the device.</li>
+    <li><strong>Google sign-in.</strong> The authorization that lets you stay signed in is kept on the device. Google Play services manages it on Android. On the Mac, a file protected by that Mac’s Secure Enclave stores it.</li>
+  </ul>
+  <p>PenLens uses this Google data for backup, sync, displaying your notes, and sharing connections between your devices. It does not use the data for ads or analytics, sell it, or pass it on to other people or companies. The developer cannot see your backups. Backup data passes directly between your devices and Google.</p>
+  <p>Other features, including the AI assistant, send the content you choose to a service you have connected when you ask them to. The next section explains which content you can include.</p>
+
+  <h2 id="ai">AI assistant (optional on tablet and Mac)</h2>
+  <p>The AI assistant uses a service you connect in Settings, such as the OpenAI API, Anthropic Claude API, Google Gemini API, or your ChatGPT account. When you send a question, the selected service receives the following.</p>
+  <ul>
+    <li>Your question.</li>
+    <li>The context you enable above the input field. This can include an image of the visible screen or selected area with handwriting, details about the note (name, page count, current page, and text boxes), and the complete PDF with your annotations.</li>
+    <li>Earlier questions and answers in the same conversation and the memos you select. You can turn these off in the conversation and memos panel.</li>
+  </ul>
+  <p>PenLens sends recorded audio or speech to OpenAI using your API key when you select <strong>What did I miss? (놓친 부분)</strong>, OpenAI dictation, <strong>Transcribe with OpenAI (OpenAI로 전사)</strong>, or <strong>Transcribe continuously while recording (녹음하는 동안 계속 글로 바꾸기)</strong>. On-device speech recognition, transcription, and translation process content locally. Translation downloads its language models from Google once. If you choose Mac transcription, your connected Mac processes the audio and exchanges the request and result through Drive.</p>
+  <p>PenLens encrypts AI credentials on your device. To share them between your devices, it also stores them encrypted in your hidden Drive folder as described above. With sync enabled, AI conversations and memos linked to a note travel with it. Conversations outside a note stay on the device. The developer does not receive this content. Your provider handles what you send under its own policy: <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, or <a href="https://ai.google.dev/gemini-api/terms">Google Gemini API</a>. On the unpaid Gemini API tier, Google may use submissions to improve its services. Check the terms for your account.</p>
+  <p>If you enable <strong>Keep conversations on OpenAI (대화를 OpenAI에 보관하고 이어 묻기)</strong>, OpenAI retains the conversation for 30 days so you can continue it. With this option off, the default, PenLens asks OpenAI not to store the request. Deleting a conversation in PenLens also sends a request to remove the copy stored by OpenAI.</p>
+
+  <h2>Optional backup encryption</h2>
+  <p>If you turn on backup encryption, PenLens encrypts notebook files and their names with a key derived from your passphrase before uploading them. The app neither stores your passphrase nor sends it to Google. Drive holds a wrapped key that requires the passphrase to unlock.</p>
+
+  <h2>Google API Services User Data Policy</h2>
+  <p>PenLens’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>Choose <strong>Disconnect (연결 해제)</strong> in Settings to disconnect this device. Notes already downloaded remain on it.</li>
+    <li>Revoke PenLens’s access through your Google account’s <a href="https://myaccount.google.com/connections">third-party connections</a>.</li>
+    <li>To delete your hidden app data, open Google Drive on the web and go to Settings → Manage apps → PenLens.</li>
+  </ul>
+
+  <!-- ads-privacy-en -->
+
+  <h2>Contact</h2>
+  <p>For questions about this policy, use the <a href="https://github.com/JHKS24/penlens-site/issues">GitHub issue tracker</a>. The effective date at the top of this page changes when the policy is updated.</p>
+
+
+      </article>
+
+      </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>PenLens, a free note-taking app for Android tablets and Mac</div>
+    <div class="footer-links">
+      <a href="features.html">Features</a>
+      <a href="manual.html">Manual</a>
+      <a href="install.html">Install</a>
+      <a href="faq.html">Frequently asked questions</a>
+      <a href="drive.html">Google Drive guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://github.com/JHKS24/penlens-site/issues">Contact</a>
+    </div>
+    <div class="footer-note">Headings use Naver’s MaruBuri typeface, licensed under the SIL Open Font License.</div>
+  </div>
+</footer>
+</body>
+</html>
